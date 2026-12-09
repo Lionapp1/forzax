@@ -41,5 +41,8 @@ node scripts/fetch-news.js   # Node 18+
 | `news.json` | Otomatik çekilen canlı haberler ( Actions tarafından üretilir ) |
 | `scripts/fetch-news.js` | RSS çekici, bağımlılıksız Node betiği |
 | `.github/workflows/news.yml` | Saatlik güncelleme iş akışı |
+| `favicon.svg`, `manifest.webmanifest` | Tarayıcı simgesi ve "ana ekrana ekle" desteği |
+
+> Arama başlık, özet ve haber metnini kapsar. Canlı akışın üstünde kaç dakika önce güncellendiği gösterilir; `news.json` yoksa uygulama statik haberlere döner.
 
 > Kategori eklemek için `CATS` ve ilgili SVG icon'unu; yeni sabit haber için `ART` dizisini düzenle. Tema renklerini değiştirirken `:root` ve `:root[data-theme="dark"]` bloklarının ikisini birlikte güncelle.

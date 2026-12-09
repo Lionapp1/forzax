@@ -8,6 +8,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="ForzaX">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <title>ForzaX – Galatasaray Haberleri</title>
 <style>
 :root{
@@ -625,7 +627,8 @@ function row(a, hl) {
   hl = typeof hl === "string" ? hl : "";
   var L = (hl || "").toLowerCase(), t = a.title, h = esc(t);
   if (L) { var i = t.toLowerCase().indexOf(L); if (i >= 0) h = esc(t.slice(0, i)) + "<mark>" + esc(t.slice(i, i + L.length)) + "</mark>" + esc(t.slice(i + L.length)); }
-  return '<div class="row"><a class="rlink" href="#/haber/' + a.id + '">' + coverThumb(a) + '<div class="t"><h3>' + h + "</h3><div class=\"meta\"><span>" + CATS[a.cat].ad + "</span><span>" + icon("i-clock", "ic-sm") + ago(a.date) + "</span></div></div></a>" + bmBtn(a) + "</div>";
+  var etiket = a.live ? icon("i-bolt", "ic-sm") + "Canlı · " + esc(a.source || CATS[a.cat].ad) : CATS[a.cat].ad;
+  return '<div class="row"><a class="rlink" href="#/haber/' + a.id + '">' + coverThumb(a) + '<div class="t"><h3>' + h + "</h3><div class=\"meta\"><span>" + etiket + "</span><span>" + icon("i-clock", "ic-sm") + ago(a.date) + "</span></div></div></a>" + bmBtn(a) + "</div>";
 }
 function chips(current) {
   return '<div class="chiprow" aria-label="Kategoriler"><a class="chip ' + (current === "tumu" ? "on" : "") + '" href="#/kesfet">Tümü</a>' +
@@ -636,7 +639,7 @@ function pageh(ic, h, p) { return '<div class="pageh"><span class="lead-ic">' + 
 var TICK = [0, 1, 4].map(function (i) { return ART[i]; });
 var tickI = -1, tickTimer = null;
 /* news.json yüklenirse canlı haberler burada tutulur; statik ART olduğu gibi kalır. */
-var LIVE = [];
+var LIVE = [], LIVE_AT = "";
 function tickItems() { return LIVE.length ? LIVE.slice(0, 3) : TICK; }
 function ticker() {
   var a = tickItems()[0];
@@ -653,22 +656,24 @@ function tickStart() {
 }
 function liveSection(n) {
   if (!LIVE.length) return "";
-  return '<div class="section-h"><h2>Canlı akış</h2><span class="meta">' + LIVE.length + " haber</span></div>" +
+  return '<div class="section-h"><h2>Canlı akış</h2><span class="meta">' + LIVE.length + " haber" +
+    (LIVE_AT ? " · " + ago(LIVE_AT) + " güncellendi" : "") + "</span></div>" +
     '<div class="card listcard">' + LIVE.slice(0, n || 6).map(row).join("") + "</div>";
 }
 
 /* ---------- görünümler ---------- */
 function home() {
   var lead = ART[0], son = [ART[1], ART[2], ART[4]];
+  var sonHtml = LIVE.length ? "" :
+    '<div class="section-h"><h2>Son dakika</h2><a class="link" href="#/kesfet">Tümü' + icon("i-chevron", "ic-sm") + "</a></div>" +
+    '<div class="card listcard">' + son.map(function (a) { return row(a); }).join("") + "</div>";
   var sec = function (k, title) { return '<div class="section-h"><h2>' + title + '</h2><a class="link" href="#/kategori/' + k + '">Tümü' + icon("i-chevron", "ic-sm") + "</a></div><div class=\"cards3\">" + ART.filter(function (a) { return a.cat === k; }).map(card).join("") + "</div>"; };
   var form = [["AEK", "3-3", "D", "Avrupa"], ["Rizespor", "3-2", "W", "Lig"], ["Beşiktaş", "1-1", "D", "Lig"], ["A. Villa", "1-0", "W", "Avrupa"]];
   var fix = [["23", "Ara", "Muş Spor - Galatasaray", "Z. Türkiye Kupası · 5. ET"], ["4", "Oca", "Galatasaray - Konyaspor", "Süper Kupa · YF"], ["19", "Oca", "Galatasaray - Feyenoord", "Şampiyonlar Ligi"], ["27", "Oca", "Paris SG - Galatasaray", "ŞL · son hafta"]];
   return ticker() + liveSection(6) +
     '<div class="section-h"><h2>Manşet</h2></div>' +
     '<a class="card lead" href="#/haber/' + lead.id + '">' + cover(lead) + '<div class="body">' + tag(lead) + "<h1>" + esc(lead.title) + "</h1><p>" + esc(lead.dek) + "</p>" + meta(lead) + "</div></a>" +
-    '<div class="grid"><div>' +
-    '<div class="section-h"><h2>Son dakika</h2><a class="link" href="#/kesfet">Tümü' + icon("i-chevron", "ic-sm") + "</a></div>" +
-    '<div class="card listcard">' + son.map(function (a) { return row(a); }).join("") + "</div>" +
+    '<div class="grid"><div>' + sonHtml +
     sec("mac", "Maç") + sec("transfer", "Transfer") + sec("gundem", "Gündem") +
     "</div>" +
     '<aside class="side">' +
@@ -677,16 +682,18 @@ function home() {
     '<div class="form">' + form.map(function (f) { return '<div class="fmatch"><span class="res ' + f[2] + '">' + f[2] + "</span><b>" + f[1] + "</b><small>" + f[0] + "</small></div>"; }).join("") + "</div>" +
     '<p class="note">Yeniden eskiye son dört maç. Galibiyet, beraberlik ve mağlubiyet için W / D / L kullanıldı.</p></div>' +
     '<div class="panel"><div class="ph">' + icon("i-cal") + "Yaklaşan maçlar</div><div class=\"fixt\">" + fix.map(function (f) { return '<div class="frow"><div class="fdate"><b>' + f[0] + "</b><span>" + f[1] + '</span></div><div class="who">' + f[2] + "<small>" + f[3] + "</small></div></div>"; }).join("") + "</div>" +
-    '<p class="note">PSG maçının tarihi kaynaklarda netleşmedi.</p></div>' +
+    '<p class="note">Tarihler haber kaynaklarına göre derlenmiştir; değişebilir.</p></div>' +
     '<a class="promo" href="#/ayarlar">' + icon("i-type") + "<div><b>İstediğin gibi oku</b><p>Yazı boyutu, kitap fontu ve koyu mod.</p></div></a>" +
     "</aside></div>";
 }
 function explore() {
-  return pageh("i-grid", "Keşfet", "Kategoriye göre haberlere göz at.") + chips("tumu") + liveSection(10) +
+  var all = LIVE.concat(ART).sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+  return pageh("i-grid", "Keşfet", "Kategoriye göre haberlere göz at.") + chips("tumu") + liveSection(5) +
     '<div class="exploreg">' + Object.keys(CATS).map(function (k) {
-      return '<a class="exitem" href="#/kategori/' + k + '"><span class="ico">' + icon(CATS[k].ikon) + "</span><b>" + CATS[k].ad + "</b><small>" + ART.filter(function (a) { return a.cat === k; }).length + " haber</small></a>";
+      var n = all.filter(function (a) { return a.cat === k; }).length;
+      return '<a class="exitem" href="#/kategori/' + k + '"><span class="ico">' + icon(CATS[k].ikon) + "</span><b>" + CATS[k].ad + "</b><small>" + n + " haber</small></a>";
     }).join("") + "</div>" +
-    '<div class="section-h"><h2>Tüm haberler</h2></div><div class="card listcard">' + ART.map(row).join("") + "</div>";
+    '<div class="section-h"><h2>Tüm haberler</h2></div><div class="card listcard">' + all.map(row).join("") + "</div>";
 }
 function category(k) {
   var c = CATS[k]; if (!c) return explore();
@@ -697,13 +704,13 @@ function category(k) {
     '<div class="cards3">' + list.map(card).join("") + "</div>";
 }
 function search(q) {
-  return pageh("i-search", "Ara", "Başlık ve özet içinde ara.") +
+  return pageh("i-search", "Ara", "Başlık, özet ve haber metninde ara.") +
     '<form class="searchbox art" role="search">' + icon("i-search") + '<input id="q" type="search" placeholder="Örn. Osimhen, Barış Alper" value="' + esc(q) + '" aria-label="Haber ara"><button class="iconbtn" type="submit" aria-label="Ara">' + icon("i-search") + "</button></form><div id=\"results\"></div>";
 }
 function results(q) {
   var L = (q || "").trim().toLocaleLowerCase("tr"), out = $("#results"); if (!out) return;
   var all = LIVE.concat(ART);
-  var list = L ? all.filter(function (a) { return (a.title + " " + a.dek).toLocaleLowerCase("tr").indexOf(L) >= 0; }) : all;
+  var list = L ? all.filter(function (a) { return (a.title + " " + a.dek + " " + (a.body || []).join(" ")).toLocaleLowerCase("tr").indexOf(L) >= 0; }) : all;
   out.innerHTML = '<div class="section-h"><h2>' + (L ? "Sonuçlar" : "Gündemdekiler") + '</h2><span class="meta">' + list.length + " haber</span></div>" +
     (list.length ? '<div class="card listcard">' + list.map(function (a) { return row(a, L); }).join("") + "</div>" :
       '<div class="empty">' + icon("i-search") + "<b>Sonuç yok</b>Anahtar kelimeyi kısaltmayı dene.</div>");
@@ -849,7 +856,7 @@ function boot() {
       LIVE = d.items.filter(function (a) {
         return a && a.id && a.title && a.cat && CATS[a.cat] && a.url && Array.isArray(a.sources);
       });
-      if (LIVE.length) route();
+      if (LIVE.length) { LIVE_AT = d.generatedAt || ""; route(); }
     })
     .catch(function () { /* dosya yoksa veya hata varsa statik içerikle devam et */ });
 }

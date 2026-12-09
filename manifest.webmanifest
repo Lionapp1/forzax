@@ -1,0 +1,14 @@
+{
+  "name": "ForzaX – Galatasaray Haberleri",
+  "short_name": "ForzaX",
+  "description": "Reklamsız, sade, göz yormayan Galatasaray haberleri.",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f6f4",
+  "theme_color": "#a4121c",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
