@@ -8,6 +8,7 @@ import { Tag, Cover } from "../../../components/ArticleBits";
 import ArticleCard from "../../../components/ArticleCard";
 import ArticleTools from "../../../components/ArticleTools";
 import ArticleBody from "../../../components/ArticleBody";
+import { SITE_NAME, SITE_URL } from "../../../lib/site";
 
 export function generateStaticParams() {
   return ALL.map(a => ({ id: a.id }));
@@ -16,7 +17,40 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { id } = await params;
   const a = articleById(id);
-  return { title: a ? a.title : "Haber bulunamadı" };
+  if (!a) {
+    return {
+      title: "Haber bulunamadı",
+      robots: { index: false, follow: true }
+    };
+  }
+
+  const url = `${SITE_URL}/haber/${a.id}`;
+  const publishedTime = Number.isNaN(new Date(a.date).getTime()) ? undefined : new Date(a.date).toISOString();
+  return {
+    title: a.title,
+    description: a.dek,
+    keywords: ["Galatasaray", CATS[a.cat]?.ad, a.source].filter(Boolean),
+    alternates: { canonical: `/haber/${a.id}` },
+    openGraph: {
+      type: "article",
+      locale: "tr_TR",
+      url,
+      siteName: SITE_NAME,
+      title: a.title,
+      description: a.dek,
+      images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630, alt: "ForzaX – Galatasaray haberleri" }],
+      publishedTime,
+      modifiedTime: publishedTime,
+      section: CATS[a.cat]?.ad,
+      tags: ["Galatasaray", CATS[a.cat]?.ad].filter(Boolean)
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: a.title,
+      description: a.dek,
+      images: [`${SITE_URL}/opengraph-image`]
+    }
+  };
 }
 
 export default async function ArticlePage({ params }) {
@@ -47,9 +81,29 @@ export default async function ArticlePage({ params }) {
   const dateStr = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(a.date));
   const words = a.body.join(" ").split(/\s+/).length;
   const readMin = Math.max(1, Math.round(words / 200));
+  const published = Number.isNaN(new Date(a.date).getTime()) ? new Date().toISOString() : new Date(a.date).toISOString();
+  const articleUrl = `${SITE_URL}/haber/${a.id}`;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: a.title,
+    description: a.dek,
+    datePublished: published,
+    dateModified: published,
+    inLanguage: "tr-TR",
+    articleSection: CATS[a.cat]?.ad,
+    mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+    image: [`${SITE_URL}/opengraph-image`],
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png` }
+    }
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <nav className="crumb" aria-label="breadcrumb">
         <Link href="/">Ana sayfa</Link>
         <Icon name="i-chevron" small />

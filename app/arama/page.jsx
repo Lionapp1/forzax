@@ -1,7 +1,11 @@
 import { ALL } from "../../lib/news";
 import SearchClient from "../../components/SearchClient";
 
-export const metadata = { title: "Ara" };
+export const metadata = {
+  title: "Haber ara",
+  description: "Galatasaray haberlerinde başlık, özet ve metinlerde arama yapın.",
+  robots: { index: false, follow: true }
+};
 
 export default async function SearchPage({ searchParams }) {
   const { q } = await searchParams;

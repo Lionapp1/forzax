@@ -6,7 +6,11 @@ import { PageHeader, Chips } from "../../components/ArticleBits";
 import LiveSection from "../../components/LiveSection";
 import NewsRow from "../../components/NewsRow";
 
-export const metadata = { title: "Keşfet" };
+export const metadata = {
+  title: "Keşfet",
+  description: "Galatasaray haberlerini kategori ve tarihe göre keşfedin.",
+  alternates: { canonical: "/kesfet" }
+};
 
 export default function ExplorePage() {
   const all = ALL.slice().sort((a, b) => new Date(b.date) - new Date(a.date));

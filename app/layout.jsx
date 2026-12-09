@@ -9,10 +9,42 @@ import BottomTabs from "../components/BottomTabs";
 import ToTop from "../components/ToTop";
 import Toast from "../components/Toast";
 import PwaRegister from "../components/PwaRegister";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "../lib/site";
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "ForzaX – Galatasaray Haberleri", template: "%s · ForzaX" },
-  description: "Galatasaray A takımı ve U19 futbol haberleri; reklamsız, sade ve çevrimdışı okuma desteğiyle.",
+  description: SITE_DESCRIPTION,
+  keywords: ["Galatasaray", "Galatasaray A takımı", "Galatasaray U19", "futbol haberleri", "transfer", "süper lig", "şampiyonlar ligi"],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "sports",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: "ForzaX – Galatasaray Haberleri",
+    description: SITE_DESCRIPTION
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ForzaX – Galatasaray Haberleri",
+    description: SITE_DESCRIPTION
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1
+    }
+  },
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -29,7 +61,33 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f6f6f4"
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f6f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#121316" }
+  ]
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: "ForzaX – Galatasaray Haberleri",
+      inLanguage: "tr-TR",
+      publisher: { "@id": `${SITE_URL}/#publisher` }
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#publisher`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/icon-512.png`,
+      sameAs: SOCIAL_LINKS
+    }
+  ]
 };
 
 export default function RootLayout({ children }) {
@@ -48,6 +106,7 @@ export default function RootLayout({ children }) {
           <ToTop />
           <Toast />
           <PwaRegister />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         </Providers>
       </body>
     </html>

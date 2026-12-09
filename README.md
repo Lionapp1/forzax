@@ -15,13 +15,14 @@ npm run start   # derlenmiş sürüm
 
 | Yol | Açıklama |
 | --- | --- |
-| `app/` | Sayfalar: `/`, `/kesfet`, `/kategori/[kategori]`, `/haber/[id]`, `/arama`, `/kayitli`, `/ayarlar` |
+| `app/` | Sayfalar: `/`, `/kesfet`, `/kategori/[kategori]`, `/haber/[id]`, `/arama`, `/kayitli`, `/ayarlar`; ayrıca `sitemap.js`, `robots.js`, `opengraph-image.js` |
 | `components/` | TopBar, BottomTabs, Ticker, NewsRow, ArticleCard, ikonlar, ayarlar vb. |
 | `components/SocialLinks.jsx` | Instagram / Threads bağlantıları (`@forzagundem`) |
 | `lib/articles.js` | Düzenlenmiş statik haberler (`ART`) ve kategoriler (`CATS`) |
 | `lib/news.js` | `news.json` + statik haberleri birleştirir |
+| `lib/site.js` | Site adresi, açıklama ve sosyal bağlantılar (SEO/PWA metadata kaynağı) |
 | `styles/globals.css` | Tüm stiller (CSS değişkenleri, açık/koyu tema, responsive) |
-| `public/favicon.svg`, `public/icon-192.png`, `public/icon-512.png`, `public/manifest.webmanifest`, `public/sw.js` | PWA simgeleri, manifest ve çevrimdışı okuma desteği |
+| `public/favicon.svg`, `public/icon-180.png`, `public/icon-192.png`, `public/icon-512.png`, `public/manifest.webmanifest`, `public/sw.js` | PWA simgeleri, manifest ve çevrimdışı okuma desteği |
 | `news.json` | RSS'ten üretilen canlı haberler |
 | `scripts/fetch-news.js` | Bağımlılıksız RSS çekici (Node 18+) |
 | `.github/workflows/news.yml` | Saatlik güncelleme iş akışı |
@@ -31,6 +32,8 @@ npm run start   # derlenmiş sürüm
 **Kaynaklar:** Galatasaray.org, Ajansspor, Habertürk, İrthaber, Odatv, Milliyet spor.
 
 **Filtre:** otomatik akış yalnızca **A takımı ve U19 futbol** haberlerini alır; diğer branşlar, kadın futbolu ve kulüp/idari haberler dışlanır. Resmi kaynakta `/haber/futbol/` yolu, diğer kaynaklarda Galatasaray + futbol/U19 anahtar kelimeleri kullanılır.
+
+**SEO:** Ana sayfa, Keşfet, kategoriler ve haberler indexlenir; `/arama`, `/kayitli` ve `/ayarlar` dizin dışı bırakılmıştır. Site adresi `NEXT_PUBLIC_SITE_URL` ile verilebilir; tanımlanmazsa Vercel üretim adresi (`VERCEL_PROJECT_PRODUCTION_URL`) kullanılır, yerelde `localhost:3000` devreye girer. Paylaşım görseli `app/opengraph-image.js` ile üretilir.
 
 **Tercihler:** Tema, yazı tipi/boyutu ve yer imleri `localStorage` anahtarları `forzax.set` / `forzax.bm` içinde saklanır; eski sürümden taşınır.
 

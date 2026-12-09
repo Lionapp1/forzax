@@ -4,9 +4,42 @@ import { LIVE } from "../../../lib/news";
 import { PageHeader, Chips } from "../../../components/ArticleBits";
 import NewsRow from "../../../components/NewsRow";
 import ArticleCard from "../../../components/ArticleCard";
+import { SITE_NAME, SITE_URL } from "../../../lib/site";
 
 export function generateStaticParams() {
   return Object.keys(CATS).map(k => ({ kategori: k }));
+}
+
+export async function generateMetadata({ params }) {
+  const { kategori } = await params;
+  const c = CATS[kategori];
+  if (!c) {
+    return {
+      title: "Kategori bulunamadı",
+      robots: { index: false, follow: true }
+    };
+  }
+
+  const description = `${c.ad} haberleri: ${c.aciklama}. Galatasaray A takımı ve U19 futbol gündemi.`;
+  const url = `${SITE_URL}/kategori/${kategori}`;
+  return {
+    title: c.ad,
+    description,
+    alternates: { canonical: `/kategori/${kategori}` },
+    openGraph: {
+      type: "website",
+      locale: "tr_TR",
+      url,
+      siteName: SITE_NAME,
+      title: `${c.ad} Haberleri · ForzaX`,
+      description
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${c.ad} Haberleri · ForzaX`,
+      description
+    }
+  };
 }
 
 export default async function CategoryPage({ params }) {

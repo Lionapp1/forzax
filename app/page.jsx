@@ -8,6 +8,13 @@ import ArticleCard from "../components/ArticleCard";
 import NewsRow from "../components/NewsRow";
 import SidePanel from "../components/SidePanel";
 import { Tag, Meta, Cover } from "../components/ArticleBits";
+import { SITE_DESCRIPTION } from "../lib/site";
+
+export const metadata = {
+  title: { absolute: "ForzaX – Galatasaray Haberleri" },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" }
+};
 
 export default function HomePage() {
   const lead = ART[0];
