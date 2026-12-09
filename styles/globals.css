@@ -269,3 +269,10 @@ mark{background:var(--gold-soft);color:var(--text);border-radius:3px;padding:0 2
 .art-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .onfont{color:var(--brand)!important;background:var(--brand-soft)!important}
 .sources ul li{margin:5px 0}
+
+/* ---------- sosyal medya ---------- */
+.social{display:flex;flex-wrap:wrap;gap:8px}
+.social a{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:var(--surface-2);font-size:13px;font-weight:700;color:var(--text-2);transition:background .15s,color .15s}
+.social a:hover{background:var(--brand-soft);color:var(--brand)}
+.social .ic{width:18px;height:18px}
+.foot .social a{background:transparent;border:1px solid var(--border);padding:6px 11px}

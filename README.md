@@ -17,6 +17,7 @@ npm run start   # derlenmiş sürüm
 | --- | --- |
 | `app/` | Sayfalar: `/`, `/kesfet`, `/kategori/[kategori]`, `/haber/[id]`, `/arama`, `/kayitli`, `/ayarlar` |
 | `components/` | TopBar, BottomTabs, Ticker, NewsRow, ArticleCard, ikonlar, ayarlar vb. |
+| `components/SocialLinks.jsx` | Instagram / Threads bağlantıları (`@forzagundem`) |
 | `lib/articles.js` | Düzenlenmiş statik haberler (`ART`) ve kategoriler (`CATS`) |
 | `lib/news.js` | `news.json` + statik haberleri birleştirir |
 | `styles/globals.css` | Tüm stiller (CSS değişkenleri, açık/koyu tema, responsive) |

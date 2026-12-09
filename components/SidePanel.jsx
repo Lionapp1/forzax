@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Icon from "./Icon";
+import SocialLinks from "./SocialLinks";
 
 const FORM = [["AEK", "3-3", "D", "Avrupa"], ["Rizespor", "3-2", "W", "Lig"], ["Beşiktaş", "1-1", "D", "Lig"], ["A. Villa", "1-0", "W", "Avrupa"]];
 const FIX = [
@@ -47,6 +48,11 @@ export default function SidePanel() {
           ))}
         </div>
         <p className="note">Tarihler haber kaynaklarına göre derlenmiştir; değişebilir.</p>
+      </div>
+      <div className="panel">
+        <div className="ph"><Icon name="i-share" /> Bizi takip et</div>
+        <SocialLinks />
+        <p className="note">Instagram ve Threads&apos;de @forzagundem</p>
       </div>
       <Link className="promo" href="/ayarlar">
         <Icon name="i-type" />
