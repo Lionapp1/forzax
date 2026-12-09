@@ -44,9 +44,20 @@ img,svg{max-width:100%}
 .topbar{position:sticky;top:0;z-index:40;height:calc(var(--topbar-h) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);
   background:var(--bg);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
   border-bottom:1px solid var(--border)}
-.topbar-in{max-width:1240px;margin:0 auto;height:var(--topbar-h);padding:0 16px;display:flex;align-items:center;gap:16px}
+.topbar-in{position:relative;max-width:1240px;margin:0 auto;height:var(--topbar-h);padding:0 16px;display:flex;align-items:center;gap:16px}
 .brand{display:inline-flex;align-items:baseline;font-weight:900;font-size:24px;letter-spacing:-1.4px;line-height:1;white-space:nowrap}
 .brand-x{display:inline-block;color:var(--brand);font-size:1.14em;letter-spacing:-1.9px;transform:skewX(-8deg);margin-left:2px}
+.topbar .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1}
+.topbar .brand-x{transform-origin:50% 85%;animation:brandHop 7.5s ease-in-out infinite}
+@keyframes brandHop{
+  0%,80%,100%{transform:skewX(-8deg) translateY(0) rotate(0deg) scale(1)}
+  84%{transform:skewX(-8deg) translateY(-3px) rotate(-4deg) scale(1.06)}
+  88%{transform:skewX(-8deg) translateY(0) rotate(2deg) scale(1.12)}
+  92%{transform:skewX(-8deg) translateY(-2px) rotate(-2deg) scale(1.04)}
+  96%{transform:skewX(-8deg) translateY(0) rotate(0deg) scale(1)}
+}
+@media (max-width:1023px){.topbar .brand{position:static;transform:none}}
+@media (max-width:767px){.topbar .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}}
 .mark{width:30px;height:34px;flex:none}
 .nav{display:flex;gap:4px;margin-left:8px}
 .nav a{padding:8px 13px;border-radius:999px;font-size:15px;font-weight:600;color:var(--text-2);white-space:nowrap;transition:background .15s,color .15s}
