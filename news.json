@@ -1,28 +1,6 @@
 {
-  "generatedAt": "2026-12-09T17:37:56.877Z",
+  "generatedAt": "2026-12-09T20:23:50.226Z",
   "items": [
-    {
-      "id": "live-fmkwcn",
-      "cat": "gundem",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Divan Kurulu Aralık Ayı Olağan Toplantısı gerçekleştirildi",
-      "dek": "Galatasaray Spor Kulübü Divan Kurulu Aralık Ayı Olağan Toplantısı, Ali Sami Yen Spor Kompleksi RAMS Park’ta bulunan Özhan Canaydın Konferans Salonu’nda gerçekleştirildi.",
-      "date": "2026-12-09T17:43:00.000Z",
-      "body": [
-        "Galatasaray Spor Kulübü Divan Kurulu Aralık Ayı Olağan Toplantısı, Ali Sami Yen Spor Kompleksi RAMS Park’ta bulunan Özhan Canaydın Konferans Salonu’nda gerçekleştirildi."
-      ],
-      "sources": [
-        [
-          "Galatasaray.org – orijinal haber",
-          "http://www.galatasaray.org/haber/kulup/divan-kurulu-aralik-ayi-olagan-toplantisi-gerceklestirildi/61596"
-        ]
-      ],
-      "source": "Galatasaray.org",
-      "url": "http://www.galatasaray.org/haber/kulup/divan-kurulu-aralik-ayi-olagan-toplantisi-gerceklestirildi/61596",
-      "live": true
-    },
     {
       "id": "live-q9prku",
       "cat": "transfer",
@@ -43,28 +21,6 @@
       ],
       "source": "Ajansspor",
       "url": "https://ajansspor.com/haber/galatasaraya-2-forvet-birden-onerildi-740376",
-      "live": true
-    },
-    {
-      "id": "live-9eihmy",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Haymana Spor 1-2 Galatasaray",
-      "dek": "Galatasaray Kadın Futbol Takımımız, Suwen Kadın Futbol Süper Ligi’nin 12. haftasında Haymana Spor ile deplasmanda karşılaştı.",
-      "date": "2026-12-09T15:14:00.000Z",
-      "body": [
-        "Galatasaray Kadın Futbol Takımımız, Suwen Kadın Futbol Süper Ligi’nin 12. haftasında Haymana Spor ile deplasmanda karşılaştı."
-      ],
-      "sources": [
-        [
-          "Galatasaray.org – orijinal haber",
-          "http://www.galatasaray.org/haber/futbol/kadin-futbol/haymana-spor-1-2-galatasaray/61595"
-        ]
-      ],
-      "source": "Galatasaray.org",
-      "url": "http://www.galatasaray.org/haber/futbol/kadin-futbol/haymana-spor-1-2-galatasaray/61595",
       "live": true
     },
     {
@@ -90,94 +46,6 @@
       "live": true
     },
     {
-      "id": "live-9r0s0u",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Kupada 5. tur maçlarının programı açıklandı!",
-      "dek": "Ziraat Türkiye Kupası'nda 5. eleme turu müsabakalarının programı açıklandı",
-      "date": "2026-12-09T14:16:35.000Z",
-      "body": [
-        "Ziraat Türkiye Kupası'nda 5. eleme turu müsabakalarının programı açıklandı"
-      ],
-      "sources": [
-        [
-          "Habertürk – orijinal haber",
-          "https://www.haberturk.com/spor/turkiye-kupasi-nda-5-tur-maclarinin-programi-aciklandi-3933661"
-        ]
-      ],
-      "source": "Habertürk",
-      "url": "https://www.haberturk.com/spor/turkiye-kupasi-nda-5-tur-maclarinin-programi-aciklandi-3933661",
-      "live": true
-    },
-    {
-      "id": "live-4m3g82",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Ziraat Türkiye Kupası 5. eleme turu müsabaka programı açıklandı!",
-      "dek": "Türkiye Futbol Federasyonu, Ziraat Türkiye Kupası'nda 5. eleme turu müsabakalarının programını açıkladı.",
-      "date": "2026-12-09T14:03:51.000Z",
-      "body": [
-        "Türkiye Futbol Federasyonu, Ziraat Türkiye Kupası'nda 5. eleme turu müsabakalarının programını açıkladı."
-      ],
-      "sources": [
-        [
-          "Ajansspor – orijinal haber",
-          "https://ajansspor.com/haber/ziraat-turkiye-kupasi-5-eleme-turu-musabaka-programi-aciklandi-740366"
-        ]
-      ],
-      "source": "Ajansspor",
-      "url": "https://ajansspor.com/haber/ziraat-turkiye-kupasi-5-eleme-turu-musabaka-programi-aciklandi-740366",
-      "live": true
-    },
-    {
-      "id": "live-ingfh8",
-      "cat": "gundem",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "AEK solcularının bayrak tavrı",
-      "dek": "AEK-Galatasaray karşılaşmasında, solcu, sosyalist, komünist ve antifaşist taraftarların oluşturduğu kale arkası tribünü, AEK yönetiminin düzenlediği bayrak gösterisine katılmazken, Filistin bayrağı açtı.",
-      "date": "2026-12-09T13:50:00.000Z",
-      "body": [
-        "AEK-Galatasaray karşılaşmasında, solcu, sosyalist, komünist ve antifaşist taraftarların oluşturduğu kale arkası tribünü, AEK yönetiminin düzenlediği bayrak gösterisine katılmazken, Filistin bayrağı açtı."
-      ],
-      "sources": [
-        [
-          "Odatv – orijinal haber",
-          "https://www.odatv.com/spor/aeknin-solcularindan-bayrak-tavri-120174724"
-        ]
-      ],
-      "source": "Odatv",
-      "url": "https://www.odatv.com/spor/aeknin-solcularindan-bayrak-tavri-120174724",
-      "live": true
-    },
-    {
-      "id": "live-g6cq4y",
-      "cat": "gundem",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "\"G.Saray'ın hedeflerini küçültmeyeceğiz\"",
-      "dek": "Galatasaray Kulübü Başkanı Dursun Özbek, sarı-kırmızılı kulübün aralık ayı olağan divan kurulu toplantısında açıklamalarda bulundu. Hedeflerinin üst üste 5. şampiyonluk olduğunu belirten Özbek, Avrupa'da da başarılı olmak istediklerini söyledi. Dursun…",
-      "date": "2026-12-09T13:31:40.000Z",
-      "body": [
-        "Galatasaray Kulübü Başkanı Dursun Özbek, sarı-kırmızılı kulübün aralık ayı olağan divan kurulu toplantısında açıklamalarda bulundu. Hedeflerinin üst üste 5. şampiyonluk olduğunu belirten Özbek, Avrupa'da da başarılı olmak istediklerini söyledi. Dursun Özbek ayrıca, kulübün varlıklarının 1 milyar liranın üzerine çıktığını, Riva projesinden de yaklaşık 12 milyar lira gelir beklediklerini ifade etti."
-      ],
-      "sources": [
-        [
-          "Habertürk – orijinal haber",
-          "https://www.haberturk.com/spor/dursun-ozbek-galatasaray-in-hedeflerini-kucultmeyecegiz-3933641"
-        ]
-      ],
-      "source": "Habertürk",
-      "url": "https://www.haberturk.com/spor/dursun-ozbek-galatasaray-in-hedeflerini-kucultmeyecegiz-3933641",
-      "live": true
-    },
-    {
       "id": "live-4vizs2",
       "cat": "transfer",
       "badge": "Canlı",
@@ -200,94 +68,6 @@
       "live": true
     },
     {
-      "id": "live-v91ibl",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Burhan Felek'te iki maç, tek bilet!",
-      "dek": "12 Aralık 2026 Cumartesi günü TVF Burhan Felek Vestel Voleybol Salonu’nda oynanacak olan Galatasaray Madeş Mobilya - İBB Spor Kulübü ve Galatasaray Daikin - Sinnada Hotels Afyon Belediye Yüntaş karşılaşmalarının biletleri, \"iki maç tek bilet\" olarak satışa…",
-      "date": "2026-12-09T13:17:00.000Z",
-      "body": [
-        "12 Aralık 2026 Cumartesi günü TVF Burhan Felek Vestel Voleybol Salonu’nda oynanacak olan Galatasaray Madeş Mobilya - İBB Spor Kulübü ve Galatasaray Daikin - Sinnada Hotels Afyon Belediye Yüntaş karşılaşmalarının biletleri, \"iki maç tek bilet\" olarak satışa çıktı."
-      ],
-      "sources": [
-        [
-          "Galatasaray.org – orijinal haber",
-          "http://www.galatasaray.org/haber/voleybol/burhan-felekte-iki-mac-tek-bilet/61594"
-        ]
-      ],
-      "source": "Galatasaray.org",
-      "url": "http://www.galatasaray.org/haber/voleybol/burhan-felekte-iki-mac-tek-bilet/61594",
-      "live": true
-    },
-    {
-      "id": "live-f95lok",
-      "cat": "gundem",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Dursun Özbek açıkladı: Galatasaray'ın borcu belli oldu",
-      "dek": "Galatasaray Başkanı Dursun Özbek, sarı-kırmızılı kulübün mali durumuna ilişkin açıklamalarda bulundu. Özbek, Galatasaray'ın borcunun 737 milyon euro (40,9 milyar TL) olduğunu ifade etti.",
-      "date": "2026-12-09T12:25:19.000Z",
-      "body": [
-        "Galatasaray Başkanı Dursun Özbek, sarı-kırmızılı kulübün mali durumuna ilişkin açıklamalarda bulundu. Özbek, Galatasaray'ın borcunun 737 milyon euro (40,9 milyar TL) olduğunu ifade etti."
-      ],
-      "sources": [
-        [
-          "Odatv – orijinal haber",
-          "https://www.odatv.com/spor/dursun-ozbek-acikladi-galatasarayin-borcu-belli-oldu-120174717"
-        ]
-      ],
-      "source": "Odatv",
-      "url": "https://www.odatv.com/spor/dursun-ozbek-acikladi-galatasarayin-borcu-belli-oldu-120174717",
-      "live": true
-    },
-    {
-      "id": "live-iw6dz0",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "\"Maçı çığırından çıkardı\"",
-      "dek": "Galatasaray Başkanı Dursun Özbek, AEK maçının hakemi Sandro Scharer'e tepki gösterirken, Okan Buruk'a ise destek verdi. Sarı-kırmızılı kulübün olağan divan kurulu toplantısında konuşan Özbek, \"Maçın hakemi, açıkça taraflı bulduğumuz kararlarıyla…",
-      "date": "2026-12-09T11:26:56.000Z",
-      "body": [
-        "Galatasaray Başkanı Dursun Özbek, AEK maçının hakemi Sandro Scharer'e tepki gösterirken, Okan Buruk'a ise destek verdi. Sarı-kırmızılı kulübün olağan divan kurulu toplantısında konuşan Özbek, \"Maçın hakemi, açıkça taraflı bulduğumuz kararlarıyla karşılaşmayı çığırından çıkarmak için adeta elinden geleni yaptı\" dedi."
-      ],
-      "sources": [
-        [
-          "Habertürk – orijinal haber",
-          "https://www.haberturk.com/spor/dursun-ozbek-ten-aek-macinin-hakemi-sandro-scharer-e-tepki-maci-cigirindan-cikardi-3933594"
-        ]
-      ],
-      "source": "Habertürk",
-      "url": "https://www.haberturk.com/spor/dursun-ozbek-ten-aek-macinin-hakemi-sandro-scharer-e-tepki-maci-cigirindan-cikardi-3933594",
-      "live": true
-    },
-    {
-      "id": "live-eszwdm",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Dursun Özbek'ten AEK maçı için ilk açıklama! Sitemde bulundu",
-      "dek": "Divan Kurulu toplantısında açıklamalarda bulunan Galatasaray Başkanı Dursun Özbek, AEK maçında yaşanan olaylarla ilgili Türk futbolunun paydaşlarına sitemde bulundu.",
-      "date": "2026-12-09T11:11:07.000Z",
-      "body": [
-        "Divan Kurulu toplantısında açıklamalarda bulunan Galatasaray Başkanı Dursun Özbek, AEK maçında yaşanan olaylarla ilgili Türk futbolunun paydaşlarına sitemde bulundu."
-      ],
-      "sources": [
-        [
-          "Ajansspor – orijinal haber",
-          "https://ajansspor.com/haber/dursun-ozbekten-aek-maci-icin-ilk-aciklama-sitemde-bulundu-740353"
-        ]
-      ],
-      "source": "Ajansspor",
-      "url": "https://ajansspor.com/haber/dursun-ozbekten-aek-maci-icin-ilk-aciklama-sitemde-bulundu-740353",
-      "live": true
-    },
-    {
       "id": "live-9fava2",
       "cat": "mac",
       "badge": "Canlı",
@@ -307,50 +87,6 @@
       ],
       "source": "Odatv",
       "url": "https://www.odatv.com/spor/galatasaray-maci-aek-tribununde-amedspor-bayragi-acildi-120174699",
-      "live": true
-    },
-    {
-      "id": "live-oo4r83",
-      "cat": "gundem",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Azerbaycanlı spikerden AEK'ye Ayasofya tepkisi",
-      "dek": "Galatasaray’ın AEK deplasmanında 3-3 berabere kaldığı karşılaşmada Azerbaycanlı spikerin Yunan ekibine yönelik sözleri dikkat çekti. Spiker, statta Ayasofya ve Türkiye Cumhuriyeti şehirlerinin isimlerinin kullanılmasına tepki gösterdi.",
-      "date": "2026-12-09T10:45:00.000Z",
-      "body": [
-        "Galatasaray’ın AEK deplasmanında 3-3 berabere kaldığı karşılaşmada Azerbaycanlı spikerin Yunan ekibine yönelik sözleri dikkat çekti. Spiker, statta Ayasofya ve Türkiye Cumhuriyeti şehirlerinin isimlerinin kullanılmasına tepki gösterdi."
-      ],
-      "sources": [
-        [
-          "Odatv – orijinal haber",
-          "https://www.odatv.com/spor/azerbaycanli-spikerden-aekye-ayasofya-tepkisi-120174694"
-        ]
-      ],
-      "source": "Odatv",
-      "url": "https://www.odatv.com/spor/azerbaycanli-spikerden-aekye-ayasofya-tepkisi-120174694",
-      "live": true
-    },
-    {
-      "id": "live-6l4qy4",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Jose Mourinho Okan Buruk'u kızdıracak",
-      "dek": "Galatasaray Teknik Direktörü Okan Buruk'un AEK maçında yere düştüğü anlara ilişkin görüntüler Jose Mourinho'ya soruldu. Portekizli teknik adamın görüntülere verdiği yanıt sosyal medyada dikkat çekti.",
-      "date": "2026-12-09T10:43:59.000Z",
-      "body": [
-        "Galatasaray Teknik Direktörü Okan Buruk'un AEK maçında yere düştüğü anlara ilişkin görüntüler Jose Mourinho'ya soruldu. Portekizli teknik adamın görüntülere verdiği yanıt sosyal medyada dikkat çekti."
-      ],
-      "sources": [
-        [
-          "Odatv – orijinal haber",
-          "https://www.odatv.com/spor/jose-mourinho-okan-buruku-kizdiracak-120174696"
-        ]
-      ],
-      "source": "Odatv",
-      "url": "https://www.odatv.com/spor/jose-mourinho-okan-buruku-kizdiracak-120174696",
       "live": true
     },
     {
@@ -483,50 +219,6 @@
       ],
       "source": "Galatasaray.org",
       "url": "http://www.galatasaray.org/haber/futbol/sampiyonlar-ligi/aek-3-3-galatasaray/61586",
-      "live": true
-    },
-    {
-      "id": "live-cesoib",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Galatasaray Madeş 3-0 Panathinaikos",
-      "dek": "Galatasaray Madeş Mobilya Erkek Voleybol Takımımız, CEV XTB Şampiyonlar Ligi A Grubu ilk maçında Yunanistan'ın Panathinaikos takımını konuk etti.",
-      "date": "2026-12-08T22:19:00.000Z",
-      "body": [
-        "Galatasaray Madeş Mobilya Erkek Voleybol Takımımız, CEV XTB Şampiyonlar Ligi A Grubu ilk maçında Yunanistan'ın Panathinaikos takımını konuk etti."
-      ],
-      "sources": [
-        [
-          "Galatasaray.org – orijinal haber",
-          "http://www.galatasaray.org/haber/voleybol/erkek-voleybol/galatasaray-mades-3-0-panathinaikos/61585"
-        ]
-      ],
-      "source": "Galatasaray.org",
-      "url": "http://www.galatasaray.org/haber/voleybol/erkek-voleybol/galatasaray-mades-3-0-panathinaikos/61585",
-      "live": true
-    },
-    {
-      "id": "live-xmsvpi",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "31. Cumhurbaşkanlığı Kadınlar Basketbol Kupası öncesi basın toplantısı düzenlendi",
-      "dek": "Gaziantep’te 9 Aralık Çarşamba günü Kamil Ocak Spor Salonu’nda oynanacak 31. Kadınlar Basketbol Cumhurbaşkanlığı Kupası final maçı öncesi Galatasaray Çağdaş Faktoring Kadın Basketbol Takımımızın ve Fenerbahçe Tarfin ekibinin başantrenörleri ve takım…",
-      "date": "2026-12-08T20:05:00.000Z",
-      "body": [
-        "Gaziantep’te 9 Aralık Çarşamba günü Kamil Ocak Spor Salonu’nda oynanacak 31. Kadınlar Basketbol Cumhurbaşkanlığı Kupası final maçı öncesi Galatasaray Çağdaş Faktoring Kadın Basketbol Takımımızın ve Fenerbahçe Tarfin ekibinin başantrenörleri ve takım kaptanları Zeugma Mozaik Müzesi’nde basın mensuplarıyla bir araya geldi."
-      ],
-      "sources": [
-        [
-          "Galatasaray.org – orijinal haber",
-          "http://www.galatasaray.org/haber/basketbol/kadin-basketbol/31-cumhurbaskanligi-kadinlar-basketbol-kupasi-oncesi-basin-toplantisi-duzenlendi/61584"
-        ]
-      ],
-      "source": "Galatasaray.org",
-      "url": "http://www.galatasaray.org/haber/basketbol/kadin-basketbol/31-cumhurbaskanligi-kadinlar-basketbol-kupasi-oncesi-basin-toplantisi-duzenlendi/61584",
       "live": true
     }
   ]

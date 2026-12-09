@@ -30,6 +30,8 @@ npm run start   # derlenmiş sürüm
 
 **Kaynaklar:** Galatasaray.org, Ajansspor, Habertürk, İrthaber, Odatv, Milliyet spor.
 
+**Filtre:** otomatik akış yalnızca **A takımı ve U19 futbol** haberlerini alır; diğer branşlar, kadın futbolu ve kulüp/idari haberler dışlanır. Resmi kaynakta `/haber/futbol/` yolu, diğer kaynaklarda Galatasaray + futbol/U19 anahtar kelimeleri kullanılır.
+
 **Tercihler:** Tema, yazı tipi/boyutu ve yer imleri `localStorage` anahtarları `forzax.set` / `forzax.bm` içinde saklanır; eski sürümden taşınır.
 
 > Yeni sabit haber için `lib/articles.js` dizisine, yeni kategori için `CATS` ve ilgili SVG ikonuna (`components/IconSprites.jsx`) ekleme yap. Tema rengi değiştirilecekse `styles/globals.css` içindeki `:root` ve `:root[data-theme="dark"]` bloklarının ikisi birlikte güncellenmeli.

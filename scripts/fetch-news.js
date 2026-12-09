@@ -21,8 +21,19 @@ const MAX_AGE_DAYS = 21;
 const UA = "Mozilla/5.0 (compatible; ForzaXNewsBot/1.0; +https://github.com/Lionapp1/forzax)";
 const OUT = path.join(__dirname, "..", "news.json");
 
-/* Haberle ilgili olup olmadığını belirleyen anahtar kelimeler. */
-const RELEVANT = /galatasaray|\bgs\b|osimhen|ziyech|okan buruk|barış alper|torreira|muslera|sörloth|demiroviç|vlahoviç|ugochukwu|gabriel sara|deniz gül|süper kupa|türkiye kupası/i;
+/* Yalnızca A takımı ve U19 futbol haberleri: diğer branşlar ve kulüp/idari haberler dışlanır. */
+const OTHER_SPORT = /basketbol|voleybol|hentbol|sutopu|su-sporlari|atletizm|e-?spor|tenis|golf|formula|motosiklet|kad[ıi]n[- ]?futbol|kadin-futbol|kad[ıi]nlar|kadinlar/i;
+const NOISE = /divan kurulu|genel kurul|kongre|vefat|başsağlığı|bilet|sponsor|toplantı|camiadan|taraft[aı]r[ıi]n dikkatine|dikkatine/i;
+const GS = /galatasaray|\bgs\b|osimhen|ziyech|okan buruk|barış alper|torreira|muslera|sörloth|demiroviç|vlahoviç|ugochukwu|gabriel sara|deniz gül|uğurcan|sallai/i;
+const YOUTH = /u19|u-19|futbol altyap[ıi]s[ıi]|galatasaray akademisi|gs akademisi|a tak[ıi]m[ıi]/i;
+const FOOTBALL = /futbol|maç|gol|kadro|teknik direktör|süper lig|şampiyonlar ligi|türkiye kupas[ıi]|süper kupa|transfer|bonservis|forvet|kaleci|defans|orta saha/i;
+
+function isWanted(a, feed) {
+  const source = a.title + " " + a.dek + " " + a.url;
+  if (OTHER_SPORT.test(source) || NOISE.test(source)) return false;
+  if (feed.official) return /\/haber\/futbol\//i.test(a.url) && !/kadin-futbol/i.test(a.url);
+  return GS.test(source) && (FOOTBALL.test(source) || YOUTH.test(source));
+}
 
 /* Kategori sınıflandırması (önce transfer, sonra maç, kalanı gündem). */
 const TRANSFER = /transfer|bonservis|imza|sözleşme|menajer|kiralık|satış|satıl|gidiş|geliş|ayrılık|takviye|forvet arıyor|teklif/i;
@@ -87,7 +98,7 @@ function parse(xml, feed) {
     const url = linkOf(b);
     if (!title || !url || !/^https?:\/\//i.test(url)) continue;
     const desc = textOf(b, "description") || textOf(b, "content:encoded") || "";
-    if (!feed.official && !RELEVANT.test(title + " " + desc)) continue;
+    if (!isWanted({ title, dek: desc, url }, feed)) continue;
     const rawDate = textOf(b, "pubDate") || textOf(b, "dc:date");
     const d = rawDate ? new Date(rawDate) : new Date();
     const date = isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
