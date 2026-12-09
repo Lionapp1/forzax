@@ -25,7 +25,7 @@ export default function ArticleTools({ id }) {
         <button type="button" data-step="1" aria-label="Yazıyı büyüt" onClick={() => setFs(v => Math.max(15, v + 1))}>A+</button>
       </div>
       <button type="button" id="fontbtn" className={"iconbtn" + (serif ? " onfont" : "")}
-        aria-label="Kitap fontunu aç veya kapat" title="Kitap fontu" onClick={() => setSerif(v => !v)}>
+        aria-label={serif ? "Kitap yazı tipini kapat" : "Kitap yazı tipini aç"} title="Kitap yazı tipi" onClick={() => setSerif(v => !v)}>
         <Icon name="i-type" />
       </button>
       <BookmarkButton id={id} />

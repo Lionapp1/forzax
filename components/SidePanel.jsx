@@ -3,11 +3,13 @@ import Icon from "./Icon";
 import SocialLinks from "./SocialLinks";
 
 const FORM = [["AEK", "3-3", "D", "Avrupa"], ["Rizespor", "3-2", "W", "Lig"], ["Beşiktaş", "1-1", "D", "Lig"], ["A. Villa", "1-0", "W", "Avrupa"]];
+const RESULT_LABEL = { W: "G", D: "B", L: "M" };
+const RESULT_TITLE = { W: "Galibiyet", D: "Beraberlik", L: "Mağlubiyet" };
 const FIX = [
-  ["23", "Ara", "Muş Spor - Galatasaray", "Z. Türkiye Kupası · 5. ET"],
-  ["4", "Oca", "Galatasaray - Konyaspor", "Süper Kupa · YF"],
-  ["19", "Oca", "Galatasaray - Feyenoord", "Şampiyonlar Ligi"],
-  ["27", "Oca", "Paris SG - Galatasaray", "ŞL · son hafta"]
+  ["23", "Ara", "Muş Spor – Galatasaray", "Ziraat Türkiye Kupası · 5. eleme turu"],
+  ["4", "Oca", "Galatasaray – Konyaspor", "Süper Kupa · Yarı final"],
+  ["19", "Oca", "Galatasaray – Feyenoord", "Şampiyonlar Ligi"],
+  ["27", "Oca", "Paris SG – Galatasaray", "Şampiyonlar Ligi · Lig aşaması, son hafta"]
 ];
 
 export default function SidePanel() {
@@ -30,15 +32,15 @@ export default function SidePanel() {
         <div className="form">
           {FORM.map(f => (
             <div className="fmatch" key={f[0]}>
-              <span className={"res " + f[2]}>{f[2]}</span>
+              <span className={"res " + f[2]} title={RESULT_TITLE[f[2]]}>{RESULT_LABEL[f[2]]}</span>
               <b>{f[1]}</b><small>{f[0]}</small>
             </div>
           ))}
         </div>
-        <p className="note">Son dört maç, yeniden eskiye sıralı. W: galibiyet, D: beraberlik, L: mağlubiyet.</p>
+        <p className="note">Son dört karşılaşma, en yeniden eskiye sıralanmaktadır. G: galibiyet, B: beraberlik, M: mağlubiyet.</p>
       </div>
       <div className="panel">
-        <div className="ph"><Icon name="i-cal" /> Yaklaşan maçlar</div>
+        <div className="ph"><Icon name="i-cal" /> Yaklaşan karşılaşmalar</div>
         <div className="fixt">
           {FIX.map(f => (
             <div className="frow" key={f[0] + f[2]}>
@@ -50,13 +52,13 @@ export default function SidePanel() {
         <p className="note">Tarihler haber kaynaklarına göre derlenmiştir; değişebilir.</p>
       </div>
       <div className="panel">
-        <div className="ph"><Icon name="i-share" /> Bizi takip et</div>
+        <div className="ph"><Icon name="i-share" /> Bizi takip edin</div>
         <SocialLinks />
-        <p className="note">Instagram ve Threads&apos;de @forzagundem</p>
+        <p className="note">Instagram ve Threads&apos;te @forzagundem hesabını takip edebilirsiniz.</p>
       </div>
       <Link className="promo" href="/ayarlar">
         <Icon name="i-type" />
-        <div><b>Okuma ayarları</b><p>Yazı boyutu, yazı tipi ve tema tercihleri.</p></div>
+        <div><b>Okuma ayarları</b><p>Yazı boyutu, yazı tipi ve tema seçeneklerini düzenleyin.</p></div>
       </Link>
     </aside>
   );

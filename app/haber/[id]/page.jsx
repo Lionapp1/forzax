@@ -35,7 +35,7 @@ export default async function ArticlePage({ params }) {
       )}
       {j === 0 && a.facts && (
         <div className="factbox">
-          <div className="ph"><Icon name="i-bolt" small /> Kısaca</div>
+          <div className="ph"><Icon name="i-bolt" small /> Özet bilgiler</div>
           <dl>
             {a.facts.map((f, i) => <Fragment key={i}><dt>{f[0]}</dt><dd>{f[1]}</dd></Fragment>)}
           </dl>
@@ -79,7 +79,7 @@ export default async function ArticlePage({ params }) {
       <ArticleBody>{body}</ArticleBody>
 
       <div className="sources">
-        <b><Icon name="i-shield" small /> Kaynaklar</b>
+        <b><Icon name="i-shield" small /> Haber kaynakları</b>
         <ul style={{ margin: 0, paddingLeft: 18, listStyle: "none" }}>
           {(a.sources || []).map((s, i) => (
             <li key={i}><a href={s[1]} target="_blank" rel="noopener">{s[0]}</a></li>

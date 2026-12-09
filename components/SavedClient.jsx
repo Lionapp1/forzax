@@ -12,15 +12,15 @@ export default function SavedClient({ all }) {
 
   return (
     <>
-      <PageHeader icon="i-bookmark" title="Kayıtlı haberler" description="Daha sonra okumak için kaydettiğin haberler." />
+      <PageHeader icon="i-bookmark" title="Kayıtlı haberler" description="Daha sonra okumak için kaydettiğiniz haberler." />
       {list.length ? (
         <div className="card listcard">{list.map(a => <NewsRow key={a.id} a={a} />)}</div>
       ) : (
         <>
           <div className="empty">
             <Icon name="i-bookmark" />
-            <b>Henüz kayıtlı haberin yok</b>
-            Haber listesindeki yer imi simgesine dokunarak buraya ekleyebilirsin.
+            <b>Henüz kayıtlı haberiniz bulunmuyor</b>
+            Haber listesindeki yer imi simgesini kullanarak haber ekleyebilirsiniz.
           </div>
           <div className="section-h"><h2>Önerilen haberler</h2></div>
           <div className="cards3">{all.slice(0, 3).map(a => <ArticleCard key={a.id} a={a} />)}</div>

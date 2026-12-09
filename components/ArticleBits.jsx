@@ -18,14 +18,15 @@ export function Meta({ a }) {
 }
 
 export function Cover({ a, className = "" }) {
+  const label = a.live ? `Canlı haber · ${a.source || "ForzaX"}` : `${CATS[a.cat].ad} haberi`;
   return (
     <div className={"cover " + (a.renk || "") + " " + className}>
       <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
         <path d="M-20 230 140 60l120 120 180-150v300H-20z" fill="rgba(255,255,255,.07)" />
         <path d="M-20 260 120 130l130 110 170-160" fill="none" stroke="rgba(255,255,255,.22)" strokeWidth="3" />
       </svg>
-      <span className="big">GS</span>
-      <span className="cap"><Icon name="i-shield" /> ForzaX · temsilî kapak</span>
+      <span className="wordmark" aria-hidden="true">Forza<span className="wordmark-x">X</span></span>
+      <span className="cap"><Icon name="i-shield" /> {label}</span>
     </div>
   );
 }
@@ -42,7 +43,7 @@ export function PageHeader({ icon, title, description }) {
 export function Chips({ current }) {
   return (
     <div className="chiprow" aria-label="Kategoriler">
-      <LinkChip href="/kesfet" on={current === "tumu"}>Tümü</LinkChip>
+      <LinkChip href="/kesfet" on={current === "tumu"}>Tüm haberler</LinkChip>
       {Object.keys(CATS).map(k => (
         <LinkChip key={k} href={"/kategori/" + k} on={current === k}>{CATS[k].ad}</LinkChip>
       ))}

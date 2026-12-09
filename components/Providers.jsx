@@ -54,8 +54,6 @@ export default function Providers({ children }) {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = dark ? "#121316" : "#f6f6f4";
-    const icon = document.getElementById("themeicon");
-    if (icon) icon.setAttribute("href", dark ? "#i-sun" : "#i-moon");
   }, [dark]);
 
   const toast = useCallback(msg => {
@@ -63,14 +61,6 @@ export default function Providers({ children }) {
     clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToastMsg(""), 2200);
   }, []);
-
-  const cycleTheme = useCallback(() => {
-    setTheme(t => {
-      const next = t === "system" ? "dark" : t === "dark" ? "light" : "system";
-      toast(next === "dark" ? "Koyu tema etkin" : next === "light" ? "Açık tema etkin" : "Cihaz teması izleniyor");
-      return next;
-    });
-  }, [toast]);
 
   const has = useCallback(id => bookmarks.indexOf(id) >= 0, [bookmarks]);
   const toggle = useCallback(id => {
@@ -84,8 +74,8 @@ export default function Providers({ children }) {
   const value = useMemo(() => ({
     theme, setTheme, serif, setSerif, fs, setFs,
     dark, bookmarks, has, toggle, clearBookmarks,
-    toastMsg, toast, cycleTheme
-  }), [theme, serif, fs, dark, bookmarks, has, toggle, clearBookmarks, toastMsg, toast, cycleTheme]);
+    toastMsg, toast
+  }), [theme, serif, fs, dark, bookmarks, has, toggle, clearBookmarks, toastMsg, toast]);
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }

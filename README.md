@@ -21,7 +21,7 @@ npm run start   # derlenmiş sürüm
 | `lib/articles.js` | Düzenlenmiş statik haberler (`ART`) ve kategoriler (`CATS`) |
 | `lib/news.js` | `news.json` + statik haberleri birleştirir |
 | `styles/globals.css` | Tüm stiller (CSS değişkenleri, açık/koyu tema, responsive) |
-| `public/favicon.svg`, `public/manifest.webmanifest` | PWA simgesi ve ana ekrana ekleme |
+| `public/favicon.svg`, `public/icon-192.png`, `public/icon-512.png`, `public/manifest.webmanifest`, `public/sw.js` | PWA simgeleri, manifest ve çevrimdışı okuma desteği |
 | `news.json` | RSS'ten üretilen canlı haberler |
 | `scripts/fetch-news.js` | Bağımlılıksız RSS çekici (Node 18+) |
 | `.github/workflows/news.yml` | Saatlik güncelleme iş akışı |

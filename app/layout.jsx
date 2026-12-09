@@ -8,12 +8,20 @@ import Footer from "../components/Footer";
 import BottomTabs from "../components/BottomTabs";
 import ToTop from "../components/ToTop";
 import Toast from "../components/Toast";
+import PwaRegister from "../components/PwaRegister";
 
 export const metadata = {
   title: { default: "ForzaX – Galatasaray Haberleri", template: "%s · ForzaX" },
-  description: "ForzaX – Galatasaray haberleri, reklamsız ve göz yormayan okuma deneyimi.",
+  description: "Galatasaray A takımı ve U19 futbol haberleri; reklamsız, sade ve çevrimdışı okuma desteğiyle.",
   manifest: "/manifest.webmanifest",
-  icons: { icon: "/favicon.svg" },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" }
+    ],
+    apple: "/icon-180.png"
+  },
   appleWebApp: { capable: true, title: "ForzaX", statusBarStyle: "default" }
 };
 
@@ -39,6 +47,7 @@ export default function RootLayout({ children }) {
           <BottomTabs />
           <ToTop />
           <Toast />
+          <PwaRegister />
         </Providers>
       </body>
     </html>
