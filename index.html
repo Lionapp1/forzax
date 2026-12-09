@@ -645,16 +645,26 @@ function pageh(ic, h, p) { return '<div class="pageh"><span class="lead-ic">' + 
 
 var TICK = [0, 1, 4].map(function (i) { return ART[i]; });
 var tickI = -1, tickTimer = null;
+/* news.json yüklenirse canlı haberler burada tutulur; statik ART olduğu gibi kalır. */
+var LIVE = [];
+function tickItems() { return LIVE.length ? LIVE.slice(0, 3) : TICK; }
 function ticker() {
-  return '<div class="ticker" role="region" aria-label="Son dakika"><span class="ticker-tag">' + icon("i-bolt", "ic-sm") + "SON DAKİKA</span><div class=\"ticker-view\"><a id=\"tick\" href=\"#/haber/" + TICK[0].id + '">' + esc(TICK[0].title) + "</a></div></div>";
+  var a = tickItems()[0];
+  return '<div class="ticker" role="region" aria-label="Son dakika"><span class="ticker-tag">' + icon("i-bolt", "ic-sm") + "SON DAKİKA</span><div class=\"ticker-view\"><a id=\"tick\" href=\"#/haber/" + a.id + '">' + esc(a.title) + "</a></div></div>";
 }
 function tickStart() {
   clearInterval(tickTimer); tickI = 0;
   tickTimer = setInterval(function () {
     var el = $("#tick"); if (!el) { clearInterval(tickTimer); return; }
-    tickI = (tickI + 1) % TICK.length; var a = TICK[tickI];
+    var list = tickItems();
+    tickI = (tickI + 1) % list.length; var a = list[tickI];
     el.textContent = a.title; el.href = "#/haber/" + a.id; el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
   }, 5000);
+}
+function liveSection(n) {
+  if (!LIVE.length) return "";
+  return '<div class="section-h"><h2>Canlı akış</h2><span class="meta">' + LIVE.length + " haber</span></div>" +
+    '<div class="card listcard">' + LIVE.slice(0, n || 6).map(row).join("") + "</div>";
 }
 
 /* ---------- görünümler ---------- */
@@ -663,7 +673,7 @@ function home() {
   var sec = function (k, title) { return '<div class="section-h"><h2>' + title + '</h2><a class="link" href="#/kategori/' + k + '">Tümü' + icon("i-chevron", "ic-sm") + "</a></div><div class=\"cards3\">" + ART.filter(function (a) { return a.cat === k; }).map(card).join("") + "</div>"; };
   var form = [["AEK", "3-3", "D", "Avrupa"], ["Rizespor", "3-2", "W", "Lig"], ["Beşiktaş", "1-1", "D", "Lig"], ["A. Villa", "1-0", "W", "Avrupa"]];
   var fix = [["23", "Ara", "Muş Spor - Galatasaray", "Z. Türkiye Kupası · 5. ET"], ["4", "Oca", "Galatasaray - Konyaspor", "Süper Kupa · YF"], ["19", "Oca", "Galatasaray - Feyenoord", "Şampiyonlar Ligi"], ["27", "Oca", "Paris SG - Galatasaray", "ŞL · son hafta"]];
-  return ticker() +
+  return ticker() + liveSection(6) +
     '<div class="section-h"><h2>Manşet</h2></div>' +
     '<a class="card lead" href="#/haber/' + lead.id + '">' + cover(lead) + '<div class="body">' + tag(lead) + "<h1>" + esc(lead.title) + "</h1><p>" + esc(lead.dek) + "</p>" + meta(lead) + "</div></a>" +
     '<div class="grid"><div>' +
@@ -682,7 +692,7 @@ function home() {
     "</aside></div>";
 }
 function explore() {
-  return pageh("i-grid", "Keşfet", "Kategoriye göre haberlere göz at.") + chips("tumu") +
+  return pageh("i-grid", "Keşfet", "Kategoriye göre haberlere göz at.") + chips("tumu") + liveSection(10) +
     '<div class="exploreg">' + Object.keys(CATS).map(function (k) {
       return '<a class="exitem" href="#/kategori/' + k + '"><span class="ico">' + icon(CATS[k].ikon) + "</span><b>" + CATS[k].ad + "</b><small>" + ART.filter(function (a) { return a.cat === k; }).length + " haber</small></a>";
     }).join("") + "</div>" +
@@ -691,21 +701,25 @@ function explore() {
 function category(k) {
   var c = CATS[k]; if (!c) return explore();
   var list = ART.filter(function (a) { return a.cat === k; });
-  return pageh(c.ikon, c.ad, c.aciklama + " · " + list.length + " haber") + chips(k) + '<div class="cards3">' + list.map(card).join("") + "</div>";
+  var live = LIVE.filter(function (a) { return a.cat === k; });
+  return pageh(c.ikon, c.ad, c.aciklama + " · " + (list.length + live.length) + " haber") + chips(k) +
+    (live.length ? '<div class="section-h"><h2>Canlı</h2></div><div class="card listcard">' + live.map(row).join("") + "</div>" : "") +
+    '<div class="cards3">' + list.map(card).join("") + "</div>";
 }
 function search(q) {
   return pageh("i-search", "Ara", "Başlık ve özet içinde ara.") +
     '<form class="searchbox art" role="search">' + icon("i-search") + '<input id="q" type="search" placeholder="Örn. Osimhen, Barış Alper" value="' + esc(q) + '" aria-label="Haber ara"><button class="iconbtn" type="submit" aria-label="Ara">' + icon("i-search") + "</button></form><div id=\"results\"></div>";
 }
 function results(q) {
-  var L = (q || "").trim().toLowerCase(), out = $("#results"); if (!out) return;
-  var list = L ? ART.filter(function (a) { return (a.title + " " + a.dek).toLowerCase().indexOf(L) >= 0; }) : ART;
+  var L = (q || "").trim().toLocaleLowerCase("tr"), out = $("#results"); if (!out) return;
+  var all = LIVE.concat(ART);
+  var list = L ? all.filter(function (a) { return (a.title + " " + a.dek).toLocaleLowerCase("tr").indexOf(L) >= 0; }) : all;
   out.innerHTML = '<div class="section-h"><h2>' + (L ? "Sonuçlar" : "Gündemdekiler") + '</h2><span class="meta">' + list.length + " haber</span></div>" +
     (list.length ? '<div class="card listcard">' + list.map(function (a) { return row(a, L); }).join("") + "</div>" :
       '<div class="empty">' + icon("i-search") + "<b>Sonuç yok</b>Anahtar kelimeyi kısaltmayı dene.</div>");
 }
 function saved() {
-  var list = ART.filter(function (a) { return bm.has(a.id); });
+  var list = LIVE.concat(ART).filter(function (a) { return bm.has(a.id); });
   return pageh("i-bookmark", "Kayıtlılar", "Daha sonra okumak için ayırdığın haberler.") +
     (list.length ? '<div class="card listcard">' + list.map(row).join("") + "</div>" :
       '<div class="empty">' + icon("i-bookmark") + "<b>Henüz kayıt yok</b>Haberin yanındaki yer imi simgesine dokun.</div>" +
@@ -725,7 +739,7 @@ function settingsView() {
     "</div>";
 }
 function article(id) {
-  var a = null; ART.forEach(function (x) { if (x.id === id) a = x; });
+  var a = null; LIVE.concat(ART).forEach(function (x) { if (x.id === id) a = x; });
   if (!a) return '<div class="empty">' + icon("i-news") + "<b>Haber bulunamadı</b><a class=\"btn\" href=\"#/\">Ana sayfaya dön</a></div>";
   var next = ART[(ART.indexOf(a) + 1) % ART.length];
   var rel = ART.filter(function (x) { return x.cat === a.cat && x.id !== a.id; }).slice(0, 3);
@@ -834,7 +848,21 @@ window.addEventListener("scroll", function () {
   $("#totop").classList.toggle("show", scrollY > 500);
 }, { passive: true });
 
-applyTheme(); save(); route();
+/* ---------- başlangıç: önce statik içerik çizilir, news.json gelirse canlı eklenir ---------- */
+function boot() {
+  applyTheme(); save(); route();
+  fetch("news.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("news.json yok"); return r.json(); })
+    .then(function (d) {
+      if (!d || !Array.isArray(d.items)) return;
+      LIVE = d.items.filter(function (a) {
+        return a && a.id && a.title && a.cat && CATS[a.cat] && a.url && Array.isArray(a.sources);
+      });
+      if (LIVE.length) route();
+    })
+    .catch(function () { /* dosya yoksa veya hata varsa statik içerikle devam et */ });
+}
+boot();
 })();
 
 </script>
