@@ -1,48 +1,34 @@
 # forzax
 
-Galatasaray haberleri için reklamsız, sade, tek sayfalık okuyucu. `index.html` tek başına çalışır; sunucu/build gerekmez.
+Galatasaray haberleri için reklamsız, sade okuyucu. Next.js (App Router) + React + düz CSS.
 
-## Canlı haber akışı
-
-`news.json`, RSS beslemelerinden otomatik üretilir. Kaynaklar:
-
-- Galatasaray.org (`/xml/gs.rss`)
-- Ajansspor (`/feed`)
-- Habertürk (`/rss`)
-- İrthaber (`/rss`)
-- Odatv (`/rss`)
-- Milliyet spor (`/rss/spor.xml`)
-
-Haberler Galatasaray ile ilgili olacak şekilde süzülür, kategoriye ayrılır, tekrar eden başlıklar atılır ve en yeni 24 haber tutulur.
-
-### Otomatik güncelleme
-
-`.github/workflows/news.yml` saatlik olarak (ayrıca manuel tetiklenebilir) şunları yapar:
-
-1. `scripts/fetch-news.js` beslemeleri çeker ve `news.json` dosyasını günceller.
-2. İçerik değiştiyse değişikliği `main` dalına işler.
-3. GitHub → Vercel bağlantısı sayesinde yeni commit otomatik olarak yeniden dağıtılır.
-
-İçerik aynıysa dosya yazılmaz; böylece boşa commit/deploy oluşmaz.
-
-Yerel olarak elle güncellemek için:
+## Çalıştırma
 
 ```bash
-node scripts/fetch-news.js   # Node 18+
+npm install
+npm run dev     # http://127.0.0.1:3000
+npm run build   # üretim derlemesi
+npm run start   # derlenmiş sürüm
 ```
-
-`news.json` bulunamazsa veya okunamazsa uygulama sessizce `index.html` içindeki derlenmiş haberlere döner; yani mevcut içerik her zaman çalışır.
 
 ## Yapı
 
-| Dosya | Açıklama |
+| Yol | Açıklama |
 | --- | --- |
-| `index.html` | Arayüz, stiller, statik haberler (`ART`) ve uygulama mantığı |
-| `news.json` | Otomatik çekilen canlı haberler ( Actions tarafından üretilir ) |
-| `scripts/fetch-news.js` | RSS çekici, bağımlılıksız Node betiği |
+| `app/` | Sayfalar: `/`, `/kesfet`, `/kategori/[kategori]`, `/haber/[id]`, `/arama`, `/kayitli`, `/ayarlar` |
+| `components/` | TopBar, BottomTabs, Ticker, NewsRow, ArticleCard, ikonlar, ayarlar vb. |
+| `lib/articles.js` | Düzenlenmiş statik haberler (`ART`) ve kategoriler (`CATS`) |
+| `lib/news.js` | `news.json` + statik haberleri birleştirir |
+| `styles/globals.css` | Tüm stiller (CSS değişkenleri, açık/koyu tema, responsive) |
+| `public/favicon.svg`, `public/manifest.webmanifest` | PWA simgesi ve ana ekrana ekleme |
+| `news.json` | RSS'ten üretilen canlı haberler |
+| `scripts/fetch-news.js` | Bağımlılıksız RSS çekici (Node 18+) |
 | `.github/workflows/news.yml` | Saatlik güncelleme iş akışı |
-| `favicon.svg`, `manifest.webmanifest` | Tarayıcı simgesi ve "ana ekrana ekle" desteği |
 
-> Arama başlık, özet ve haber metnini kapsar. Canlı akışın üstünde kaç dakika önce güncellendiği gösterilir; `news.json` yoksa uygulama statik haberlere döner.
+**Veri akışı:** GitHub Actions saatlik olarak RSS beslemelerinden `news.json` üretir; içerik değişirse commit atar, Vercel yeni commit'i derleyip dağıtır. `news.json` yoksa uygulama `lib/articles.js` içindeki statik haberlerle çalışır.
 
-> Kategori eklemek için `CATS` ve ilgili SVG icon'unu; yeni sabit haber için `ART` dizisini düzenle. Tema renklerini değiştirirken `:root` ve `:root[data-theme="dark"]` bloklarının ikisini birlikte güncelle.
+**Kaynaklar:** Galatasaray.org, Ajansspor, Habertürk, İrthaber, Odatv, Milliyet spor.
+
+**Tercihler:** Tema, yazı tipi/boyutu ve yer imleri `localStorage` anahtarları `forzax.set` / `forzax.bm` içinde saklanır; eski sürümden taşınır.
+
+> Yeni sabit haber için `lib/articles.js` dizisine, yeni kategori için `CATS` ve ilgili SVG ikonuna (`components/IconSprites.jsx`) ekleme yap. Tema rengi değiştirilecekse `styles/globals.css` içindeki `:root` ve `:root[data-theme="dark"]` bloklarının ikisi birlikte güncellenmeli.

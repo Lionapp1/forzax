@@ -1,0 +1,21 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import Icon from "./Icon";
+
+const TABS = [["/", "Ana Sayfa", "i-home"], ["/kesfet", "Keşfet", "i-grid"], ["/kayitli", "Kayıtlı", "i-bookmark"], ["/arama", "Ara", "i-search"]];
+
+export default function BottomTabs() {
+  const path = usePathname();
+  const active = path.startsWith("/haber/") ? "/" : path;
+  return (
+    <nav className="tabs" aria-label="Alt menü">
+      {TABS.map(([href, label, icon]) => (
+        <Link key={href} className={active === href ? "on" : ""} href={href}>
+          <Icon name={icon} /> {label}
+        </Link>
+      ))}
+    </nav>
+  );
+}

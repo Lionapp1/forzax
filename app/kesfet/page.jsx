@@ -1,0 +1,31 @@
+import Link from "next/link";
+import { CATS } from "../../lib/articles";
+import { ALL, LIVE, LIVE_AT } from "../../lib/news";
+import Icon from "../../components/Icon";
+import { PageHeader, Chips } from "../../components/ArticleBits";
+import LiveSection from "../../components/LiveSection";
+import NewsRow from "../../components/NewsRow";
+
+export const metadata = { title: "Keşfet" };
+
+export default function ExplorePage() {
+  const all = ALL.slice().sort((a, b) => new Date(b.date) - new Date(a.date));
+  return (
+    <>
+      <PageHeader icon="i-grid" title="Keşfet" description="Kategoriye göre haberlere göz at." />
+      <Chips current="tumu" />
+      <LiveSection items={LIVE} at={LIVE_AT} n={5} />
+      <div className="exploreg">
+        {Object.keys(CATS).map(k => (
+          <Link className="exitem" href={"/kategori/" + k} key={k}>
+            <span className="ico"><Icon name={CATS[k].ikon} /></span>
+            <b>{CATS[k].ad}</b>
+            <small>{all.filter(a => a.cat === k).length} haber</small>
+          </Link>
+        ))}
+      </div>
+      <div className="section-h"><h2>Tüm haberler</h2></div>
+      <div className="card listcard">{all.map(a => <NewsRow key={a.id} a={a} />)}</div>
+    </>
+  );
+}

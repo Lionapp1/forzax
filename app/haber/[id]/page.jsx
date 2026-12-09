@@ -1,0 +1,101 @@
+import { Fragment } from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CATS } from "../../../lib/articles";
+import { ALL, articleById } from "../../../lib/news";
+import Icon from "../../../components/Icon";
+import { Tag, Cover } from "../../../components/ArticleBits";
+import ArticleCard from "../../../components/ArticleCard";
+import ArticleTools from "../../../components/ArticleTools";
+import ArticleBody from "../../../components/ArticleBody";
+
+export function generateStaticParams() {
+  return ALL.map(a => ({ id: a.id }));
+}
+
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const a = articleById(id);
+  return { title: a ? a.title : "Haber bulunamadı" };
+}
+
+export default async function ArticlePage({ params }) {
+  const { id } = await params;
+  const a = articleById(id);
+  if (!a) notFound();
+
+  const next = ALL[(ALL.indexOf(a) + 1) % ALL.length];
+  const rel = ALL.filter(x => x.cat === a.cat && x.id !== a.id).slice(0, 3);
+
+  const body = a.body.map((p, j) => (
+    <div key={j}>
+      <p>{p}</p>
+      {j === 0 && a.quote && (
+        <div className="pull">“{a.quote}”<cite>— {a.quoteBy}</cite></div>
+      )}
+      {j === 0 && a.facts && (
+        <div className="factbox">
+          <div className="ph"><Icon name="i-bolt" small /> Kısaca</div>
+          <dl>
+            {a.facts.map((f, i) => <Fragment key={i}><dt>{f[0]}</dt><dd>{f[1]}</dd></Fragment>)}
+          </dl>
+        </div>
+      )}
+    </div>
+  ));
+
+  const dateStr = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(a.date));
+  const words = a.body.join(" ").split(/\s+/).length;
+  const readMin = Math.max(1, Math.round(words / 200));
+
+  return (
+    <>
+      <nav className="crumb" aria-label="breadcrumb">
+        <Link href="/">Ana Sayfa</Link>
+        <Icon name="i-chevron" small />
+        <Link href={"/kategori/" + a.cat}>{CATS[a.cat].ad}</Link>
+      </nav>
+      <header className="art-head">
+        <Tag a={a} />
+        <h1>{a.title}</h1>
+        <p className="dek">{a.dek}</p>
+        <div className="art-bar">
+          <div className="meta">
+            <span><Icon name="i-cal" small /> {dateStr}</span>
+            <span><Icon name="i-eye" small /> {readMin} dk okuma</span>
+          </div>
+          <ArticleTools id={a.id} />
+        </div>
+      </header>
+
+      {a.score && (
+        <div className="score">
+          <div className="tm">{a.score.a}</div>
+          <div className="num">{a.score.n}<small>{a.score.lig}</small></div>
+          <div className="tm">{a.score.b}</div>
+        </div>
+      )}
+      <Cover a={a} className="art-cover" />
+      <ArticleBody>{body}</ArticleBody>
+
+      <div className="sources">
+        <b><Icon name="i-shield" small /> Kaynaklar</b>
+        <ul style={{ margin: 0, paddingLeft: 18, listStyle: "none" }}>
+          {(a.sources || []).map((s, i) => (
+            <li key={i}><a href={s[1]} target="_blank" rel="noopener">{s[0]}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div className="art-foot">
+        <Link className="btn solid" href={"/haber/" + next.id}><Icon name="i-arrow" small /> Sıradaki haber</Link>
+        <Link className="btn" href="/">Ana sayfa</Link>
+      </div>
+      {rel.length > 0 && (
+        <>
+          <div className="section-h"><h2>İlgili haberler</h2></div>
+          <div className="cards3">{rel.map(x => <ArticleCard key={x.id} a={x} />)}</div>
+        </>
+      )}
+    </>
+  );
+}

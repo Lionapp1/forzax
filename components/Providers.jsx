@@ -1,0 +1,91 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+
+const AppCtx = createContext(null);
+export function useApp() {
+  const v = useContext(AppCtx);
+  if (!v) throw new Error("Providers bulunamadı");
+  return v;
+}
+
+export default function Providers({ children }) {
+  const [theme, setTheme] = useState("system");
+  const [serif, setSerif] = useState(true);
+  const [fs, setFs] = useState(19);
+  const [bookmarks, setBookmarks] = useState([]);
+  const [systemDark, setSystemDark] = useState(false);
+  const [toastMsg, setToastMsg] = useState("");
+  const [ready, setReady] = useState(false);
+  const toastTimer = useRef(null);
+
+  useEffect(() => {
+    try {
+      const s = JSON.parse(localStorage.getItem("forzax.set") || "{}");
+      if (["system", "light", "dark"].includes(s.theme)) setTheme(s.theme);
+      if (typeof s.serif === "boolean") setSerif(s.serif);
+      if (typeof s.fs === "number") setFs(Math.min(23, Math.max(15, s.fs)));
+      const b = JSON.parse(localStorage.getItem("forzax.bm") || "[]");
+      if (Array.isArray(b)) setBookmarks(b);
+    } catch (_) { /* bozuk kayıt varsa varsayılanlarla devam */ }
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    localStorage.setItem("forzax.set", JSON.stringify({ theme, serif, fs }));
+    localStorage.setItem("forzax.bm", JSON.stringify(bookmarks));
+  }, [ready, theme, serif, fs, bookmarks]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme:dark)");
+    setSystemDark(mq.matches);
+    const fn = e => setSystemDark(e.matches);
+    if (mq.addEventListener) mq.addEventListener("change", fn);
+    else if (mq.addListener) mq.addListener(fn);
+    return () => {
+      if (mq.removeEventListener) mq.removeEventListener("change", fn);
+      else if (mq.removeListener) mq.removeListener(fn);
+    };
+  }, []);
+
+  const dark = theme === "dark" || (theme === "system" && systemDark);
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? "#121316" : "#f6f6f4";
+    const icon = document.getElementById("themeicon");
+    if (icon) icon.setAttribute("href", dark ? "#i-sun" : "#i-moon");
+  }, [dark]);
+
+  const toast = useCallback(msg => {
+    setToastMsg(msg);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToastMsg(""), 2200);
+  }, []);
+
+  const cycleTheme = useCallback(() => {
+    setTheme(t => {
+      const next = t === "system" ? "dark" : t === "dark" ? "light" : "system";
+      toast(next === "dark" ? "Koyu mod" : next === "light" ? "Açık mod" : "Cihaz ayarı takip ediliyor");
+      return next;
+    });
+  }, [toast]);
+
+  const has = useCallback(id => bookmarks.indexOf(id) >= 0, [bookmarks]);
+  const toggle = useCallback(id => {
+    const on = bookmarks.indexOf(id) < 0;
+    setBookmarks(list => on ? list.concat(id) : list.filter(x => x !== id));
+    toast(on ? "Kaydedildi" : "Kayıt kaldırıldı");
+    return on;
+  }, [bookmarks, toast]);
+  const clearBookmarks = useCallback(() => { setBookmarks([]); toast("Kayıtlılar temizlendi"); }, [toast]);
+
+  const value = useMemo(() => ({
+    theme, setTheme, serif, setSerif, fs, setFs,
+    dark, bookmarks, has, toggle, clearBookmarks,
+    toastMsg, toast, cycleTheme
+  }), [theme, serif, fs, dark, bookmarks, has, toggle, clearBookmarks, toastMsg, toast, cycleTheme]);
+
+  return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
+}
