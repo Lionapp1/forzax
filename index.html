@@ -44,7 +44,7 @@ img,svg{max-width:100%}
 ::selection{background:var(--brand);color:#fff}
 .skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;border-radius:8px;z-index:100}
 .skip:focus{left:8px}
-.ic{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.ic{display:block;width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .ic-sm{width:18px;height:18px}
 
 /* ---------- top bar ---------- */
@@ -60,13 +60,12 @@ img,svg{max-width:100%}
 .nav a:hover{background:var(--surface-2);color:var(--text)}
 .nav a.on{background:var(--text);color:var(--bg)}
 .topbar .grow{flex:1}
-.iconbtn{width:40px;height:40px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;color:var(--text);
+.iconbtn{position:relative;width:40px;height:40px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;color:var(--text);
   transition:background .15s,transform .12s}
 .iconbtn:hover{background:var(--surface-2)}
 .iconbtn:active{transform:scale(.92)}
-.iconbtn .dot{position:absolute;transform:translate(13px,-13px);width:8px;height:8px;border-radius:50%;background:var(--brand);opacity:0;transition:opacity .2s}
+.iconbtn .dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--brand);opacity:0;transition:opacity .2s}
 .iconbtn .dot.show{opacity:1}
-.iconbtn{position:relative}
 
 /* ---------- layout ---------- */
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
@@ -99,7 +98,7 @@ a.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .cover svg{position:absolute;inset:0;width:100%;height:100%}
 .cover .big{position:absolute;right:12px;bottom:-14px;font-size:clamp(96px,18vw,150px);font-weight:900;color:rgba(255,255,255,.09);letter-spacing:-6px;line-height:1;user-select:none}
 .cover .cap{position:relative;padding:12px 16px;color:#fff;font-size:12px;font-weight:600;opacity:.85;display:flex;align-items:center;gap:6px}
-.cover .cap svg{position:static;width:14px;height:14px;height:14px;flex:none}
+.cover .cap svg{position:static;width:14px;height:14px;flex:none}
 .cover-gold{background:linear-gradient(145deg,#c9961f,#f0c25a 55%,#a8761a)}
 .cover-slate{background:linear-gradient(145deg,#2c3139,#4a515c 55%,#2a2e35)}
 .cover-mix{background:linear-gradient(135deg,#a4121c 0%,#a4121c 62%,#f0c25a 62%,#c9961f 100%)}
@@ -120,9 +119,6 @@ h1,h2,h3{line-height:1.22;letter-spacing:-.3px}
 
 .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
 .row:last-child{border-bottom:0}
-.rlink{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
-.rlink{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
-.rlink{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
 .rlink{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
 .row .t{flex:1;min-width:0}
 .row .t h3{margin:0 0 4px;font-size:16px;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -277,17 +273,6 @@ mark{background:var(--gold-soft);color:var(--text);border-radius:3px;padding:0 2
 @media (max-width:767px){.nav{display:none}}
 @media (min-width:768px) and (max-width:1023px){.nav a{padding:8px 10px}}
 <style>
-.rlink{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
-.rlink:hover h3{color:var(--brand)}
-.cover .cap svg{width:14px;height:14px}
-.art-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.onfont{color:var(--brand)!important;background:var(--brand-soft)!important}
-.sources ul li{margin:5px 0}
-</style><style>
-.rlink{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
-.rlink:hover h3{color:var(--brand)}
-.cover .cap svg{width:14px;height:14px}
-.art-body.sans{font-family:var(--font-ui)}
 .art-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .onfont{color:var(--brand)!important;background:var(--brand-soft)!important}
 .sources ul li{margin:5px 0}
@@ -305,9 +290,9 @@ mark{background:var(--gold-soft);color:var(--text);border-radius:3px;padding:0 2
     </a>
     <nav class="nav" id="nav" aria-label="Ana menü"></nav>
     <div class="grow"></div>
-    <button class="iconbtn" data-go="#/arama" aria-label="Ara"><svg class="ic"><use href="#i-search"/></svg></button>
-    <button class="iconbtn" id="bmtop" data-go="#/kayitli" aria-label="Kaydedilenler"><svg class="ic"><use href="#i-bookmark"/></svg><i class="dot" id="bmdot"></i></button>
-    <button class="iconbtn" id="themebtn" aria-label="Koyu / açık mod"><svg class="ic" id="themeicon"><use href="#i-moon"/></svg></button>
+    <button class="iconbtn" data-go="#/arama" aria-label="Ara"><svg class="ic" viewBox="0 0 24 24"><use href="#i-search"/></svg></button>
+    <button class="iconbtn" id="bmtop" data-go="#/kayitli" aria-label="Kaydedilenler"><svg class="ic" viewBox="0 0 24 24"><use href="#i-bookmark"/></svg><i class="dot" id="bmdot"></i></button>
+    <button class="iconbtn" id="themebtn" aria-label="Koyu / açık mod"><svg class="ic" id="themeicon" viewBox="0 0 24 24"><use href="#i-moon"/></svg></button>
   </div>
 </header>
 
@@ -347,7 +332,7 @@ mark{background:var(--gold-soft);color:var(--text);border-radius:3px;padding:0 2
   <a href="#/ayarlar">Okuma ayarları</a>
 </footer>
 <nav class="tabs" id="tabs" aria-label="Alt menü"></nav>
-<button class="totop" id="totop" aria-label="Yukarı çık"><svg class="ic"><use href="#i-arrow"/></svg></button>
+<button class="totop" id="totop" aria-label="Yukarı çık"><svg class="ic" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -581,7 +566,7 @@ var MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", 
 function fmt(t) { var x = new Date(t); return x.getDate() + " " + MONTHS[x.getMonth()] + " " + x.getFullYear(); }
 function ago(t) { var m = Math.round((Date.now() - new Date(t)) / 6e4); if (m < 1) return "Şimdi"; if (m < 60) return m + " dk önce"; var h = Math.floor(m / 60); return h < 24 ? h + " sa önce" : Math.floor(h / 24) + " gün önce"; }
 function mins(text) { return Math.max(1, Math.round(text.split(/\s+/).length / 200)); }
-function icon(n, cls) { return '<svg class="ic ' + (cls || "") + '" aria-hidden="true"><use href="#' + n + '"/></svg>'; }
+function icon(n, cls) { return '<svg class="ic ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true"><use href="#' + n + '"/></svg>'; }
 
 /* ---------- durum ---------- */
 var LS = "forzax.";
@@ -629,7 +614,7 @@ function cover(a, cls) {
 function coverThumb(a) { return '<span class="thumb" style="background:' + (GRAD[a.renk] || "linear-gradient(135deg,#7d0d14,#c3141f)") + '"></span>'; }
 function tag(a) { return '<span class="tag ' + (a.badgeCls || "") + '">' + esc(a.badge || CATS[a.cat].ad) + "</span>"; }
 function meta(a) { return '<div class="meta"><span>' + icon("i-clock", "ic-sm") + ago(a.date) + "</span><span>" + mins(a.body.join(" ")) + " dk okuma</span></div>"; }
-function bmBtn(a) { return '<button class="iconbtn bmark" data-bm="' + a.id + '" aria-pressed="' + bm.has(a.id) + '" aria-label="Habere kaydet"><svg class="ic ic-sm" aria-hidden="true"><use href="' + (bm.has(a.id) ? "#i-bookmark-f" : "#i-bookmark") + '"/></svg></button>'; }
+function bmBtn(a) { return '<button class="iconbtn bmark" data-bm="' + a.id + '" aria-pressed="' + bm.has(a.id) + '" aria-label="Habere kaydet"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="' + (bm.has(a.id) ? "#i-bookmark-f" : "#i-bookmark") + '"/></svg></button>'; }
 function card(a) { return '<a class="card scard" href="#/haber/' + a.id + '">' + cover(a) + '<div class="cbody">' + tag(a) + "<h3>" + esc(a.title) + "</h3><p>" + esc(a.dek) + "</p>" + meta(a) + "</div></a>"; }
 function row(a, hl) {
   hl = typeof hl === "string" ? hl : "";
