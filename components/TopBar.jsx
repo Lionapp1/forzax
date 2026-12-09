@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 import { useApp } from "./Providers";
 
-const NAV = [["/", "Ana Sayfa"], ["/kategori/transfer", "Transfer"], ["/kategori/mac", "Maç"], ["/kategori/gundem", "Gündem"], ["/arama", "Ara"]];
+const NAV = [["/", "Ana sayfa"], ["/kesfet", "Keşfet"], ["/kategori/transfer", "Transfer"], ["/kategori/mac", "Maç"], ["/kategori/gundem", "Gündem"]];
 
 export default function TopBar() {
   const path = usePathname();
@@ -29,12 +29,17 @@ export default function TopBar() {
           ))}
         </nav>
         <div className="grow" />
-        <Link className="iconbtn" href="/arama" aria-label="Ara"><Icon name="i-search" /></Link>
-        <Link className="iconbtn" href="/kayitli" aria-label="Kaydedilenler">
+        <Link className="iconbtn top-only" href="/arama" aria-label="Haber ara">
+          <Icon name="i-search" />
+        </Link>
+        <Link className="iconbtn top-only" href="/kayitli" aria-label="Kayıtlı haberler">
           <Icon name="i-bookmark" />
           <i className={"dot" + (bookmarks.length ? " show" : "")} id="bmdot" />
         </Link>
-        <button type="button" className="iconbtn" id="themebtn" aria-label="Koyu / açık mod" onClick={cycleTheme}>
+        <Link className="iconbtn" href="/ayarlar" aria-label="Okuma ayarları">
+          <Icon name="i-settings" />
+        </Link>
+        <button type="button" className="iconbtn" id="themebtn" aria-label="Tema değiştir" onClick={cycleTheme}>
           <svg className="ic" id="themeicon" viewBox="0 0 24 24" aria-hidden="true"><use href={dark ? "#i-sun" : "#i-moon"} /></svg>
         </button>
       </div>

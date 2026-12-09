@@ -19,7 +19,7 @@ export default function SearchClient({ initialQ, all }) {
 
   return (
     <>
-      <PageHeader icon="i-search" title="Ara" description="Başlık, özet ve haber metninde ara." />
+      <PageHeader icon="i-search" title="Haber ara" description="Başlık, özet ve haber metinlerinde ara." />
       <form className="searchbox art" role="search" onSubmit={e => e.preventDefault()}>
         <Icon name="i-search" />
         <input id="q" type="search" value={q} onChange={e => setQ(e.target.value)}
@@ -35,8 +35,8 @@ export default function SearchClient({ initialQ, all }) {
       ) : (
         <div className="empty">
           <Icon name="i-search" />
-          <b>Sonuç yok</b>
-          Anahtar kelimeyi kısaltmayı dene.
+          <b>Sonuç bulunamadı</b>
+          Farklı veya daha kısa bir anahtar kelime deneyin.
         </div>
       )}
     </>

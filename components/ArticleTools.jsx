@@ -13,8 +13,8 @@ export default function ArticleTools({ id }) {
       if (navigator.share) await navigator.share(data);
       else if (navigator.clipboard) {
         await navigator.clipboard.writeText(data.url);
-        toast("Bağlantı kopyalandı");
-      } else toast("Bağlantıyı adres çubuğundan kopyala");
+        toast("Bağlantı panoya kopyalandı");
+      } else toast("Bağlantıyı adres çubuğundan kopyalayabilirsiniz");
     } catch (_) { /* kullanıcı paylaşımı iptal etti */ }
   };
 

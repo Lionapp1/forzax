@@ -17,7 +17,7 @@ export default function HomePage() {
     <>
       <div className="section-h">
         <h2>{title}</h2>
-        <Link className="link" href={"/kategori/" + k}>Tümü<Icon name="i-chevron" small /></Link>
+        <Link className="link" href={"/kategori/" + k}>Tümünü gör<Icon name="i-chevron" small /></Link>
       </div>
       <div className="cards3">{ART.filter(a => a.cat === k).map(a => <ArticleCard key={a.id} a={a} />)}</div>
     </>
@@ -26,7 +26,7 @@ export default function HomePage() {
     <>
       <div className="section-h">
         <h2>Son dakika</h2>
-        <Link className="link" href="/kesfet">Tümü<Icon name="i-chevron" small /></Link>
+        <Link className="link" href="/kesfet">Tümünü gör<Icon name="i-chevron" small /></Link>
       </div>
       <div className="card listcard">{son.map(a => <NewsRow key={a.id} a={a} />)}</div>
     </>

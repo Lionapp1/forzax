@@ -67,7 +67,7 @@ export default function Providers({ children }) {
   const cycleTheme = useCallback(() => {
     setTheme(t => {
       const next = t === "system" ? "dark" : t === "dark" ? "light" : "system";
-      toast(next === "dark" ? "Koyu mod" : next === "light" ? "Açık mod" : "Cihaz ayarı takip ediliyor");
+      toast(next === "dark" ? "Koyu tema etkin" : next === "light" ? "Açık tema etkin" : "Cihaz teması izleniyor");
       return next;
     });
   }, [toast]);
@@ -76,10 +76,10 @@ export default function Providers({ children }) {
   const toggle = useCallback(id => {
     const on = bookmarks.indexOf(id) < 0;
     setBookmarks(list => on ? list.concat(id) : list.filter(x => x !== id));
-    toast(on ? "Kaydedildi" : "Kayıt kaldırıldı");
+    toast(on ? "Haber kaydedildi" : "Kayıt kaldırıldı");
     return on;
   }, [bookmarks, toast]);
-  const clearBookmarks = useCallback(() => { setBookmarks([]); toast("Kayıtlılar temizlendi"); }, [toast]);
+  const clearBookmarks = useCallback(() => { setBookmarks([]); toast("Tüm kayıtlar silindi"); }, [toast]);
 
   const value = useMemo(() => ({
     theme, setTheme, serif, setSerif, fs, setFs,

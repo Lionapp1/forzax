@@ -263,7 +263,7 @@ mark{background:var(--gold-soft);color:var(--text);border-radius:3px;padding:0 2
 @media (min-width:768px){.toast{bottom:28px}}
 .view{animation:fade .3s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (max-width:767px){.nav{display:none}}
+@media (max-width:767px){.nav{display:none}.topbar .top-only{display:none}}
 @media (min-width:768px) and (max-width:1023px){.nav a{padding:8px 10px}}
 
 .art-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}

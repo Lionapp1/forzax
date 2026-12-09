@@ -12,7 +12,7 @@ export default function ExplorePage() {
   const all = ALL.slice().sort((a, b) => new Date(b.date) - new Date(a.date));
   return (
     <>
-      <PageHeader icon="i-grid" title="Keşfet" description="Kategoriye göre haberlere göz at." />
+      <PageHeader icon="i-grid" title="Keşfet" description="Haberleri kategori ve tarihe göre keşfet." />
       <Chips current="tumu" />
       <LiveSection items={LIVE} at={LIVE_AT} n={5} />
       <div className="exploreg">

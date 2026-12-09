@@ -51,7 +51,7 @@ export default async function ArticlePage({ params }) {
   return (
     <>
       <nav className="crumb" aria-label="breadcrumb">
-        <Link href="/">Ana Sayfa</Link>
+        <Link href="/">Ana sayfa</Link>
         <Icon name="i-chevron" small />
         <Link href={"/kategori/" + a.cat}>{CATS[a.cat].ad}</Link>
       </nav>
@@ -62,7 +62,7 @@ export default async function ArticlePage({ params }) {
         <div className="art-bar">
           <div className="meta">
             <span><Icon name="i-cal" small /> {dateStr}</span>
-            <span><Icon name="i-eye" small /> {readMin} dk okuma</span>
+            <span><Icon name="i-eye" small /> {readMin} dk okuma süresi</span>
           </div>
           <ArticleTools id={a.id} />
         </div>

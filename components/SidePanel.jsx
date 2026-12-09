@@ -14,7 +14,7 @@ export default function SidePanel() {
   return (
     <aside className="side">
       <div className="panel">
-        <div className="ph"><Icon name="i-chart" /> Cimbom&apos;un durumu</div>
+        <div className="ph"><Icon name="i-chart" /> Galatasaray&apos;ın durumu</div>
         <div className="team">
           <svg className="crest" viewBox="0 0 30 34" aria-hidden="true">
             <path d="M15 1 28 6v10c0 8-5.5 14.5-13 17C7.5 30.5 2 24 2 16V6z" fill="#a4121c" />
@@ -35,7 +35,7 @@ export default function SidePanel() {
             </div>
           ))}
         </div>
-        <p className="note">Yeniden eskiye son dört maç. Galibiyet, beraberlik ve mağlubiyet için W / D / L kullanıldı.</p>
+        <p className="note">Son dört maç, yeniden eskiye sıralı. W: galibiyet, D: beraberlik, L: mağlubiyet.</p>
       </div>
       <div className="panel">
         <div className="ph"><Icon name="i-cal" /> Yaklaşan maçlar</div>
@@ -56,7 +56,7 @@ export default function SidePanel() {
       </div>
       <Link className="promo" href="/ayarlar">
         <Icon name="i-type" />
-        <div><b>İstediğin gibi oku</b><p>Yazı boyutu, kitap fontu ve koyu mod.</p></div>
+        <div><b>Okuma ayarları</b><p>Yazı boyutu, yazı tipi ve tema tercihleri.</p></div>
       </Link>
     </aside>
   );
