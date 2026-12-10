@@ -3,6 +3,7 @@
 import { useApp } from "./Providers";
 import Icon from "./Icon";
 import { PageHeader } from "./ArticleBits";
+import SocialLinks from "./SocialLinks";
 
 export default function SettingsClient() {
   const { theme, setTheme, serif, setSerif, fs, setFs, bookmarks, clearBookmarks } = useApp();
@@ -41,6 +42,11 @@ export default function SettingsClient() {
           <div className="tx"><b>Kayıtlı haberler</b><small>Bu cihazda {bookmarks.length} kayıtlı haber saklanıyor</small></div>
           <button type="button" className="btn" id="clearbm" onClick={clearBookmarks}>Tüm kayıtları sil</button>
         </div>
+      </div>
+      <div className="panel settings-social">
+        <div className="ph"><Icon name="i-share" /> Sosyal medya</div>
+        <SocialLinks />
+        <p className="note">Instagram ve Threads&apos;te @forzagundem hesabını takip edebilirsiniz.</p>
       </div>
     </>
   );

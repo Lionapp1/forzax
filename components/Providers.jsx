@@ -56,6 +56,15 @@ export default function Providers({ children }) {
     if (meta) meta.content = dark ? "#121316" : "#f6f6f4";
   }, [dark]);
 
+  useEffect(() => {
+    if (!window.matchMedia("(pointer: coarse)").matches) return;
+    const preventContextMenu = event => {
+      if (!event.target.closest?.("input, textarea, .art-body")) event.preventDefault();
+    };
+    document.addEventListener("contextmenu", preventContextMenu);
+    return () => document.removeEventListener("contextmenu", preventContextMenu);
+  }, []);
+
   const toast = useCallback(msg => {
     setToastMsg(msg);
     clearTimeout(toastTimer.current);
