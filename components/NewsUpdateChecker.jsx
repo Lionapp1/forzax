@@ -1,9 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 
 export default function NewsUpdateChecker({ currentAt }) {
+  const pathname = usePathname();
   const [available, setAvailable] = useState(false);
 
   const check = useCallback(async () => {
@@ -34,7 +36,7 @@ export default function NewsUpdateChecker({ currentAt }) {
     };
   }, [check, currentAt]);
 
-  if (!available) return null;
+  if (!available || pathname?.startsWith("/haber/")) return null;
 
   return (
     <div className="update-pill" role="status" aria-live="polite">

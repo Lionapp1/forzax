@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 
-const TABS = [["/", "Ana sayfa", "i-home"], ["/kesfet", "Keşfet", "i-grid"], ["/kayitli", "Kayıtlılar", "i-bookmark"], ["/arama", "Ara", "i-search"]];
+const TABS = [["/", "Ana sayfa", "i-home"], ["/kesfet", "Keşfet", "i-grid"], ["/arama", "Ara", "i-search"], ["/kayitli", "Kayıtlılar", "i-bookmark"]];
 
 export default function BottomTabs() {
   const path = usePathname();

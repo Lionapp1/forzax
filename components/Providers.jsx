@@ -57,9 +57,12 @@ export default function Providers({ children }) {
   }, [dark]);
 
   useEffect(() => {
-    if (!window.matchMedia("(pointer: coarse)").matches) return;
+    const standalone = window.matchMedia("(display-mode: standalone)").matches;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    if (!standalone && !coarse) return;
+    const allowedSelector = standalone ? "input, textarea" : "input, textarea, .art-body";
     const preventContextMenu = event => {
-      if (!event.target.closest?.("input, textarea, .art-body")) event.preventDefault();
+      if (!event.target.closest?.(allowedSelector)) event.preventDefault();
     };
     document.addEventListener("contextmenu", preventContextMenu);
     return () => document.removeEventListener("contextmenu", preventContextMenu);

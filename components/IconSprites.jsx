@@ -19,6 +19,8 @@ export default function IconSprites() {
     <g id="i-ball"><circle cx="12" cy="12" r="9"/><path d="M12 7.2 16 10.2 14.5 15h-5L8 10.2zM12 3v4.2M16 10.2l4.6-1.4M14.5 15l2.9 4.3M9.5 15l-2.9 4.3M8 10.2 3.4 8.8"/></g>
   
     <g id="i-arrow"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></g>
+
+    <g id="i-back"><path d="M19 12H5M11 6l-6 6 6 6"/></g>
   
     <g id="i-trend"><path d="M3 16.5 9.5 10l4 4L21 6.5M14.5 6.5H21V13"/></g>
   
