@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 import ArticleBack from "./ArticleBack";
-import BookmarkButton from "./BookmarkButton";
 
 const NAV = [["/", "Ana sayfa"], ["/kesfet", "Keşfet"], ["/kategori/transfer", "Transfer"], ["/kategori/mac", "Maç"], ["/kategori/gundem", "Gündem"]];
 
@@ -35,9 +34,7 @@ export default function TopBar() {
           </>
         )}
         <div className="grow" />
-        {isArticle ? (
-          <BookmarkButton id={articleId} />
-        ) : (
+        {!isArticle && (
           <>
             <Link className="iconbtn top-only" href="/arama" aria-label="Haber ara">
               <Icon name="i-search" />

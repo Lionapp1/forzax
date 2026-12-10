@@ -1,6 +1,7 @@
 "use client";
 
 import Icon from "./Icon";
+import BookmarkButton from "./BookmarkButton";
 import { useApp } from "./Providers";
 
 export default function ArticleTools({ id }) {
@@ -27,6 +28,7 @@ export default function ArticleTools({ id }) {
         aria-label={serif ? "Kitap yazı tipini kapat" : "Kitap yazı tipini aç"} title="Kitap yazı tipi" onClick={() => setSerif(v => !v)}>
         <Icon name="i-type" />
       </button>
+      <BookmarkButton id={id} />
       <button type="button" className="btn" id="sharebtn" onClick={share}>
         <Icon name="i-share" small /> Paylaş
       </button>

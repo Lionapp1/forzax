@@ -65,24 +65,35 @@ export default async function ArticlePage({ params }) {
   const next = ALL[(ALL.indexOf(a) + 1) % ALL.length];
   const rel = ALL.filter(x => x.cat === a.cat && x.id !== a.id).slice(0, 3);
 
+  const keyPoints = !a.facts && a.dek
+    ? a.dek.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean).slice(0, 2)
+    : [];
+
   const body = a.body.map((p, j) => (
     <Fragment key={j}>
       <p>{p}</p>
       {j === 0 && a.quote && (
         <div className="pull">“{a.quote}”<cite>— {a.quoteBy}</cite></div>
       )}
-      {j === 0 && a.facts && (
+      {j === 0 && (a.facts || keyPoints.length > 0) && (
         <div className="factbox">
-          <div className="ph"><Icon name="i-bolt" small /> Özet bilgiler</div>
-          <dl>
-            {a.facts.map((f, i) => <Fragment key={i}><dt>{f[0]}</dt><dd>{f[1]}</dd></Fragment>)}
-          </dl>
+          <div className="ph"><Icon name="i-bolt" small /> Önemli bilgiler</div>
+          {a.facts ? (
+            <dl>
+              {a.facts.map((f, i) => <Fragment key={i}><dt>{f[0]}</dt><dd>{f[1]}</dd></Fragment>)}
+            </dl>
+          ) : (
+            <ul>
+              {keyPoints.map((point, i) => <li key={i}>{point}</li>)}
+            </ul>
+          )}
         </div>
       )}
     </Fragment>
   ));
 
   const dateStr = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(a.date));
+  const readMin = Math.max(1, Math.round(a.body.join(" ").split(/\s+/).length / 200));
   const published = Number.isNaN(new Date(a.date).getTime()) ? new Date().toISOString() : new Date(a.date).toISOString();
   const articleUrl = `${SITE_URL}/haber/${a.id}`;
   const articleJsonLd = {
@@ -126,6 +137,7 @@ export default async function ArticlePage({ params }) {
         <div className="art-bar">
           <div className="meta">
             <span><Icon name="i-cal" small /> {dateStr}</span>
+            <span><Icon name="i-eye" small /> {readMin} dk okuma süresi</span>
           </div>
           <ArticleTools id={a.id} />
         </div>

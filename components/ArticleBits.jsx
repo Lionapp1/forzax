@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Icon from "./Icon";
+import { mins } from "../lib/format";
 import TimeAgo from "./TimeAgo";
 import { CATS } from "../lib/articles";
 
@@ -11,6 +12,7 @@ export function Meta({ a }) {
   return (
     <div className="meta">
       <span><Icon name="i-clock" small /> <TimeAgo date={a.date} /></span>
+      <span>{mins((a.body || []).join(" "))} dk okuma süresi</span>
     </div>
   );
 }
