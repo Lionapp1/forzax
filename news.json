@@ -1,6 +1,50 @@
 {
-  "generatedAt": "2026-12-09T20:23:50.226Z",
+  "generatedAt": "2026-12-10T07:24:29.803Z",
   "items": [
+    {
+      "id": "live-q3b4n8",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "2026'nın arama trendleri belli oldu: Türkiye bu yıl en çok neyi merak etti",
+      "dek": "Dünya Kupası'ndan Gemini'ye, Galatasaray'ın Avrupa maçlarından Aziz Yıldırım'a, dizilerden yemek tariflerine kadar 2026 yılında Türkiye'de en çok aranan başlıklar belli oldu. Google'ın yılın arama trendleri listesinde futbol, yapay zeka, televizyon ve…",
+      "date": "2026-12-10T07:15:00.000Z",
+      "body": [
+        "Dünya Kupası'ndan Gemini'ye, Galatasaray'ın Avrupa maçlarından Aziz Yıldırım'a, dizilerden yemek tariflerine kadar 2026 yılında Türkiye'de en çok aranan başlıklar belli oldu. Google'ın yılın arama trendleri listesinde futbol, yapay zeka, televizyon ve müzik öne çıktı."
+      ],
+      "sources": [
+        [
+          "Odatv – orijinal haber",
+          "https://www.odatv.com/yasam/2026nin-arama-trendleri-belli-oldu-turkiye-bu-yil-en-cok-neyi-merak-etti-120174728"
+        ]
+      ],
+      "source": "Odatv",
+      "url": "https://www.odatv.com/yasam/2026nin-arama-trendleri-belli-oldu-turkiye-bu-yil-en-cok-neyi-merak-etti-120174728",
+      "live": true
+    },
+    {
+      "id": "live-51e066",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Avrupa basını alay etti, Galatasaray'a pahalıya patladı",
+      "dek": "Galatasaray'ın AEK ile deplasmanda oynadığı maçta Okan Buruk'un taç atışını kullanan Rota tarafından iteklenmesi sonucunda yere düşmesi Avrupa basınında alay konusunu oldu. Bu olay sonrası çıkan arbede sarı kırmızılı takıma pahalıya mal oldu.",
+      "date": "2026-12-10T07:00:04.000Z",
+      "body": [
+        "Galatasaray'ın AEK ile deplasmanda oynadığı maçta Okan Buruk'un taç atışını kullanan Rota tarafından iteklenmesi sonucunda yere düşmesi Avrupa basınında alay konusunu oldu. Bu olay sonrası çıkan arbede sarı kırmızılı takıma pahalıya mal oldu."
+      ],
+      "sources": [
+        [
+          "Ajansspor – orijinal haber",
+          "https://ajansspor.com/haber/avrupa-basini-alay-etti-galatasaraya-pahaliya-patladi-740396"
+        ]
+      ],
+      "source": "Ajansspor",
+      "url": "https://ajansspor.com/haber/avrupa-basini-alay-etti-galatasaraya-pahaliya-patladi-740396",
+      "live": true
+    },
     {
       "id": "live-q9prku",
       "cat": "transfer",
@@ -21,72 +65,6 @@
       ],
       "source": "Ajansspor",
       "url": "https://ajansspor.com/haber/galatasaraya-2-forvet-birden-onerildi-740376",
-      "live": true
-    },
-    {
-      "id": "live-2hukkj",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Atina'daki hakemin sicili: Galatasaray daha önce şikayet etti",
-      "dek": "AEK-Galatasaray maçının tartışmalı hakemi Sandro Scharer kimdir? Galatasaray'ın 2021 yılında UEFA'ya şikâyet ettiği İsviçreli hakem, Lille, Milan ve Bayern Münih'in de tepkisini çekti. İşte Sandro Scharer'in kariyeri ve Avrupa futbolunda tartışma yaratan…",
-      "date": "2026-12-09T14:48:15.000Z",
-      "body": [
-        "AEK-Galatasaray maçının tartışmalı hakemi Sandro Scharer kimdir? Galatasaray'ın 2021 yılında UEFA'ya şikâyet ettiği İsviçreli hakem, Lille, Milan ve Bayern Münih'in de tepkisini çekti. İşte Sandro Scharer'in kariyeri ve Avrupa futbolunda tartışma yaratan kararları."
-      ],
-      "sources": [
-        [
-          "Odatv – orijinal haber",
-          "https://www.odatv.com/spor/atinadaki-hakemin-kotu-sicili-galatasaray-daha-once-sikayet-etti-120174741"
-        ]
-      ],
-      "source": "Odatv",
-      "url": "https://www.odatv.com/spor/atinadaki-hakemin-kotu-sicili-galatasaray-daha-once-sikayet-etti-120174741",
-      "live": true
-    },
-    {
-      "id": "live-4vizs2",
-      "cat": "transfer",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Tanju Çolak'tan bomba iddia: Osimhen gidiyor, Vlahoviç geliyor",
-      "dek": "Galatasaray'ın eski golcüsü Tanju Çolak, Victor Osimhen'in devre arasında 105 milyon Euro karşılığında Bayern Münih'e transfer olacağını ileri sürdü. Çolak, sarı-kırmızılıların Nijeryalı golcünün yerine Beşiktaşlı Dusan Vlahovic ile anlaştığını iddia etti.",
-      "date": "2026-12-09T13:23:51.000Z",
-      "body": [
-        "Galatasaray'ın eski golcüsü Tanju Çolak, Victor Osimhen'in devre arasında 105 milyon Euro karşılığında Bayern Münih'e transfer olacağını ileri sürdü. Çolak, sarı-kırmızılıların Nijeryalı golcünün yerine Beşiktaşlı Dusan Vlahovic ile anlaştığını iddia etti."
-      ],
-      "sources": [
-        [
-          "Odatv – orijinal haber",
-          "https://www.odatv.com/spor/galatasarayda-osimhen-gidiyor-vlahovic-geliyor-120174731"
-        ]
-      ],
-      "source": "Odatv",
-      "url": "https://www.odatv.com/spor/galatasarayda-osimhen-gidiyor-vlahovic-geliyor-120174731",
-      "live": true
-    },
-    {
-      "id": "live-9fava2",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "AEK tribününde Amedspor bayrağı açıldı",
-      "dek": "Galatasaray'ın AEK ile 3-3 berabere kaldığı maçta skandal olaylar yaşandı. Okan Buruk yere düşerken, oğlu Ali Yiğit ve Barış Alper Yılmaz saldırıya uğradı. Olayların yaşandığı esnada Amedspor bayrağı açılması da dikkat çekti.",
-      "date": "2026-12-09T10:54:11.000Z",
-      "body": [
-        "Galatasaray'ın AEK ile 3-3 berabere kaldığı maçta skandal olaylar yaşandı. Okan Buruk yere düşerken, oğlu Ali Yiğit ve Barış Alper Yılmaz saldırıya uğradı. Olayların yaşandığı esnada Amedspor bayrağı açılması da dikkat çekti."
-      ],
-      "sources": [
-        [
-          "Odatv – orijinal haber",
-          "https://www.odatv.com/spor/galatasaray-maci-aek-tribununde-amedspor-bayragi-acildi-120174699"
-        ]
-      ],
-      "source": "Odatv",
-      "url": "https://www.odatv.com/spor/galatasaray-maci-aek-tribununde-amedspor-bayragi-acildi-120174699",
       "live": true
     },
     {
