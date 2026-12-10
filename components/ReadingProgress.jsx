@@ -10,7 +10,8 @@ export default function ReadingProgress() {
     if (!bar) return;
     const fn = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.width = path.startsWith("/haber/") && max > 0 ? (window.scrollY / max * 100) + "%" : "0";
+      const ratio = path.startsWith("/haber/") && max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
     };
     fn();
     window.addEventListener("scroll", fn, { passive: true });
