@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
 import NewsRow from "./NewsRow";
-import { PageHeader } from "./ArticleBits";
 
 export default function SearchClient({ initialQ, all }) {
   const [q, setQ] = useState(initialQ || "");
@@ -20,7 +19,6 @@ export default function SearchClient({ initialQ, all }) {
 
   return (
     <>
-      <PageHeader icon="i-search" title="Haber ara" description="Başlık, özet ve haber metinlerinde arama yapın." />
       <form className="searchbox art" role="search" onSubmit={e => e.preventDefault()}>
         <Icon name="i-search" />
         <input id="q" type="search" value={q} onChange={e => setQ(e.target.value)}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CATS } from "../../lib/articles";
 import { ALL, LIVE, LIVE_AT } from "../../lib/news";
 import Icon from "../../components/Icon";
-import { PageHeader, Chips } from "../../components/ArticleBits";
+import { Chips } from "../../components/ArticleBits";
 import LiveSection from "../../components/LiveSection";
 import NewsRow from "../../components/NewsRow";
 import { RSS_ALTERNATE } from "../../lib/site";
@@ -21,7 +21,6 @@ export default function ExplorePage() {
   const all = ALL.slice().sort((a, b) => new Date(b.date) - new Date(a.date));
   return (
     <>
-      <PageHeader icon="i-grid" title="Keşfet" description="Haberleri kategori ve tarihe göre keşfet." />
       <Chips current="tumu" />
       <LiveSection items={LIVE} at={LIVE_AT} n={5} />
       <div className="exploreg">

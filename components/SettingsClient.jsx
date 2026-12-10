@@ -3,14 +3,12 @@
 import Link from "next/link";
 import { useApp } from "./Providers";
 import Icon from "./Icon";
-import { PageHeader } from "./ArticleBits";
 
 export default function SettingsClient() {
   const { theme, setTheme, serif, setSerif, fs, setFs, bookmarks, clearBookmarks } = useApp();
 
   return (
     <>
-      <PageHeader icon="i-settings" title="Okuma ayarları" description="Tercihleriniz yalnızca bu cihazda saklanır." />
       <div className="panel settings">
         <div className="ph"><Icon name="i-sun" /> Görünüm</div>
         <div className="setrow">

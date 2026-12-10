@@ -30,7 +30,7 @@ export default function TopBar() {
         {isArticle ? (
           <ArticleBack fallbackHref="/" />
         ) : pageTitle ? (
-          <div className="topbar-title">{pageTitle}</div>
+          <h1 className="topbar-title">{pageTitle}</h1>
         ) : (
           <Link className="brand" href="/" aria-label="ForzaX ana sayfa">
             Forza<span className="brand-x">X</span>
