@@ -28,7 +28,7 @@ export default function SettingsClient() {
         </div>
         <div className="setrow">
           <Icon name="i-a" />
-          <div className="tx"><b>Yazı boyutu</b><small>Haber sayfasındaki A− / A+ düğmeleriyle de ayarlayabilirsiniz</small></div>
+          <div className="tx"><b>Yazı boyutu</b><small>Haber metinlerinde uygulanır</small></div>
           <div className="seg art" aria-label="Yazı boyutu seçimi">
             {[[17, "A−"], [19, "A"], [22, "A+"]].map(([v, label]) => (
               <button type="button" key={v} className={fs === v ? "on" : ""} data-fs={v} aria-pressed={fs === v} onClick={() => setFs(v)}>{label}</button>
