@@ -53,7 +53,7 @@ export default function Providers({ children }) {
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = dark ? "#121316" : "#f6f6f4";
+    if (meta) meta.content = dark ? "#171114" : "#faf5ec";
   }, [dark]);
 
   useEffect(() => {

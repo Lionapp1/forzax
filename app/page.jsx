@@ -7,6 +7,7 @@ import LiveSection from "../components/LiveSection";
 import ArticleCard from "../components/ArticleCard";
 import NewsRow from "../components/NewsRow";
 import SidePanel from "../components/SidePanel";
+import { FixturesPanel, TeamStatusPanel } from "../components/TeamPanels";
 import { Tag, Meta, Cover } from "../components/ArticleBits";
 import { RSS_ALTERNATE, SITE_DESCRIPTION } from "../lib/site";
 
@@ -46,6 +47,10 @@ export default function HomePage() {
   return (
     <>
       <Ticker items={tickItems} />
+      <div className="home-top-panels">
+        <TeamStatusPanel />
+        <FixturesPanel />
+      </div>
       <LiveSection items={LIVE} at={LIVE_AT} n={6} />
       <div className="section-h"><h2>Manşet</h2></div>
       <Link className="card lead" href={"/haber/" + lead.id}>
