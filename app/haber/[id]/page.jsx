@@ -5,7 +5,7 @@ import { CATS } from "../../../lib/articles";
 import { ALL, articleById } from "../../../lib/news";
 import Icon from "../../../components/Icon";
 import { Tag, Cover } from "../../../components/ArticleBits";
-import ArticleCard from "../../../components/ArticleCard";
+import Thumb from "../../../components/Thumb";
 import ArticleTools from "../../../components/ArticleTools";
 import ArticleBody from "../../../components/ArticleBody";
 import { RSS_ALTERNATE, SITE_NAME, SITE_URL } from "../../../lib/site";
@@ -62,8 +62,53 @@ export default async function ArticlePage({ params }) {
   const a = articleById(id);
   if (!a) notFound();
 
-  const next = ALL[(ALL.indexOf(a) + 1) % ALL.length];
-  const rel = ALL.filter(x => x.cat === a.cat && x.id !== a.id).slice(0, 3);
+  function topicOf(article) {
+    const text = `${article.title} ${article.dek} ${article.badge || ""}`.toLocaleLowerCase("tr");
+    if (/şampiyonlar ligi|uefa/.test(text)) return { key: "cl", label: "Şampiyonlar Ligi" };
+    if (/sakat|rehabilitasyon|tedavi|ameliyat/.test(text)) return { key: "injury", label: "Sakatlık" };
+    if (/türkiye kupası/.test(text)) return { key: "cup", label: "Türkiye Kupası" };
+    if (/süper kupa/.test(text)) return { key: "super-cup", label: "Süper Kupa" };
+    if (/süper lig/.test(text)) return { key: "league", label: "Süper Lig" };
+    if (article.cat === "transfer" || /transfer|bonservis|imza|ayrılık/.test(text)) return { key: "transfer", label: "Transfer" };
+    if (/analiz|puan durumu/.test(text)) return { key: "analysis", label: "Analiz" };
+    if (article.cat === "mac") return { key: "match", label: "Maç" };
+    return { key: "agenda", label: "Gündem" };
+  }
+
+  const currentTopic = topicOf(a);
+  const TOPIC_TERMS = ["osimhen", "ziyech", "okan buruk", "barış alper", "torreira", "uğurcan", "sallai", "süper lig", "şampiyonlar ligi", "türkiye kupası", "süper kupa", "transfer", "sakat", "rehabilitasyon"];
+  const currentText = `${a.title} ${a.dek}`.toLocaleLowerCase("tr");
+  const recommendationScore = candidate => {
+    const candidateText = `${candidate.title} ${candidate.dek}`.toLocaleLowerCase("tr");
+    let score = candidate.live ? 8 : 0;
+    if (candidate.cat === a.cat) score += 35;
+    if (topicOf(candidate).key === currentTopic.key) score += 45;
+    for (const term of TOPIC_TERMS) {
+      if (currentText.includes(term) && candidateText.includes(term)) score += 12;
+    }
+    const ageDays = Math.abs(new Date(a.date).getTime() - new Date(candidate.date).getTime()) / 864e5;
+    score += Math.max(0, 20 - ageDays * 2);
+    return score;
+  };
+  const recommended = ALL
+    .filter(x => x.id !== a.id)
+    .map(x => ({ article: x, score: recommendationScore(x) }))
+    .sort((p, q) => q.score - p.score || new Date(q.article.date) - new Date(p.article.date))[0]?.article || null;
+  const recommendedTopic = recommended ? topicOf(recommended) : null;
+  const recommendationReason = recommended && recommendedTopic.key === currentTopic.key
+    ? `${currentTopic.label} gündemi`
+    : recommended && recommended.cat === a.cat
+      ? `${CATS[a.cat].ad} kategorisi`
+      : "Günün öne çıkanları";
+
+  const referenceSource = currentTopic.key === "cl"
+    ? ["UEFA – Galatasaray maçları", "https://www.uefa.com/uefachampionsleague/clubs/50067--galatasaray/matches"]
+    : (currentTopic.key === "league" || currentTopic.key === "analysis")
+      ? ["Mynet – Galatasaray sayfası", "https://www.mynet.com/spor/galatasaray"]
+      : null;
+  const visibleSources = referenceSource && !(a.sources || []).some(s => s[1] === referenceSource[1])
+    ? [...(a.sources || []), referenceSource]
+    : (a.sources || []);
 
   const bodyText = a.body.join(" ");
   const wordCount = bodyText.split(/\s+/).filter(Boolean).length;
@@ -107,6 +152,9 @@ export default async function ArticlePage({ params }) {
 
   const dateStr = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(a.date));
   const readMin = Math.max(1, Math.round(wordCount / 200));
+  const recommendedDate = recommended
+    ? new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(recommended.date))
+    : "";
   const published = Number.isNaN(new Date(a.date).getTime()) ? new Date().toISOString() : new Date(a.date).toISOString();
   const articleUrl = `${SITE_URL}/haber/${a.id}`;
   const articleJsonLd = {
@@ -167,22 +215,32 @@ export default async function ArticlePage({ params }) {
       <ArticleBody>{body}</ArticleBody>
 
       <div className="sources">
-        <b><Icon name="i-shield" small /> Haber kaynakları</b>
+        <b><Icon name="i-shield" small /> {currentTopic.label} kaynakları</b>
         <ul style={{ margin: 0, paddingLeft: 18, listStyle: "none" }}>
-          {(a.sources || []).map((s, i) => (
+          {visibleSources.map((s, i) => (
             <li key={i}><a href={s[1]} target="_blank" rel="noopener">{s[0]}</a></li>
           ))}
         </ul>
       </div>
-      <div className="art-foot">
-        <Link className="btn solid" href={"/haber/" + next.id}><Icon name="i-arrow" small /> Sıradaki haber</Link>
-        <Link className="btn" href="/">Ana sayfa</Link>
-      </div>
-      {rel.length > 0 && (
-        <>
-          <div className="section-h"><h2>İlgili haberler</h2></div>
-          <div className="cards3">{rel.map(x => <ArticleCard key={x.id} a={x} />)}</div>
-        </>
+      {recommended && (
+        <section className="next-story" aria-labelledby="next-story-title">
+          <div className="next-story-head">
+            <h2 id="next-story-title">Sıradaki haber</h2>
+            <span>{recommendationReason}</span>
+          </div>
+          <Link className="next-story-card" href={"/haber/" + recommended.id} aria-label={recommended.title}>
+            <Thumb a={recommended} />
+            <span className="next-story-body">
+              <span className="meta">
+                <span>{CATS[recommended.cat].ad}</span>
+                {recommendedDate && <span>{recommendedDate}</span>}
+              </span>
+              <h3>{recommended.title}</h3>
+              <p>{recommended.dek}</p>
+            </span>
+            <Icon name="i-chevron" />
+          </Link>
+        </section>
       )}
     </>
   );
