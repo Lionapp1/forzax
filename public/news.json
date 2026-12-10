@@ -1,6 +1,28 @@
 {
-  "generatedAt": "2026-12-10T15:19:09.956Z",
+  "generatedAt": "2026-12-10T15:21:14.757Z",
   "items": [
+    {
+      "id": "live-h2nswo",
+      "cat": "gundem",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Doha süreci bitti! Galatasaray için İstanbul'da",
+      "dek": "Galatasaray'ın Portekizli yıldızı Rafael Leao, sakatlığı nedeniyle tedavi gördüğü Doha'dan İstanbul'a döndü. Yıldız futbolcunun sahalara ne zaman döneceği ise henüz netlik kazanmadı.",
+      "date": "2026-12-10T15:20:28.000Z",
+      "body": [
+        "Galatasaray'ın Portekizli yıldızı Rafael Leao, sakatlığı nedeniyle tedavi gördüğü Doha'dan İstanbul'a döndü. Yıldız futbolcunun sahalara ne zaman döneceği ise henüz netlik kazanmadı."
+      ],
+      "sources": [
+        [
+          "Ajansspor – orijinal haber",
+          "https://ajansspor.com/haber/doha-sureci-bitti-galatasaray-icin-istanbulda-740432"
+        ]
+      ],
+      "source": "Ajansspor",
+      "url": "https://ajansspor.com/haber/doha-sureci-bitti-galatasaray-icin-istanbulda-740432",
+      "live": true
+    },
     {
       "id": "live-xq3zc",
       "cat": "mac",
