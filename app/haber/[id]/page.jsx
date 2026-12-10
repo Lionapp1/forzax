@@ -83,8 +83,6 @@ export default async function ArticlePage({ params }) {
   ));
 
   const dateStr = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(a.date));
-  const words = a.body.join(" ").split(/\s+/).length;
-  const readMin = Math.max(1, Math.round(words / 200));
   const published = Number.isNaN(new Date(a.date).getTime()) ? new Date().toISOString() : new Date(a.date).toISOString();
   const articleUrl = `${SITE_URL}/haber/${a.id}`;
   const articleJsonLd = {
@@ -121,11 +119,6 @@ export default async function ArticlePage({ params }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
-      <nav className="crumb" aria-label="breadcrumb">
-        <Link href="/">Ana sayfa</Link>
-        <Icon name="i-chevron" small />
-        <Link href={"/kategori/" + a.cat}>{CATS[a.cat].ad}</Link>
-      </nav>
       <header className="art-head">
         <Tag a={a} />
         <h1>{a.title}</h1>
@@ -133,7 +126,6 @@ export default async function ArticlePage({ params }) {
         <div className="art-bar">
           <div className="meta">
             <span><Icon name="i-cal" small /> {dateStr}</span>
-            <span><Icon name="i-eye" small /> {readMin} dk okuma süresi</span>
           </div>
           <ArticleTools id={a.id} />
         </div>

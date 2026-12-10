@@ -13,12 +13,6 @@ const EXPLORE_LINKS = [
   { href: "/kategori/gundem", label: "Gündem", icon: "i-news" }
 ];
 
-const READING_LINKS = [
-  { href: "/kayitli", label: "Kayıtlı haberler", icon: "i-bookmark" },
-  { href: "/arama", label: "Haber ara", icon: "i-search" },
-  { href: "/ayarlar", label: "Okuma ayarları", icon: "i-settings" }
-];
-
 const HIDDEN_ROUTES = new Set(["/ayarlar", "/kayitli"]);
 
 export default function Footer() {
@@ -41,12 +35,6 @@ export default function Footer() {
         <nav className="foot-col" aria-label="Alt bilgi keşfet bağlantıları">
           <h3><Icon name="i-grid" small /> Keşfet</h3>
           {EXPLORE_LINKS.map(link => (
-            <Link key={link.href} href={link.href}><Icon name={link.icon} small /> {link.label}</Link>
-          ))}
-        </nav>
-        <nav className="foot-col" aria-label="Alt bilgi okuma bağlantıları">
-          <h3><Icon name="i-type" small /> Okuma</h3>
-          {READING_LINKS.map(link => (
             <Link key={link.href} href={link.href}><Icon name={link.icon} small /> {link.label}</Link>
           ))}
         </nav>

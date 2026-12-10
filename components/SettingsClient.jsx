@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useApp } from "./Providers";
 import Icon from "./Icon";
 import { PageHeader } from "./ArticleBits";
@@ -40,7 +41,10 @@ export default function SettingsClient() {
         <div className="setrow">
           <Icon name="i-bookmark" />
           <div className="tx"><b>Kayıtlı haberler</b><small>Bu cihazda {bookmarks.length} kayıtlı haber saklanıyor</small></div>
-          <button type="button" className="btn" id="clearbm" onClick={clearBookmarks}>Tüm kayıtları sil</button>
+          <div className="setrow-actions">
+            <Link className="btn" href="/kayitli">Görüntüle</Link>
+            <button type="button" className="btn" id="clearbm" onClick={clearBookmarks}>Tümünü sil</button>
+          </div>
         </div>
       </div>
       <div className="panel settings-social">
