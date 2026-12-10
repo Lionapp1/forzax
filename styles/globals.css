@@ -188,6 +188,10 @@ h1,h2,h3{line-height:1.22;letter-spacing:-.3px;text-wrap:balance}
 .crumb a{color:var(--text-2);font-weight:600}
 .crumb a:hover{color:var(--brand)}
 .art-back{display:none}
+.topbar .art-back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:13px;font-weight:700;color:var(--text-2)}
+.topbar .art-back .ic{width:18px;height:18px;color:var(--brand)}
+.topbar-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;width:min(520px,calc(100% - 230px));text-align:center;font-size:15px;font-weight:750;letter-spacing:-.2px;line-height:1.25;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:fade .18s ease-out}
+@media (max-width:767px){.topbar-title{width:calc(100% - 250px);font-size:13px}}
 .art-head{max-width:760px;margin:0 auto}
 .art-head h1{font-size:clamp(27px,5vw,42px);font-weight:800;line-height:1.16;letter-spacing:-.6px;margin:12px 0 14px}
 .art-head .dek{font-size:clamp(16px,2.4vw,19px);color:var(--text-2);margin:0;line-height:1.55}

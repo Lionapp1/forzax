@@ -7,7 +7,6 @@ import Icon from "../../../components/Icon";
 import { Tag, Cover } from "../../../components/ArticleBits";
 import ArticleCard from "../../../components/ArticleCard";
 import ArticleTools from "../../../components/ArticleTools";
-import ArticleBack from "../../../components/ArticleBack";
 import ArticleBody from "../../../components/ArticleBody";
 import { RSS_ALTERNATE, SITE_NAME, SITE_URL } from "../../../lib/site";
 
@@ -123,7 +122,6 @@ export default async function ArticlePage({ params }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <nav className="crumb" aria-label="breadcrumb">
-        <ArticleBack fallbackHref={"/kategori/" + a.cat} />
         <Link href="/">Ana sayfa</Link>
         <Icon name="i-chevron" small />
         <Link href={"/kategori/" + a.cat}>{CATS[a.cat].ad}</Link>
