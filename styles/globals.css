@@ -276,7 +276,7 @@ h1,h2,h3{line-height:1.22;letter-spacing:-.3px;text-wrap:balance}
 .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
 .btn.primary:hover{filter:brightness(1.08)}
 .btn.solid{background:var(--text);border-color:var(--text);color:var(--bg)}
-.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--brand);z-index:60;transform:scaleX(0);transform-origin:left center;transition:transform .1s linear}
+.progress{position:fixed;top:calc(var(--topbar-h) + env(safe-area-inset-top));left:0;height:3px;width:100%;background:var(--brand);z-index:60;transform:scaleX(0);transform-origin:left center;transition:transform .1s linear}
 .totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--tabs-h) + env(safe-area-inset-bottom) + 16px);width:50px;height:50px;border-radius:50%;background:var(--surface);border:1px solid var(--border-2);box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.2s;z-index:30}
 .totop.show{opacity:1;pointer-events:auto}
 @media (min-width:768px){.totop{bottom:28px}}

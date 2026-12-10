@@ -25,9 +25,9 @@ npm run start   # derlenmiş sürüm
 | `public/favicon.svg`, `public/icon-180.png`, `public/icon-192.png`, `public/icon-512.png`, `public/manifest.webmanifest`, `public/sw.js` | PWA simgeleri, manifest ve çevrimdışı okuma desteği |
 | `public/news.json` | RSS'ten üretilen canlı haberler; uygulama tarafından `/news.json` olarak da servis edilir |
 | `scripts/fetch-news.js` | Bağımlılıksız RSS çekici (Node 18+) |
-| `.github/workflows/news.yml` | 15 dakikada bir güncelleme iş akışı |
+| `.github/workflows/news.yml` | 5 dakikada bir güncelleme iş akışı |
 
-**Veri akışı:** GitHub Actions 15 dakikada bir RSS beslemelerinden `public/news.json` üretir; içerik değişirse commit atar, Vercel yeni commit'i derleyip dağıtır. Dosya yoksa uygulama `lib/articles.js` içindeki statik haberlerle çalışır. Açık PWA, yeni `generatedAt` gördüğünde “Yeni haberler yayınlandı” bildirimi gösterir.
+**Veri akışı:** GitHub Actions 5 dakikada bir RSS beslemelerinden `public/news.json` üretir; içerik değişirse commit atar, Vercel yeni commit'i derleyip dağıtır. Dosya yoksa uygulama `lib/articles.js` içindeki statik haberlerle çalışır. Açık PWA, yeni `generatedAt` gördüğünde “Yeni haberler yayınlandı” bildirimi gösterir.
 
 **Kaynaklar:** Galatasaray.org, Ajansspor, Habertürk, İrthaber, Odatv, Milliyet spor.
 

@@ -1,7 +1,7 @@
 /* ForzaX service worker: temel sayfaları önbelleğe alır, çevrimdışı okumayı destekler.
    Haber verisi her zaman ağdan gelir. Next.js rota verisi stale-while-revalidate
    ile anında gösterilir ve arka planda tazelenir. */
-const CACHE = "forzax-pwa-v4";
+const CACHE = "forzax-pwa-v5";
 const CORE = [
   "/",
   "/manifest.webmanifest",
