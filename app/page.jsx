@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ART } from "../lib/articles";
-import { LIVE, LIVE_AT } from "../lib/news";
+import { ALL, LIVE, LIVE_AT } from "../lib/news";
 import Icon from "../components/Icon";
 import Ticker from "../components/Ticker";
 import LiveSection from "../components/LiveSection";
@@ -21,6 +21,52 @@ export const metadata = {
     types: { "application/rss+xml": RSS_ALTERNATE }
   }
 };
+
+function parseFactScorers(article) {
+  const scorers = [];
+  for (const [key, value] of article.facts || []) {
+    const lowerKey = String(key).toLocaleLowerCase("tr");
+    const side = lowerKey.includes(String(article.score.a).toLocaleLowerCase("tr"))
+      ? "home"
+      : lowerKey.includes(String(article.score.b).toLocaleLowerCase("tr"))
+        ? "away"
+        : null;
+    if (!side) continue;
+    for (const segment of String(value).split(",")) {
+      const minutes = [...segment.matchAll(/(\d+(?:\+\d+)?)'/g)].map(match => match[1]);
+      if (!minutes.length) continue;
+      const penalty = /\(P\)/.test(segment);
+      const name = segment
+        .replace(/.*\d+(?:\+\d+)?'\s*(?:ve\s*)?/, "")
+        .replace(/\s*\(P\)\s*$/, "")
+        .trim();
+      if (!name) continue;
+      minutes.forEach(minute => scorers.push({
+        side,
+        name: `${name}${penalty ? " (P)" : ""}`,
+        minute: `${minute}'`
+      }));
+    }
+  }
+  return scorers.sort((a, b) => (parseInt(a.minute, 10) || 0) - (parseInt(b.minute, 10) || 0));
+}
+
+function toFallbackMatch(article) {
+  if (!article.score || !/^\d+\s*-\s*\d+$/.test(String(article.score.n).trim())) return null;
+  const [homeScore, awayScore] = String(article.score.n).split("-").map(value => parseInt(value, 10) || 0);
+  return {
+    id: article.id,
+    league: (article.score.lig || "Maç").split("·")[0].trim() || "Maç",
+    home: article.score.a,
+    away: article.score.b,
+    homeScore,
+    awayScore,
+    state: "final",
+    statusText: "Maç Sonu",
+    date: new Date(article.date).getTime(),
+    scorers: parseFactScorers(article)
+  };
+}
 
 export default function HomePage() {
   const lead = ART[0];
@@ -45,10 +91,18 @@ export default function HomePage() {
     </>
   );
 
+  const fallbackMatches = ALL
+    .filter(article => article.score && /^\d+\s*-\s*\d+$/.test(String(article.score.n).trim()))
+    .filter(article => Date.now() - new Date(article.date).getTime() <= 7 * 24 * 60 * 60 * 1000)
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .slice(0, 1)
+    .map(toFallbackMatch)
+    .filter(Boolean);
+
   return (
     <>
       <Ticker items={tickItems} />
-      <LiveScores />
+      <LiveScores fallbackMatches={fallbackMatches} />
       <div className="home-top-panels">
         <TeamStatusPanel />
         <FixturesPanel />

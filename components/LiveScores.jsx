@@ -69,8 +69,8 @@ function parseEvent(event, leagueLabel) {
   };
 }
 
-export default function LiveScores() {
-  const [matches, setMatches] = useState([]);
+export default function LiveScores({ fallbackMatches = [] }) {
+  const [matches, setMatches] = useState(fallbackMatches);
 
   const load = useCallback(async signal => {
     const results = await Promise.allSettled(
@@ -95,8 +95,8 @@ export default function LiveScores() {
       if (a.state !== b.state) return a.state === "live" ? -1 : 1;
       return b.date - a.date;
     });
-    setMatches(next);
-  }, []);
+    setMatches(next.length ? next : fallbackMatches);
+  }, [fallbackMatches]);
 
   useEffect(() => {
     const controller = new AbortController();
