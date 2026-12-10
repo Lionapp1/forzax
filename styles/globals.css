@@ -299,9 +299,9 @@ mark{background:var(--gold-soft);color:var(--text);border-radius:3px;padding:0 2
 .update-pill button{flex:none;min-height:40px;padding:8px 15px;border-radius:999px;background:var(--brand);color:#fff;font-weight:800}
 :root[data-theme="dark"] .update-pill button{color:#171114}
 @media (min-width:768px){.update-pill{bottom:24px}}
-.view{animation:fade .18s ease-out}
-@keyframes fade{from{opacity:.35}to{opacity:1}}
-@media (max-width:767px){.nav{display:none}.topbar .top-only{display:none}}
+.view{animation:fade .12s ease-out}
+@keyframes fade{from{opacity:.65}to{opacity:1}}
+@media (max-width:767px){.nav{display:none}.topbar .top-only{display:none}.topbar,.tabs{-webkit-backdrop-filter:saturate(150%) blur(8px);backdrop-filter:saturate(150%) blur(8px)}}
 @media (min-width:768px) and (max-width:1023px){.nav a{padding:8px 10px}}
 @media (max-width:639px){
   .setrow{flex-wrap:wrap}
@@ -329,6 +329,8 @@ mark{background:var(--gold-soft);color:var(--text);border-radius:3px;padding:0 2
   .foot{display:none}
   .promo{display:none}
   .totop{display:none!important}
+  html,body{scrollbar-width:none;-ms-overflow-style:none}
+  html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none}
   .topbar,.tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
   .art-back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:13px;font-weight:700;color:var(--text-2)}
   .art-back .ic{width:18px;height:18px;color:var(--brand)}

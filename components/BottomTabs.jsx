@@ -12,7 +12,7 @@ export default function BottomTabs() {
   return (
     <nav className="tabs" aria-label="Alt menü">
       {TABS.map(([href, label, icon]) => (
-        <Link key={href} className={active === href ? "on" : ""} href={href}>
+        <Link key={href} className={active === href ? "on" : ""} href={href} prefetch>
           <Icon name={icon} /> {label}
         </Link>
       ))}

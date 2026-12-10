@@ -1,7 +1,7 @@
 /* ForzaX service worker: temel sayfaları önbelleğe alır, çevrimdışı okumayı destekler.
-   Dinamik haber verisi ve Next.js yönlendirme istekleri önbelleğe alınmaz; böylece
-   en yeni haberler istemci geçişlerinde de gecikmeden görünür. */
-const CACHE = "forzax-pwa-v2";
+   Haber verisi her zaman ağdan gelir. Next.js rota verisi stale-while-revalidate
+   ile anında gösterilir ve arka planda tazelenir. */
+const CACHE = "forzax-pwa-v3";
 const CORE = [
   "/",
   "/manifest.webmanifest",
@@ -12,14 +12,8 @@ const CORE = [
 ];
 const DYNAMIC_PATHS = new Set(["/news.json", "/rss.xml", "/sitemap.xml", "/news-sitemap.xml"]);
 
-function isDynamicData(request, url) {
-  return (
-    DYNAMIC_PATHS.has(url.pathname) ||
-    url.searchParams.has("_rsc") ||
-    request.headers.has("rsc") ||
-    request.headers.has("next-router-state-tree") ||
-    request.headers.has("next-url")
-  );
+function isFeedData(url) {
+  return DYNAMIC_PATHS.has(url.pathname);
 }
 
 self.addEventListener("install", event => {
@@ -45,7 +39,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (isDynamicData(request, url)) {
+  if (isFeedData(url)) {
     event.respondWith(fetch(request).catch(() => caches.match(request)));
     return;
   }

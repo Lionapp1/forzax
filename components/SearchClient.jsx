@@ -1,21 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import Icon from "./Icon";
 import NewsRow from "./NewsRow";
 import { PageHeader } from "./ArticleBits";
 
 export default function SearchClient({ initialQ, all }) {
-  const router = useRouter();
   const [q, setQ] = useState(initialQ || "");
   const L = q.trim().toLocaleLowerCase("tr");
   const list = L ? all.filter(a => (a.title + " " + a.dek + " " + (a.body || []).join(" ")).toLocaleLowerCase("tr").includes(L)) : all;
 
   useEffect(() => {
-    const url = "/arama" + (q.trim() ? "?q=" + encodeURIComponent(q.trim()) : "");
-    router.replace(url, { scroll: false });
-  }, [q, router]);
+    const timer = setTimeout(() => {
+      const url = "/arama" + (q.trim() ? "?q=" + encodeURIComponent(q.trim()) : "");
+      window.history.replaceState(null, "", url);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [q]);
 
   return (
     <>

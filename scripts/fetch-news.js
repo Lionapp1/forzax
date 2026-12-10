@@ -19,7 +19,7 @@ const FEEDS = [
 const MAX_ITEMS = 24;
 const MAX_AGE_DAYS = 21;
 const UA = "Mozilla/5.0 (compatible; ForzaXNewsBot/1.0; +https://github.com/Lionapp1/forzax)";
-const OUT = path.join(__dirname, "..", "news.json");
+const OUT = path.join(__dirname, "..", "public", "news.json");
 
 /* Yalnızca A takımı ve U19 futbol haberleri: diğer branşlar ve kulüp/idari haberler dışlanır. */
 const OTHER_SPORT = /basketbol|voleybol|hentbol|sutopu|su-sporlari|atletizm|e-?spor|tenis|golf|formula|motosiklet|kad[ıi]n[- ]?futbol|kadin-futbol|kad[ıi]nlar|kadinlar/i;
@@ -32,7 +32,8 @@ function isWanted(a, feed) {
   const source = a.title + " " + a.dek + " " + a.url;
   if (OTHER_SPORT.test(source) || NOISE.test(source)) return false;
   if (feed.official) return /\/haber\/futbol\//i.test(a.url) && !/kadin-futbol/i.test(a.url);
-  return GS.test(source) && (FOOTBALL.test(source) || YOUTH.test(source));
+  const headlineOrSlug = a.title + " " + a.url;
+  return GS.test(headlineOrSlug) && (FOOTBALL.test(source) || YOUTH.test(source));
 }
 
 /* Kategori sınıflandırması (önce transfer, sonra maç, kalanı gündem). */

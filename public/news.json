@@ -1,26 +1,114 @@
 {
-  "generatedAt": "2026-12-10T07:24:29.803Z",
+  "generatedAt": "2026-12-10T13:43:04.286Z",
   "items": [
     {
-      "id": "live-q3b4n8",
+      "id": "live-923i5r",
       "cat": "mac",
       "badge": "Canlı",
       "badgeCls": "gold",
       "renk": "",
-      "title": "2026'nın arama trendleri belli oldu: Türkiye bu yıl en çok neyi merak etti",
-      "dek": "Dünya Kupası'ndan Gemini'ye, Galatasaray'ın Avrupa maçlarından Aziz Yıldırım'a, dizilerden yemek tariflerine kadar 2026 yılında Türkiye'de en çok aranan başlıklar belli oldu. Google'ın yılın arama trendleri listesinde futbol, yapay zeka, televizyon ve…",
-      "date": "2026-12-10T07:15:00.000Z",
+      "title": "Galatasaray maçına başkomiser hakem: Amatör ligde saldırıya uğradı",
+      "dek": "Galatasaray'ın Süper Lig'de Eyüpspor ile oynayacağı karşılaşmayı İzmir Emniyet Müdürlüğünde başkomiser olarak görev yapan Fatih Tokail yönetecek. Tokail, 2019 yılında bir amatör lig maçında saldırıya uğramış ve ameliyat edilmişti.",
+      "date": "2026-12-10T12:08:00.000Z",
       "body": [
-        "Dünya Kupası'ndan Gemini'ye, Galatasaray'ın Avrupa maçlarından Aziz Yıldırım'a, dizilerden yemek tariflerine kadar 2026 yılında Türkiye'de en çok aranan başlıklar belli oldu. Google'ın yılın arama trendleri listesinde futbol, yapay zeka, televizyon ve müzik öne çıktı."
+        "Galatasaray'ın Süper Lig'de Eyüpspor ile oynayacağı karşılaşmayı İzmir Emniyet Müdürlüğünde başkomiser olarak görev yapan Fatih Tokail yönetecek. Tokail, 2019 yılında bir amatör lig maçında saldırıya uğramış ve ameliyat edilmişti."
       ],
       "sources": [
         [
           "Odatv – orijinal haber",
-          "https://www.odatv.com/yasam/2026nin-arama-trendleri-belli-oldu-turkiye-bu-yil-en-cok-neyi-merak-etti-120174728"
+          "https://www.odatv.com/spor/galatasaray-macina-baskomiser-hakem-amator-ligde-saldiriya-ugramisti-simdi-super-ligde-120174870"
         ]
       ],
       "source": "Odatv",
-      "url": "https://www.odatv.com/yasam/2026nin-arama-trendleri-belli-oldu-turkiye-bu-yil-en-cok-neyi-merak-etti-120174728",
+      "url": "https://www.odatv.com/spor/galatasaray-macina-baskomiser-hakem-amator-ligde-saldiriya-ugramisti-simdi-super-ligde-120174870",
+      "live": true
+    },
+    {
+      "id": "live-lb76h5",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Galatasaray'dan UEFA'ya itiraz!",
+      "dek": "UEFA Şampiyonlar Ligi'nde AEK Atina'ya konuk olan Galatasaray, kapsamlı ve geniş bir dosya hazırlayarak, maçın son anlarında kırmızı kart gören Barış Alper Yılmaz'ın kartıyla ilgili UEFA'ya tahrik başvurusu yapacak.",
+      "date": "2026-12-10T11:10:24.000Z",
+      "body": [
+        "UEFA Şampiyonlar Ligi'nde AEK Atina'ya konuk olan Galatasaray, kapsamlı ve geniş bir dosya hazırlayarak, maçın son anlarında kırmızı kart gören Barış Alper Yılmaz'ın kartıyla ilgili UEFA'ya tahrik başvurusu yapacak."
+      ],
+      "sources": [
+        [
+          "Habertürk – orijinal haber",
+          "https://www.haberturk.com/spor/galatasaray-dan-uefa-ya-kirmizi-kart-itirazi-baris-alper-yilmaz-3933921"
+        ]
+      ],
+      "source": "Habertürk",
+      "url": "https://www.haberturk.com/spor/galatasaray-dan-uefa-ya-kirmizi-kart-itirazi-baris-alper-yilmaz-3933921",
+      "live": true
+    },
+    {
+      "id": "live-petx85",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Galatasaray'dan UEFA'ya Barış Alper Yılmaz başvurusu!",
+      "dek": "Galatasaray, UEFA Şampiyonlar Ligi'nin 6. haftasında AEK ile oynanan maçta kırmızı kart gören Barış Alper Yılmaz için UEFA'ya başvuru yapacak.",
+      "date": "2026-12-10T10:58:30.000Z",
+      "body": [
+        "Galatasaray, UEFA Şampiyonlar Ligi'nin 6. haftasında AEK ile oynanan maçta kırmızı kart gören Barış Alper Yılmaz için UEFA'ya başvuru yapacak."
+      ],
+      "sources": [
+        [
+          "Ajansspor – orijinal haber",
+          "https://ajansspor.com/haber/galatasaraydan-uefaya-baris-alper-yilmaz-basvurusu-740413"
+        ]
+      ],
+      "source": "Ajansspor",
+      "url": "https://ajansspor.com/haber/galatasaraydan-uefaya-baris-alper-yilmaz-basvurusu-740413",
+      "live": true
+    },
+    {
+      "id": "live-mzdgvl",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Devler Ligi'nde hedefi tutturdu!",
+      "dek": "AEK ile deplasmanda 3-3 berabere kalan Galatasaray, her ne kadar Yunanistan'da 2 puan kaçırsa da hedef maçlarda istediği puanları toplayabildi.",
+      "date": "2026-12-10T08:56:56.000Z",
+      "body": [
+        "AEK ile deplasmanda 3-3 berabere kalan Galatasaray, her ne kadar Yunanistan'da 2 puan kaçırsa da hedef maçlarda istediği puanları toplayabildi."
+      ],
+      "sources": [
+        [
+          "Habertürk – orijinal haber",
+          "https://www.haberturk.com/spor/galatasaray-sampiyonlar-ligi-nde-hedefi-tutturdu-3933856"
+        ]
+      ],
+      "source": "Habertürk",
+      "url": "https://www.haberturk.com/spor/galatasaray-sampiyonlar-ligi-nde-hedefi-tutturdu-3933856",
+      "live": true
+    },
+    {
+      "id": "live-4cq2ve",
+      "cat": "gundem",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Emekli Albay Orkun Özeller'den Okan Buruk'a: O kan bu kan değil",
+      "dek": "Galatasaray Teknik Direktörü Okan Buruk'a bir tepki de emekli Albay Orkun Özeller'den geldi. Buruk'u Türk takımının teknik direktörü olmanın sorumluluğu üzerinden eleştiren Özeller, Milli Mücadele'yi hatırlatarak dikkat çeken ifadeler kullandı.",
+      "date": "2026-12-10T08:54:17.000Z",
+      "body": [
+        "Galatasaray Teknik Direktörü Okan Buruk'a bir tepki de emekli Albay Orkun Özeller'den geldi. Buruk'u Türk takımının teknik direktörü olmanın sorumluluğu üzerinden eleştiren Özeller, Milli Mücadele'yi hatırlatarak dikkat çeken ifadeler kullandı."
+      ],
+      "sources": [
+        [
+          "Odatv – orijinal haber",
+          "https://www.odatv.com/spor/emekli-albay-orkun-ozellerden-okan-buruka-aek-maci-tepkisi-120174838"
+        ]
+      ],
+      "source": "Odatv",
+      "url": "https://www.odatv.com/spor/emekli-albay-orkun-ozellerden-okan-buruka-aek-maci-tepkisi-120174838",
       "live": true
     },
     {
@@ -43,28 +131,6 @@
       ],
       "source": "Ajansspor",
       "url": "https://ajansspor.com/haber/avrupa-basini-alay-etti-galatasaraya-pahaliya-patladi-740396",
-      "live": true
-    },
-    {
-      "id": "live-q9prku",
-      "cat": "transfer",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Galatasaray'a 2 forvet birden önerildi!",
-      "dek": "Ara transfer döneminde kadrosuna bir forvet takviyesi yapmak isteyen Galatasaray'da Alexander Sörloth ve Ermedin Demirović gündeme geldi.",
-      "date": "2026-12-09T17:27:15.000Z",
-      "body": [
-        "Ara transfer döneminde kadrosuna bir forvet takviyesi yapmak isteyen Galatasaray'da Alexander Sörloth ve Ermedin Demirović gündeme geldi."
-      ],
-      "sources": [
-        [
-          "Ajansspor – orijinal haber",
-          "https://ajansspor.com/haber/galatasaraya-2-forvet-birden-onerildi-740376"
-        ]
-      ],
-      "source": "Ajansspor",
-      "url": "https://ajansspor.com/haber/galatasaraya-2-forvet-birden-onerildi-740376",
       "live": true
     },
     {
