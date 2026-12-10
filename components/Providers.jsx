@@ -13,6 +13,7 @@ export default function Providers({ children }) {
   const [theme, setTheme] = useState("system");
   const [serif, setSerif] = useState(true);
   const [fs, setFs] = useState(19);
+  const [notify, setNotify] = useState(false);
   const [bookmarks, setBookmarks] = useState([]);
   const [systemDark, setSystemDark] = useState(false);
   const [toastMsg, setToastMsg] = useState("");
@@ -25,6 +26,7 @@ export default function Providers({ children }) {
       if (["system", "light", "dark"].includes(s.theme)) setTheme(s.theme);
       if (typeof s.serif === "boolean") setSerif(s.serif);
       if (typeof s.fs === "number") setFs(Math.min(23, Math.max(15, s.fs)));
+      if (typeof s.notify === "boolean") setNotify(s.notify);
       const b = JSON.parse(localStorage.getItem("forzax.bm") || "[]");
       if (Array.isArray(b)) setBookmarks(b);
     } catch (_) { /* bozuk kayıt varsa varsayılanlarla devam */ }
@@ -34,10 +36,10 @@ export default function Providers({ children }) {
   useEffect(() => {
     if (!ready) return;
     try {
-      localStorage.setItem("forzax.set", JSON.stringify({ theme, serif, fs }));
+      localStorage.setItem("forzax.set", JSON.stringify({ theme, serif, fs, notify }));
       localStorage.setItem("forzax.bm", JSON.stringify(bookmarks));
     } catch (_) { /* depolama kapalıysa oturum içi durumla devam et */ }
-  }, [ready, theme, serif, fs, bookmarks]);
+  }, [ready, theme, serif, fs, notify, bookmarks]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme:dark)");
@@ -86,10 +88,10 @@ export default function Providers({ children }) {
   const clearBookmarks = useCallback(() => { setBookmarks([]); toast("Tüm kayıtlar silindi"); }, [toast]);
 
   const value = useMemo(() => ({
-    theme, setTheme, serif, setSerif, fs, setFs,
+    theme, setTheme, serif, setSerif, fs, setFs, notify, setNotify,
     dark, bookmarks, has, toggle, clearBookmarks,
     toastMsg, toast
-  }), [theme, serif, fs, dark, bookmarks, has, toggle, clearBookmarks, toastMsg, toast]);
+  }), [theme, serif, fs, notify, dark, bookmarks, has, toggle, clearBookmarks, toastMsg, toast]);
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }

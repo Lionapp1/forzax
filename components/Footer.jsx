@@ -10,7 +10,15 @@ const EXPLORE_LINKS = [
   { href: "/kesfet", label: "Keşfet", icon: "i-grid" },
   { href: "/kategori/transfer", label: "Transfer", icon: "i-swaps" },
   { href: "/kategori/mac", label: "Maç", icon: "i-ball" },
-  { href: "/kategori/gundem", label: "Gündem", icon: "i-news" }
+  { href: "/kategori/gundem", label: "Gündem", icon: "i-news" },
+  { href: "/kategori/u19", label: "U19", icon: "i-star" }
+];
+
+const CORPORATE_LINKS = [
+  { href: "/hakkimizda", label: "Hakkımızda", icon: "i-shield" },
+  { href: "/iletisim", label: "İletişim", icon: "i-share" },
+  { href: "/gizlilik-politikasi", label: "Gizlilik ve KVKK", icon: "i-eye" },
+  { href: "/kullanim-sartlari", label: "Kullanım Şartları", icon: "i-type" }
 ];
 
 const HIDDEN_ROUTES = new Set(["/ayarlar", "/kayitli"]);
@@ -38,6 +46,12 @@ export default function Footer() {
             <Link key={link.href} href={link.href}><Icon name={link.icon} small /> {link.label}</Link>
           ))}
         </nav>
+        <nav className="foot-col" aria-label="Alt bilgi kurumsal bağlantıları">
+          <h3><Icon name="i-shield" small /> Kurumsal</h3>
+          {CORPORATE_LINKS.map(link => (
+            <Link key={link.href} href={link.href}><Icon name={link.icon} small /> {link.label}</Link>
+          ))}
+        </nav>
         <div className="foot-col foot-social-col">
           <h3><Icon name="i-share" small /> Sosyal medya</h3>
           <SocialLinks />
@@ -47,6 +61,7 @@ export default function Footer() {
       <div className="foot-bottom">
         <span>© {year} ForzaX. Tüm hakları saklıdır.</span>
         <span>Haber içeriklerinin kaynağı, ilgili yayıncılar ve resmi kulüp kanallarıdır.</span>
+        <span><a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Site haritası</a></span>
       </div>
     </footer>
   );

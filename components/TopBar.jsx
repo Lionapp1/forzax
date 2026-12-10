@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 import ArticleBack from "./ArticleBack";
 
-const NAV = [["/", "Ana sayfa"], ["/kesfet", "Keşfet"], ["/kategori/transfer", "Transfer"], ["/kategori/mac", "Maç"], ["/kategori/gundem", "Gündem"]];
+const NAV = [["/", "Ana sayfa"], ["/kesfet", "Keşfet"], ["/kategori/transfer", "Transfer"], ["/kategori/mac", "Maç"], ["/kategori/gundem", "Gündem"], ["/kategori/u19", "U19"]];
 const PAGE_TITLES = {
   "/ayarlar": "Okuma ayarları",
   "/arama": "Ara",

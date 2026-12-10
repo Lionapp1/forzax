@@ -47,6 +47,11 @@ export default function IconSprites() {
     <g id="i-shield"><path d="M12 2.5 20 6v6c0 5-3.5 9-8 10.5C7.5 21 4 17 4 12V6z"/></g>
   
     <g id="i-share"><circle cx="18" cy="5.5" r="2.7"/><circle cx="6" cy="12" r="2.7"/><circle cx="18" cy="18.5" r="2.7"/><path d="m8.4 10.7 7.2-3.9M8.4 13.3l7.2 3.9"/></g>
+    <g id="i-x"><path fill="currentColor" stroke="none" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18.1h1.7L7.1 3.8H5.3l12.5 16.3z"/></g>
+    <g id="i-facebook"><path fill="currentColor" stroke="none" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3-.1-1.3-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.5H7.4V14h2.7v8h3.4z"/></g>
+    <g id="i-whatsapp"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path fill="currentColor" stroke="none" d="M9.2 8.2c.2-.5.8-.6 1.1-.2l.8 1c.2.3.1.6-.1.9l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.3-.2.6-.3.9-.1l1 .8c.4.3.3.9-.2 1.1-3.3 1.4-8.1-3.4-6.2-6.2z"/></g>
+    <g id="i-telegram"><path d="M21 4 3.8 11.1l5.4 2.1L11.4 19l3-3.2 4.7 3.4L21 4z"/><path d="M9.4 13.3 21 4"/></g>
+    <g id="i-link"><path d="M10.5 13.5a4.2 4.2 0 0 0 6 .4l2.5-2.5a4.2 4.2 0 1 0-6-6l-1.3 1.3"/><path d="M13.5 10.5a4.2 4.2 0 0 0-6-.4l-2.5 2.5a4.2 4.2 0 1 0 6 6l1.3-1.3"/></g>
   
     <g id="i-chevron"><path d="m9 5 7 7-7 7"/></g>
   

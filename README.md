@@ -33,7 +33,7 @@ npm run start   # derlenmiş sürüm
 
 **Filtre:** otomatik akış yalnızca **A takımı ve U19 futbol** haberlerini alır; diğer branşlar, kadın futbolu ve kulüp/idari haberler dışlanır. Resmi kaynakta `/haber/futbol/` yolu, diğer kaynaklarda Galatasaray + futbol/U19 anahtar kelimeleri kullanılır.
 
-**SEO:** Ana sayfa, Keşfet, kategoriler ve haberler indexlenir; `/arama`, `/kayitli` ve `/ayarlar` dizin dışı bırakılmıştır. Site adresi `NEXT_PUBLIC_SITE_URL` ile verilebilir; tanımlanmazsa Vercel üretim adresi (`VERCEL_PROJECT_PRODUCTION_URL`) kullanılır, yerelde `localhost:3000` devreye girer. Paylaşım görseli `app/opengraph-image.js` ile üretilir. Ek olarak `/rss.xml`, son 48 saat için `/news-sitemap.xml` ve `public/llms.txt` yayınlanır; Google/Bing doğrulaması istenirse `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` / `NEXT_PUBLIC_BING_SITE_VERIFICATION` ortam değişkenleri kullanılabilir.
+**SEO:** Ana sayfa, Keşfet, kategoriler ve haberler indexlenir; `/arama`, `/kayitli` ve `/ayarlar` sayfaları meta `noindex` ile işaretlenmiştir; `robots.txt` taramaya açıktır. Site adresi `NEXT_PUBLIC_SITE_URL` ile verilebilir; tanımlanmazsa Vercel üretim adresi (`VERCEL_PROJECT_PRODUCTION_URL`) kullanılır, yerelde `localhost:3000` devreye girer. Paylaşım görseli `app/opengraph-image.js` ile üretilir. Ek olarak `/rss.xml`, son 48 saat için `/news-sitemap.xml` ve `public/llms.txt` yayınlanır; Google/Bing doğrulaması istenirse `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` / `NEXT_PUBLIC_BING_SITE_VERIFICATION` ortam değişkenleri kullanılabilir.
 
 **Tercihler:** Tema, yazı tipi/boyutu ve yer imleri `localStorage` anahtarları `forzax.set` / `forzax.bm` içinde saklanır; eski sürümden taşınır.
 

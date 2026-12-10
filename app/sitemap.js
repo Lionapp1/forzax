@@ -17,7 +17,14 @@ export default function sitemap() {
   const image = `${SITE_URL}/opengraph-image`;
   const staticRoutes = [
     { url: `${SITE_URL}/`, lastModified: latest, changeFrequency: "hourly", priority: 1, images: [image] },
-    { url: `${SITE_URL}/kesfet`, lastModified: latest, changeFrequency: "hourly", priority: 0.9, images: [image] }
+    { url: `${SITE_URL}/kesfet`, lastModified: latest, changeFrequency: "hourly", priority: 0.9, images: [image] },
+    ...["hakkimizda", "iletisim", "gizlilik-politikasi", "kullanim-sartlari"].map(path => ({
+      url: `${SITE_URL}/${path}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.3,
+      images: [image]
+    }))
   ];
 
   const categoryRoutes = Object.keys(CATS).map(kategori => {

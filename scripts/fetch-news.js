@@ -83,9 +83,10 @@ function idFrom(url) {
   return "live-" + Math.abs(h).toString(36);
 }
 
-function catOf(title, dek) {
+function catOf(title, dek, url = "") {
   const ti = title.toLocaleLowerCase("tr");
   const t = (title + " " + dek).toLocaleLowerCase("tr");
+  if (/u19|u-19/.test(`${ti} ${url.toLocaleLowerCase("tr")}`)) return "u19";
   if (TRANSFER.test(ti)) return "transfer";
   if (MAC.test(ti)) return "mac";
   if (TRANSFER.test(t)) return "transfer";
@@ -109,7 +110,7 @@ function parse(xml, feed) {
     const dek = desc.length > 260 ? desc.slice(0, 257).replace(/\s+\S*$/, "") + "…" : desc;
     out.push({
       id: idFrom(url),
-      cat: catOf(title, desc),
+      cat: catOf(title, desc, url),
       badge: "Canlı",
       badgeCls: "gold",
       renk: "",

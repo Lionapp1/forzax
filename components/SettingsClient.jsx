@@ -5,7 +5,7 @@ import { useApp } from "./Providers";
 import Icon from "./Icon";
 
 export default function SettingsClient() {
-  const { theme, setTheme, serif, setSerif, fs, setFs, bookmarks, clearBookmarks } = useApp();
+  const { theme, setTheme, serif, setSerif, fs, setFs, notify, setNotify, bookmarks, clearBookmarks, toast } = useApp();
 
   return (
     <>
@@ -42,6 +42,27 @@ export default function SettingsClient() {
             <Link className="btn" href="/kayitli">Görüntüle</Link>
             <button type="button" className="btn" id="clearbm" onClick={clearBookmarks}>Tümünü sil</button>
           </div>
+        </div>
+        <div className="setrow">
+          <Icon name="i-bolt" />
+          <div className="tx"><b>Yeni haber bildirimi</b><small>Yeni haberler düştüğünde uygulama içinde haber ver</small></div>
+          <button
+            type="button"
+            className="switch"
+            role="switch"
+            aria-checked={notify}
+            aria-label="Yeni haber bildirimini aç veya kapat"
+            onClick={async () => {
+              const next = !notify;
+              setNotify(next);
+              if (next && "Notification" in window && Notification.permission === "default") {
+                try {
+                  const permission = await Notification.requestPermission();
+                  if (permission === "denied") toast("Tarayıcı bildirimi kapalı; uygulama içi bildirim açık kalır");
+                } catch (_) {}
+              }
+            }}
+          />
         </div>
       </div>
     </>

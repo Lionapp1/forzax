@@ -67,7 +67,15 @@ export default async function CategoryPage({ params }) {
           <div className="card listcard">{live.map(a => <NewsRow key={a.id} a={a} />)}</div>
         </>
       )}
-      <div className="cards3">{list.map(a => <ArticleCard key={a.id} a={a} />)}</div>
+      {list.length ? (
+        <div className="cards3">{list.map(a => <ArticleCard key={a.id} a={a} />)}</div>
+      ) : !live.length ? (
+        <div className="empty">
+          <Icon name={c.ikon} />
+          <b>Bu kategoride şu an haber yok</b>
+          {c.ad} haberleri düştükçe burada görünecek.
+        </div>
+      ) : null}
     </>
   );
 }

@@ -64,6 +64,7 @@ export default async function ArticlePage({ params }) {
 
   function topicOf(article) {
     const text = `${article.title} ${article.dek} ${article.badge || ""}`.toLocaleLowerCase("tr");
+    if (article.cat === "u19" || /u19|u-19/.test(text)) return { key: "u19", label: "U19" };
     if (/şampiyonlar ligi|uefa/.test(text)) return { key: "cl", label: "Şampiyonlar Ligi" };
     if (/sakat|rehabilitasyon|tedavi|ameliyat/.test(text)) return { key: "injury", label: "Sakatlık" };
     if (/türkiye kupası/.test(text)) return { key: "cup", label: "Türkiye Kupası" };

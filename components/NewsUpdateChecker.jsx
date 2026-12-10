@@ -1,26 +1,49 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Icon from "./Icon";
+import { useApp } from "./Providers";
 
 export default function NewsUpdateChecker({ currentAt }) {
   const pathname = usePathname();
+  const { notify } = useApp();
   const [available, setAvailable] = useState(false);
+  const notifiedRef = useRef(false);
+
+  const tryLocalNotification = useCallback(async () => {
+    if (notifiedRef.current || !("Notification" in window) || Notification.permission !== "granted") return;
+    notifiedRef.current = true;
+    const options = {
+      body: "Gündem güncellendi. Okumak için uygulamaya dönün.",
+      icon: "/icon-192.png",
+      badge: "/icon-192.png",
+      tag: "forzax-new-news"
+    };
+    try {
+      const registration = await navigator.serviceWorker.ready;
+      await registration.showNotification("ForzaX — Yeni haberler var", options);
+    } catch (_) {
+      try { new Notification("ForzaX — Yeni haberler var", options); } catch (_) {}
+    }
+  }, []);
 
   const check = useCallback(async () => {
-    if (available || !currentAt) return;
+    if (!notify || available || !currentAt) return;
     try {
       const response = await fetch("/news.json", { cache: "no-store" });
       if (!response.ok) return;
       const data = await response.json();
       const nextAt = data?.generatedAt || "";
-      if (nextAt && new Date(nextAt).getTime() > new Date(currentAt).getTime()) setAvailable(true);
+      if (nextAt && new Date(nextAt).getTime() > new Date(currentAt).getTime()) {
+        void tryLocalNotification();
+        setAvailable(true);
+      }
     } catch (_) { /* çevrimdışıysa sessizce geç */ }
-  }, [available, currentAt]);
+  }, [available, currentAt, notify, tryLocalNotification]);
 
   useEffect(() => {
-    if (!currentAt) return;
+    if (!currentAt || !notify) return;
     const initial = setTimeout(check, 5000);
     const interval = setInterval(check, 180000);
     const onVisible = () => {
@@ -34,9 +57,9 @@ export default function NewsUpdateChecker({ currentAt }) {
       document.removeEventListener("visibilitychange", onVisible);
       window.removeEventListener("focus", onVisible);
     };
-  }, [check, currentAt]);
+  }, [check, currentAt, notify]);
 
-  if (!available || pathname?.startsWith("/haber/")) return null;
+  if (!notify || !available || pathname?.startsWith("/haber/")) return null;
 
   return (
     <div className="update-pill" role="status" aria-live="polite">
