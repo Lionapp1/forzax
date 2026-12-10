@@ -1,70 +1,92 @@
 {
-  "generatedAt": "2026-12-10T15:21:14.757Z",
+  "generatedAt": "2026-12-10T23:10:01.365Z",
   "items": [
     {
-      "id": "live-h2nswo",
+      "id": "live-dt8psd",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Eyüpspor maçı hazırlıkları başladı",
+      "dek": "Galatasaray Futbol Takımı, Trendyol Süper Lig’in 15. haftasında Eyüpspor ile oynayacağı maçın hazırlıklarına bugün Kemerburgaz Metin Oktay Tesisleri’nde yaptığı antrenmanla başladı.",
+      "date": "2026-12-10T21:29:00.000Z",
+      "body": [
+        "Galatasaray Futbol Takımı, Trendyol Süper Lig’in 15. haftasında Eyüpspor ile oynayacağı maçın hazırlıklarına bugün Kemerburgaz Metin Oktay Tesisleri’nde yaptığı antrenmanla başladı."
+      ],
+      "sources": [
+        [
+          "Galatasaray.org – orijinal haber",
+          "http://www.galatasaray.org/haber/futbol/eyupspor-maci-hazirliklari-basladi/61601"
+        ]
+      ],
+      "source": "Galatasaray.org",
+      "url": "http://www.galatasaray.org/haber/futbol/eyupspor-maci-hazirliklari-basladi/61601",
+      "live": true
+    },
+    {
+      "id": "live-spf0qm",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Galatasaray'ın hazırlıkları başladı",
+      "dek": "Trendyol Süper Lig’in 15. haftasında Galatasaray, Eyüpspor ile oynayacağı maçın hazırlıklarına başladı.",
+      "date": "2026-12-10T18:43:02.000Z",
+      "body": [
+        "Trendyol Süper Lig’in 15. haftasında Galatasaray, Eyüpspor ile oynayacağı maçın hazırlıklarına başladı."
+      ],
+      "sources": [
+        [
+          "Habertürk – orijinal haber",
+          "https://www.haberturk.com/spor/galatasaray-in-eyupspor-maci-hazirliklari-basladi-3934035"
+        ]
+      ],
+      "source": "Habertürk",
+      "url": "https://www.haberturk.com/spor/galatasaray-in-eyupspor-maci-hazirliklari-basladi-3934035",
+      "live": true
+    },
+    {
+      "id": "live-kp73yb",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "AEK maçında Galatasaray'ı yıkan isim gündemde!",
+      "dek": "Galatasaray, AEK forması giyen Angolalı santrfor Zini'nin transfer şartları hakkında bilgi aldı. Yunan basınında yer alan habere göre 24 yaşındaki futbolcu için 6-7 milyon euro bonservis bedeli isteniyor.",
+      "date": "2026-12-10T17:24:20.000Z",
+      "body": [
+        "Galatasaray, AEK forması giyen Angolalı santrfor Zini'nin transfer şartları hakkında bilgi aldı. Yunan basınında yer alan habere göre 24 yaşındaki futbolcu için 6-7 milyon euro bonservis bedeli isteniyor."
+      ],
+      "sources": [
+        [
+          "Ajansspor – orijinal haber",
+          "https://ajansspor.com/haber/aek-macinda-galatasarayi-yikan-isim-gundemde-740445"
+        ]
+      ],
+      "source": "Ajansspor",
+      "url": "https://ajansspor.com/haber/aek-macinda-galatasarayi-yikan-isim-gundemde-740445",
+      "live": true
+    },
+    {
+      "id": "live-9z5yhf",
       "cat": "gundem",
       "badge": "Canlı",
       "badgeCls": "gold",
       "renk": "",
-      "title": "Doha süreci bitti! Galatasaray için İstanbul'da",
-      "dek": "Galatasaray'ın Portekizli yıldızı Rafael Leao, sakatlığı nedeniyle tedavi gördüğü Doha'dan İstanbul'a döndü. Yıldız futbolcunun sahalara ne zaman döneceği ise henüz netlik kazanmadı.",
-      "date": "2026-12-10T15:20:28.000Z",
+      "title": "AEK Başkanı Marios İliopulos'dan Okan Buruk açıklaması: Kabul edilemez!",
+      "dek": "AEK Başkanı Marios İliopulos, Galatasaray Teknik Direktörü Okan Buruk başta olmak üzere taraftarlara dair açıklama yayınladı.",
+      "date": "2026-12-10T16:16:00.000Z",
       "body": [
-        "Galatasaray'ın Portekizli yıldızı Rafael Leao, sakatlığı nedeniyle tedavi gördüğü Doha'dan İstanbul'a döndü. Yıldız futbolcunun sahalara ne zaman döneceği ise henüz netlik kazanmadı."
+        "AEK Başkanı Marios İliopulos, Galatasaray Teknik Direktörü Okan Buruk başta olmak üzere taraftarlara dair açıklama yayınladı."
       ],
       "sources": [
         [
-          "Ajansspor – orijinal haber",
-          "https://ajansspor.com/haber/doha-sureci-bitti-galatasaray-icin-istanbulda-740432"
+          "Hürriyet – orijinal haber",
+          "https://www.hurriyet.com.tr/sporarena/aek-baskani-marios-iliopulosdan-okan-buruk-aciklamasi-kabul-edilemez-43409603"
         ]
       ],
-      "source": "Ajansspor",
-      "url": "https://ajansspor.com/haber/doha-sureci-bitti-galatasaray-icin-istanbulda-740432",
-      "live": true
-    },
-    {
-      "id": "live-xq3zc",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Galatasaray'da Niyazi Yelkencioğlu istifa etti",
-      "dek": "Son dakika haberleri. Süper Lig takımlarından Galatasaray, Yönetim Kurulu üyesi Niyazi Yelkencioğlu'nun istifa ettiğini açıkladı.",
-      "date": "2026-12-10T14:15:17.000Z",
-      "body": [
-        "Son dakika haberleri. Süper Lig takımlarından Galatasaray, Yönetim Kurulu üyesi Niyazi Yelkencioğlu'nun istifa ettiğini açıkladı."
-      ],
-      "sources": [
-        [
-          "Ajansspor – orijinal haber",
-          "https://ajansspor.com/haber/galatasarayda-niyazi-yelkencioglu-istifa-etti-740425"
-        ]
-      ],
-      "source": "Ajansspor",
-      "url": "https://ajansspor.com/haber/galatasarayda-niyazi-yelkencioglu-istifa-etti-740425",
-      "live": true
-    },
-    {
-      "id": "live-hwbm2k",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Berke Özer, Uğurcan Çakır'ı geride bıraktı! İki milyon euro fark attı",
-      "dek": "Fransa Ligue 1 ekibi Lille'de forma giyen milli kaleci Berke Özer, güncel piyasa değerinde Uğurcan Çakır'ı geçerek en değerli Türk kaleciler listesinde zirveye çıktı.",
-      "date": "2026-12-10T13:56:38.000Z",
-      "body": [
-        "Fransa Ligue 1 ekibi Lille'de forma giyen milli kaleci Berke Özer, güncel piyasa değerinde Uğurcan Çakır'ı geçerek en değerli Türk kaleciler listesinde zirveye çıktı."
-      ],
-      "sources": [
-        [
-          "Ajansspor – orijinal haber",
-          "https://ajansspor.com/haber/berke-ozer-ugurcan-cakiri-geride-birakti-iki-milyon-euro-fark-atti-740422"
-        ]
-      ],
-      "source": "Ajansspor",
-      "url": "https://ajansspor.com/haber/berke-ozer-ugurcan-cakiri-geride-birakti-iki-milyon-euro-fark-atti-740422",
+      "source": "Hürriyet",
+      "url": "https://www.hurriyet.com.tr/sporarena/aek-baskani-marios-iliopulosdan-okan-buruk-aciklamasi-kabul-edilemez-43409603",
       "live": true
     },
     {
@@ -134,50 +156,6 @@
       "live": true
     },
     {
-      "id": "live-lb76h5",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Galatasaray'dan UEFA'ya itiraz!",
-      "dek": "UEFA Şampiyonlar Ligi'nde AEK Atina'ya konuk olan Galatasaray, kapsamlı ve geniş bir dosya hazırlayarak, maçın son anlarında kırmızı kart gören Barış Alper Yılmaz'ın kartıyla ilgili UEFA'ya tahrik başvurusu yapacak.",
-      "date": "2026-12-10T11:10:24.000Z",
-      "body": [
-        "UEFA Şampiyonlar Ligi'nde AEK Atina'ya konuk olan Galatasaray, kapsamlı ve geniş bir dosya hazırlayarak, maçın son anlarında kırmızı kart gören Barış Alper Yılmaz'ın kartıyla ilgili UEFA'ya tahrik başvurusu yapacak."
-      ],
-      "sources": [
-        [
-          "Habertürk – orijinal haber",
-          "https://www.haberturk.com/spor/galatasaray-dan-uefa-ya-kirmizi-kart-itirazi-baris-alper-yilmaz-3933921"
-        ]
-      ],
-      "source": "Habertürk",
-      "url": "https://www.haberturk.com/spor/galatasaray-dan-uefa-ya-kirmizi-kart-itirazi-baris-alper-yilmaz-3933921",
-      "live": true
-    },
-    {
-      "id": "live-petx85",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Galatasaray'dan UEFA'ya Barış Alper Yılmaz başvurusu!",
-      "dek": "Galatasaray, UEFA Şampiyonlar Ligi'nin 6. haftasında AEK ile oynanan maçta kırmızı kart gören Barış Alper Yılmaz için UEFA'ya başvuru yapacak.",
-      "date": "2026-12-10T10:58:30.000Z",
-      "body": [
-        "Galatasaray, UEFA Şampiyonlar Ligi'nin 6. haftasında AEK ile oynanan maçta kırmızı kart gören Barış Alper Yılmaz için UEFA'ya başvuru yapacak."
-      ],
-      "sources": [
-        [
-          "Ajansspor – orijinal haber",
-          "https://ajansspor.com/haber/galatasaraydan-uefaya-baris-alper-yilmaz-basvurusu-740413"
-        ]
-      ],
-      "source": "Ajansspor",
-      "url": "https://ajansspor.com/haber/galatasaraydan-uefaya-baris-alper-yilmaz-basvurusu-740413",
-      "live": true
-    },
-    {
       "id": "live-qv3dar",
       "cat": "mac",
       "badge": "Canlı",
@@ -197,28 +175,6 @@
       ],
       "source": "Hürriyet",
       "url": "https://www.hurriyet.com.tr/sporarena/eyupspor-galatasaray-maci-recep-tayyip-erdogan-stadyumunda-oynanacak-43408132",
-      "live": true
-    },
-    {
-      "id": "live-hw9q67",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Galatasaray Başkanı Dursun Özbek: 'Hakem maçı çığırından çıkarmak için elinden geleni yaptı!'",
-      "dek": "Galatasaray Başkanı Dursun Özbek, AEK maçında yaşananlar ve mücadele hakemiyle ilgili açıklamalarda bulundu.",
-      "date": "2026-12-09T11:08:00.000Z",
-      "body": [
-        "Galatasaray Başkanı Dursun Özbek, AEK maçında yaşananlar ve mücadele hakemiyle ilgili açıklamalarda bulundu."
-      ],
-      "sources": [
-        [
-          "Hürriyet – orijinal haber",
-          "https://www.hurriyet.com.tr/sporarena/galatasaray-baskani-dursun-ozbek-hakem-maci-cigirindan-cikarmak-icin-elinden-geleni-yapti-43407820"
-        ]
-      ],
-      "source": "Hürriyet",
-      "url": "https://www.hurriyet.com.tr/sporarena/galatasaray-baskani-dursun-ozbek-hakem-maci-cigirindan-cikarmak-icin-elinden-geleni-yapti-43407820",
       "live": true
     },
     {
