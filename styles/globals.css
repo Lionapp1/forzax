@@ -63,6 +63,9 @@ input,textarea,.art-body{-webkit-user-select:text;user-select:text}
 }
 @media (max-width:1023px){.topbar .brand{position:static;transform:none}}
 @media (max-width:767px){.topbar .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}}
+.topbar-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;font-size:17px;font-weight:800;letter-spacing:-.25px;line-height:1;color:var(--text);white-space:nowrap}
+@media (max-width:1023px){.topbar-title{position:static;transform:none}}
+@media (max-width:767px){.topbar-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:16px}}
 .mark{width:30px;height:34px;flex:none}
 .nav{display:flex;gap:4px;margin-left:8px}
 .nav a{padding:8px 13px;border-radius:999px;font-size:15px;font-weight:600;color:var(--text-2);white-space:nowrap;transition:background .15s,color .15s}
