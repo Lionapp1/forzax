@@ -206,7 +206,7 @@ h1,h2,h3{line-height:1.22;letter-spacing:-.3px;text-wrap:balance}
 .score .num small{display:block;max-width:120px;margin:4px auto 0;font-size:10.5px;font-weight:700;line-height:1.3;color:var(--text-3);letter-spacing:.3px}
 .art-body{max-width:720px;margin:0 auto;font-family:var(--font-read);font-size:19px;line-height:1.75;color:var(--text);--fs:19px;overflow-wrap:break-word;text-wrap:pretty;hyphens:auto}
 .art-body.sans{font-family:var(--font-ui);line-height:1.7;font-size:18px}
-.art-body p{margin:0 0 1.15em;min-height:1em;text-wrap:pretty}
+.art-body p{margin:0 0 1.25em;min-height:1em;text-wrap:pretty}
 .art-body p:first-of-type::first-letter{float:left;font-size:3.3em;line-height:.82;font-weight:800;color:var(--brand);padding:4px 9px 0 0}
 .art-body h3{font-family:var(--font-ui);font-size:1.15em;font-weight:800;margin:1.6em 0 .6em;letter-spacing:-.2px}
 .art-body ul{margin:0 0 1.15em;padding-left:1.1em}
@@ -293,6 +293,11 @@ mark{background:var(--gold-soft);color:var(--text);border-radius:3px;padding:0 2
 .toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(var(--tabs-h) + env(safe-area-inset-bottom) + 16px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100% - 32px);text-align:center;box-shadow:var(--shadow-lg)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (min-width:768px){.toast{bottom:28px}}
+.update-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabs-h) + env(safe-area-inset-bottom) + 16px);z-index:55;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);padding:7px 7px 7px 15px;border-radius:999px;background:var(--text);color:var(--bg);box-shadow:var(--shadow-lg);font-size:14px;font-weight:700}
+.update-pill span{display:inline-flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.update-pill button{flex:none;min-height:40px;padding:8px 15px;border-radius:999px;background:var(--brand);color:#fff;font-weight:800}
+:root[data-theme="dark"] .update-pill button{color:#171114}
+@media (min-width:768px){.update-pill{bottom:24px}}
 .view{animation:fade .18s ease-out}
 @keyframes fade{from{opacity:.35}to{opacity:1}}
 @media (max-width:767px){.nav{display:none}.topbar .top-only{display:none}}

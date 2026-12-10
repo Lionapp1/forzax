@@ -1,4 +1,4 @@
-import { ALL } from "../../lib/news";
+import { ALL, toClientArticle } from "../../lib/news";
 import SavedClient from "../../components/SavedClient";
 
 export const metadata = {
@@ -8,5 +8,5 @@ export const metadata = {
 };
 
 export default function SavedPage() {
-  return <SavedClient all={ALL} />;
+  return <SavedClient all={ALL.map(toClientArticle)} />;
 }

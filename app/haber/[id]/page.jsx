@@ -66,7 +66,7 @@ export default async function ArticlePage({ params }) {
   const rel = ALL.filter(x => x.cat === a.cat && x.id !== a.id).slice(0, 3);
 
   const body = a.body.map((p, j) => (
-    <div key={j}>
+    <Fragment key={j}>
       <p>{p}</p>
       {j === 0 && a.quote && (
         <div className="pull">“{a.quote}”<cite>— {a.quoteBy}</cite></div>
@@ -79,7 +79,7 @@ export default async function ArticlePage({ params }) {
           </dl>
         </div>
       )}
-    </div>
+    </Fragment>
   ));
 
   const dateStr = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(a.date));

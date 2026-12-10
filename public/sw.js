@@ -1,5 +1,7 @@
-/* ForzaX service worker: temel sayfaları önbelleğe alır, çevrimdışı okumayı destekler. */
-const CACHE = "forzax-pwa-v1";
+/* ForzaX service worker: temel sayfaları önbelleğe alır, çevrimdışı okumayı destekler.
+   Dinamik haber verisi ve Next.js yönlendirme istekleri önbelleğe alınmaz; böylece
+   en yeni haberler istemci geçişlerinde de gecikmeden görünür. */
+const CACHE = "forzax-pwa-v2";
 const CORE = [
   "/",
   "/manifest.webmanifest",
@@ -8,6 +10,17 @@ const CORE = [
   "/icon-192.png",
   "/icon-512.png"
 ];
+const DYNAMIC_PATHS = new Set(["/news.json", "/rss.xml", "/sitemap.xml", "/news-sitemap.xml"]);
+
+function isDynamicData(request, url) {
+  return (
+    DYNAMIC_PATHS.has(url.pathname) ||
+    url.searchParams.has("_rsc") ||
+    request.headers.has("rsc") ||
+    request.headers.has("next-router-state-tree") ||
+    request.headers.has("next-url")
+  );
+}
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -32,6 +45,11 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  if (isDynamicData(request, url)) {
+    event.respondWith(fetch(request).catch(() => caches.match(request)));
+    return;
+  }
+
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
@@ -41,6 +59,22 @@ self.addEventListener("fetch", event => {
           return response;
         })
         .catch(() => caches.match(request).then(cached => cached || caches.match("/")))
+    );
+    return;
+  }
+
+  if (url.pathname.startsWith("/_next/static/")) {
+    event.respondWith(
+      caches.match(request).then(cached => {
+        if (cached) return cached;
+        return fetch(request).then(response => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then(cache => cache.put(request, copy));
+          }
+          return response;
+        });
+      })
     );
     return;
   }

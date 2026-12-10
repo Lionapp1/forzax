@@ -25,7 +25,7 @@ npm run start   # derlenmiş sürüm
 | `public/favicon.svg`, `public/icon-180.png`, `public/icon-192.png`, `public/icon-512.png`, `public/manifest.webmanifest`, `public/sw.js` | PWA simgeleri, manifest ve çevrimdışı okuma desteği |
 | `news.json` | RSS'ten üretilen canlı haberler |
 | `scripts/fetch-news.js` | Bağımlılıksız RSS çekici (Node 18+) |
-| `.github/workflows/news.yml` | Saatlik güncelleme iş akışı |
+| `.github/workflows/news.yml` | 15 dakikada bir güncelleme iş akışı |
 
 **Veri akışı:** GitHub Actions saatlik olarak RSS beslemelerinden `news.json` üretir; içerik değişirse commit atar, Vercel yeni commit'i derleyip dağıtır. `news.json` yoksa uygulama `lib/articles.js` içindeki statik haberlerle çalışır.
 

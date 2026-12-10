@@ -9,6 +9,8 @@ import BottomTabs from "../components/BottomTabs";
 import ToTop from "../components/ToTop";
 import Toast from "../components/Toast";
 import PwaRegister from "../components/PwaRegister";
+import NewsUpdateChecker from "../components/NewsUpdateChecker";
+import { LIVE_AT } from "../lib/news";
 import { OG_IMAGE, RSS_ALTERNATE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SITE_VERIFICATION, SOCIAL_LINKS } from "../lib/site";
 
 export const metadata = {
@@ -121,6 +123,7 @@ export default function RootLayout({ children }) {
           <ToTop />
           <Toast />
           <PwaRegister />
+          <NewsUpdateChecker currentAt={LIVE_AT} />
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         </Providers>
       </body>
