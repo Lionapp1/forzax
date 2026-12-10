@@ -212,6 +212,7 @@ export default async function ArticlePage({ params }) {
         </div>
       </header>
 
+      <Cover a={a} className="art-cover" />
       {a.score && (
         <div className="score">
           <div className="tm">{a.score.a}</div>
@@ -219,7 +220,6 @@ export default async function ArticlePage({ params }) {
           <div className="tm">{a.score.b}</div>
         </div>
       )}
-      <Cover a={a} className="art-cover" />
       <ArticleBody>{body}</ArticleBody>
 
       <div className="sources">
