@@ -43,14 +43,14 @@ export function PageHeader({ icon, title, description }) {
 export function Chips({ current }) {
   return (
     <div className="chiprow" aria-label="Kategoriler">
-      <LinkChip href="/kesfet" on={current === "tumu"}>Tüm haberler</LinkChip>
+      <LinkChip href="/kesfet" on={current === "tumu"} icon="i-grid">Tüm haberler</LinkChip>
       {Object.keys(CATS).map(k => (
-        <LinkChip key={k} href={"/kategori/" + k} on={current === k}>{CATS[k].ad}</LinkChip>
+        <LinkChip key={k} href={"/kategori/" + k} on={current === k} icon={CATS[k].ikon}>{CATS[k].ad}</LinkChip>
       ))}
     </div>
   );
 }
 
-function LinkChip({ href, on, children }) {
-  return <Link className={"chip" + (on ? " on" : "")} href={href}>{children}</Link>;
+function LinkChip({ href, on, icon, children }) {
+  return <Link className={"chip" + (on ? " on" : "")} href={href}>{icon && <Icon name={icon} small />}{children}</Link>;
 }

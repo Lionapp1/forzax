@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { ART, CATS } from "../../../lib/articles";
 import { LIVE } from "../../../lib/news";
 import { PageHeader, Chips } from "../../../components/ArticleBits";
+import Icon from "../../../components/Icon";
 import NewsRow from "../../../components/NewsRow";
 import ArticleCard from "../../../components/ArticleCard";
 import { OG_IMAGE, RSS_ALTERNATE, SITE_NAME, SITE_URL } from "../../../lib/site";
@@ -58,11 +59,11 @@ export default async function CategoryPage({ params }) {
 
   return (
     <>
-      <PageHeader icon={c.ikon} title={c.ad} description={c.aciklama + " · " + (list.length + live.length) + " haber"} />
+      <PageHeader icon={c.ikon} title={c.ad} description={c.aciklama} />
       <Chips current={kategori} />
       {live.length > 0 && (
         <>
-          <div className="section-h"><h2>Canlı</h2></div>
+          <div className="section-h"><h2><Icon name="i-bolt" small /> Canlı</h2></div>
           <div className="card listcard">{live.map(a => <NewsRow key={a.id} a={a} />)}</div>
         </>
       )}

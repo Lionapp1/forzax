@@ -92,7 +92,8 @@ input,textarea,.art-body{-webkit-user-select:text;user-select:text}
 .link{font-size:14px;font-weight:600;color:var(--brand);display:inline-flex;align-items:center;gap:4px}
 .chiprow{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
 .chiprow::-webkit-scrollbar{display:none}
-.chip{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:14px;font-weight:600;color:var(--text-2);transition:.15s}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:14px;font-weight:600;color:var(--text-2);transition:.15s}
+.chip .ic{width:17px;height:17px}
 .chip:hover{border-color:var(--border-2);color:var(--text)}
 .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 

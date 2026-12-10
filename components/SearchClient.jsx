@@ -27,7 +27,6 @@ export default function SearchClient({ initialQ, all }) {
       </form>
       <div className="section-h">
         <h2>{L ? "Sonuçlar" : "Gündemdekiler"}</h2>
-        <span className="meta">{list.length} haber</span>
       </div>
       {list.length ? (
         <div className="card listcard">{list.map(a => <NewsRow key={a.id} a={a} highlight={L} />)}</div>

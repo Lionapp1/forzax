@@ -28,11 +28,10 @@ export default function ExplorePage() {
           <Link className="exitem" href={"/kategori/" + k} key={k}>
             <span className="ico"><Icon name={CATS[k].ikon} /></span>
             <b>{CATS[k].ad}</b>
-            <small>{all.filter(a => a.cat === k).length} haber</small>
           </Link>
         ))}
       </div>
-      <div className="section-h"><h2>Tüm haberler</h2></div>
+      <div className="section-h"><h2><Icon name="i-news" small /> Tüm haberler</h2></div>
       <div className="card listcard">{all.map(a => <NewsRow key={a.id} a={a} />)}</div>
     </>
   );
