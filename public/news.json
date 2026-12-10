@@ -1,6 +1,50 @@
 {
-  "generatedAt": "2026-12-10T13:43:04.286Z",
+  "generatedAt": "2026-12-10T14:33:19.032Z",
   "items": [
+    {
+      "id": "live-xq3zc",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Galatasaray'da Niyazi Yelkencioğlu istifa etti",
+      "dek": "Son dakika haberleri. Süper Lig takımlarından Galatasaray, Yönetim Kurulu üyesi Niyazi Yelkencioğlu'nun istifa ettiğini açıkladı.",
+      "date": "2026-12-10T14:15:17.000Z",
+      "body": [
+        "Son dakika haberleri. Süper Lig takımlarından Galatasaray, Yönetim Kurulu üyesi Niyazi Yelkencioğlu'nun istifa ettiğini açıkladı."
+      ],
+      "sources": [
+        [
+          "Ajansspor – orijinal haber",
+          "https://ajansspor.com/haber/galatasarayda-niyazi-yelkencioglu-istifa-etti-740425"
+        ]
+      ],
+      "source": "Ajansspor",
+      "url": "https://ajansspor.com/haber/galatasarayda-niyazi-yelkencioglu-istifa-etti-740425",
+      "live": true
+    },
+    {
+      "id": "live-hwbm2k",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Berke Özer, Uğurcan Çakır'ı geride bıraktı! İki milyon euro fark attı",
+      "dek": "Fransa Ligue 1 ekibi Lille'de forma giyen milli kaleci Berke Özer, güncel piyasa değerinde Uğurcan Çakır'ı geçerek en değerli Türk kaleciler listesinde zirveye çıktı.",
+      "date": "2026-12-10T13:56:38.000Z",
+      "body": [
+        "Fransa Ligue 1 ekibi Lille'de forma giyen milli kaleci Berke Özer, güncel piyasa değerinde Uğurcan Çakır'ı geçerek en değerli Türk kaleciler listesinde zirveye çıktı."
+      ],
+      "sources": [
+        [
+          "Ajansspor – orijinal haber",
+          "https://ajansspor.com/haber/berke-ozer-ugurcan-cakiri-geride-birakti-iki-milyon-euro-fark-atti-740422"
+        ]
+      ],
+      "source": "Ajansspor",
+      "url": "https://ajansspor.com/haber/berke-ozer-ugurcan-cakiri-geride-birakti-iki-milyon-euro-fark-atti-740422",
+      "live": true
+    },
     {
       "id": "live-923i5r",
       "cat": "mac",
@@ -68,28 +112,6 @@
       "live": true
     },
     {
-      "id": "live-mzdgvl",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Devler Ligi'nde hedefi tutturdu!",
-      "dek": "AEK ile deplasmanda 3-3 berabere kalan Galatasaray, her ne kadar Yunanistan'da 2 puan kaçırsa da hedef maçlarda istediği puanları toplayabildi.",
-      "date": "2026-12-10T08:56:56.000Z",
-      "body": [
-        "AEK ile deplasmanda 3-3 berabere kalan Galatasaray, her ne kadar Yunanistan'da 2 puan kaçırsa da hedef maçlarda istediği puanları toplayabildi."
-      ],
-      "sources": [
-        [
-          "Habertürk – orijinal haber",
-          "https://www.haberturk.com/spor/galatasaray-sampiyonlar-ligi-nde-hedefi-tutturdu-3933856"
-        ]
-      ],
-      "source": "Habertürk",
-      "url": "https://www.haberturk.com/spor/galatasaray-sampiyonlar-ligi-nde-hedefi-tutturdu-3933856",
-      "live": true
-    },
-    {
       "id": "live-4cq2ve",
       "cat": "gundem",
       "badge": "Canlı",
@@ -109,28 +131,6 @@
       ],
       "source": "Odatv",
       "url": "https://www.odatv.com/spor/emekli-albay-orkun-ozellerden-okan-buruka-aek-maci-tepkisi-120174838",
-      "live": true
-    },
-    {
-      "id": "live-51e066",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Avrupa basını alay etti, Galatasaray'a pahalıya patladı",
-      "dek": "Galatasaray'ın AEK ile deplasmanda oynadığı maçta Okan Buruk'un taç atışını kullanan Rota tarafından iteklenmesi sonucunda yere düşmesi Avrupa basınında alay konusunu oldu. Bu olay sonrası çıkan arbede sarı kırmızılı takıma pahalıya mal oldu.",
-      "date": "2026-12-10T07:00:04.000Z",
-      "body": [
-        "Galatasaray'ın AEK ile deplasmanda oynadığı maçta Okan Buruk'un taç atışını kullanan Rota tarafından iteklenmesi sonucunda yere düşmesi Avrupa basınında alay konusunu oldu. Bu olay sonrası çıkan arbede sarı kırmızılı takıma pahalıya mal oldu."
-      ],
-      "sources": [
-        [
-          "Ajansspor – orijinal haber",
-          "https://ajansspor.com/haber/avrupa-basini-alay-etti-galatasaraya-pahaliya-patladi-740396"
-        ]
-      ],
-      "source": "Ajansspor",
-      "url": "https://ajansspor.com/haber/avrupa-basini-alay-etti-galatasaraya-pahaliya-patladi-740396",
       "live": true
     },
     {
