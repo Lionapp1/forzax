@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T15:07:00.006Z",
+  "generatedAt": "2026-12-10T15:19:09.956Z",
   "items": [
     {
       "id": "live-xq3zc",
@@ -46,6 +46,28 @@
       "live": true
     },
     {
+      "id": "live-oufck0",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Galatasaray, UEFA'ya gidiyor: Hem kırmızı karta itiraz edilecek, hem AEK Başkanı şikayet edilecek!",
+      "dek": "Galatasaray, AEK ile oynadığı maçın son bölümünde saha içinde, karşılaşmanın ardından ise soyunma odası koridorlarında yaşanan olaylar nedeniyle UEFA'ya başvuruda bulunmaya hazırlanıyor. İşte detaylar...",
+      "date": "2026-12-10T13:36:12.000Z",
+      "body": [
+        "Galatasaray, AEK ile oynadığı maçın son bölümünde saha içinde, karşılaşmanın ardından ise soyunma odası koridorlarında yaşanan olaylar nedeniyle UEFA'ya başvuruda bulunmaya hazırlanıyor. İşte detaylar..."
+      ],
+      "sources": [
+        [
+          "Hürriyet – orijinal haber",
+          "https://www.hurriyet.com.tr/sporarena/galatasaray-uefaya-gidiyor-hem-kirmizi-karta-itiraz-edilecek-hem-aek-baskani-sikayet-edilecek-43409394"
+        ]
+      ],
+      "source": "Hürriyet",
+      "url": "https://www.hurriyet.com.tr/sporarena/galatasaray-uefaya-gidiyor-hem-kirmizi-karta-itiraz-edilecek-hem-aek-baskani-sikayet-edilecek-43409394",
+      "live": true
+    },
+    {
       "id": "live-923i5r",
       "cat": "mac",
       "badge": "Canlı",
@@ -65,6 +87,28 @@
       ],
       "source": "Odatv",
       "url": "https://www.odatv.com/spor/galatasaray-macina-baskomiser-hakem-amator-ligde-saldiriya-ugramisti-simdi-super-ligde-120174870",
+      "live": true
+    },
+    {
+      "id": "live-5vc5uv",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Beşiktaş ve Galatasaray, Türk golcü için karşı karşıya!",
+      "dek": "Süper Lig'de şampiyonluk yarışını sürdüren Galatasaray ve Beşiktaş, 2. Lig'de gol krallığı yarışını zirvede götüren Ankaragücü'nün genç forveti Atakan Güner'in transferi için karşı karşıya geldi. İşte detaylar...",
+      "date": "2026-12-10T11:10:42.000Z",
+      "body": [
+        "Süper Lig'de şampiyonluk yarışını sürdüren Galatasaray ve Beşiktaş, 2. Lig'de gol krallığı yarışını zirvede götüren Ankaragücü'nün genç forveti Atakan Güner'in transferi için karşı karşıya geldi. İşte detaylar..."
+      ],
+      "sources": [
+        [
+          "Hürriyet – orijinal haber",
+          "https://www.hurriyet.com.tr/sporarena/besiktas-ve-galatasaray-turk-golcu-icin-karsi-karsiya-43409133"
+        ]
+      ],
+      "source": "Hürriyet",
+      "url": "https://www.hurriyet.com.tr/sporarena/besiktas-ve-galatasaray-turk-golcu-icin-karsi-karsiya-43409133",
       "live": true
     },
     {
@@ -109,6 +153,50 @@
       ],
       "source": "Ajansspor",
       "url": "https://ajansspor.com/haber/galatasaraydan-uefaya-baris-alper-yilmaz-basvurusu-740413",
+      "live": true
+    },
+    {
+      "id": "live-qv3dar",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Eyüpspor - Galatasaray maçı Recep Tayyip Erdoğan Stadyumu’nda oynanacak",
+      "dek": "SÜPER Lig’in 15’inci haftasındaki Eyüpspor - Galatasaray karşılaşması Kasımpaşa Recep Tayyip Erdoğan Stadyumu’nda oynanacak.",
+      "date": "2026-12-09T14:23:58.000Z",
+      "body": [
+        "SÜPER Lig’in 15’inci haftasındaki Eyüpspor - Galatasaray karşılaşması Kasımpaşa Recep Tayyip Erdoğan Stadyumu’nda oynanacak."
+      ],
+      "sources": [
+        [
+          "Hürriyet – orijinal haber",
+          "https://www.hurriyet.com.tr/sporarena/eyupspor-galatasaray-maci-recep-tayyip-erdogan-stadyumunda-oynanacak-43408132"
+        ]
+      ],
+      "source": "Hürriyet",
+      "url": "https://www.hurriyet.com.tr/sporarena/eyupspor-galatasaray-maci-recep-tayyip-erdogan-stadyumunda-oynanacak-43408132",
+      "live": true
+    },
+    {
+      "id": "live-hw9q67",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Galatasaray Başkanı Dursun Özbek: 'Hakem maçı çığırından çıkarmak için elinden geleni yaptı!'",
+      "dek": "Galatasaray Başkanı Dursun Özbek, AEK maçında yaşananlar ve mücadele hakemiyle ilgili açıklamalarda bulundu.",
+      "date": "2026-12-09T11:08:00.000Z",
+      "body": [
+        "Galatasaray Başkanı Dursun Özbek, AEK maçında yaşananlar ve mücadele hakemiyle ilgili açıklamalarda bulundu."
+      ],
+      "sources": [
+        [
+          "Hürriyet – orijinal haber",
+          "https://www.hurriyet.com.tr/sporarena/galatasaray-baskani-dursun-ozbek-hakem-maci-cigirindan-cikarmak-icin-elinden-geleni-yapti-43407820"
+        ]
+      ],
+      "source": "Hürriyet",
+      "url": "https://www.hurriyet.com.tr/sporarena/galatasaray-baskani-dursun-ozbek-hakem-maci-cigirindan-cikarmak-icin-elinden-geleni-yapti-43407820",
       "live": true
     },
     {

@@ -10,6 +10,8 @@ const path = require("node:path");
 const FEEDS = [
   { url: "https://www.galatasaray.org/xml/gs.rss", source: "Galatasaray.org", official: true },
   { url: "https://ajansspor.com/feed", source: "Ajansspor" },
+  { url: "https://www.fotomac.com.tr/rss/anasayfa", source: "Fotomaç" },
+  { url: "https://www.hurriyet.com.tr/rss/spor", source: "Hürriyet" },
   { url: "https://www.haberturk.com/rss", source: "Habertürk" },
   { url: "https://www.irthaber.com/rss", source: "İrthaber" },
   { url: "https://www.odatv.com/rss", source: "Odatv" },

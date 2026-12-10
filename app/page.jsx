@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ART } from "../lib/articles";
-import { LIVE, LIVE_AT } from "../lib/news";
+import { ALL, LIVE, LIVE_AT, toTopicArticle } from "../lib/news";
 import Icon from "../components/Icon";
 import Ticker from "../components/Ticker";
 import LiveSection from "../components/LiveSection";
@@ -8,6 +8,7 @@ import ArticleCard from "../components/ArticleCard";
 import NewsRow from "../components/NewsRow";
 import SidePanel from "../components/SidePanel";
 import { FixturesPanel, TeamStatusPanel } from "../components/TeamPanels";
+import TopicFeed from "../components/TopicFeed";
 import { Tag, Meta, Cover } from "../components/ArticleBits";
 import { RSS_ALTERNATE, SITE_DESCRIPTION } from "../lib/site";
 
@@ -51,15 +52,16 @@ export default function HomePage() {
         <TeamStatusPanel />
         <FixturesPanel />
       </div>
+      <TopicFeed articles={ALL.map(toTopicArticle)} />
       <LiveSection items={LIVE} at={LIVE_AT} n={6} />
-      <div className="section-h"><h2>Manşet</h2></div>
-      <Link className="card lead" href={"/haber/" + lead.id}>
+      <div className="section-h home-lead-head"><h2>Manşet</h2></div>
+      <Link className="card lead home-lead" href={"/haber/" + lead.id}>
         <Cover a={lead} />
         <div className="body">
           <Tag a={lead} /><h1>{lead.title}</h1><p>{lead.dek}</p><Meta a={lead} />
         </div>
       </Link>
-      <div className="grid">
+      <div className="grid home-grid">
         <div>
           {sonHtml}
           {sec("mac", "Maç")}

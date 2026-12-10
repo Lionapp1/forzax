@@ -4,7 +4,7 @@ import Freshness from "./Freshness";
 export default function LiveSection({ items, at, n = 6 }) {
   if (!items.length) return null;
   return (
-    <>
+    <div className="live-section">
       <div className="section-h">
         <h2>Canlı akış</h2>
         <span className="meta">{items.length} haber{at ? <Freshness at={at} /> : null}</span>
@@ -12,6 +12,6 @@ export default function LiveSection({ items, at, n = 6 }) {
       <div className="card listcard">
         {items.slice(0, n).map(a => <NewsRow key={a.id} a={a} />)}
       </div>
-    </>
+    </div>
   );
 }
