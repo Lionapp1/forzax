@@ -8,6 +8,7 @@ import ArticleCard from "../components/ArticleCard";
 import NewsRow from "../components/NewsRow";
 import SidePanel from "../components/SidePanel";
 import { FixturesPanel, TeamStatusPanel } from "../components/TeamPanels";
+import LiveScores from "../components/LiveScores";
 import { Tag, Meta, Cover } from "../components/ArticleBits";
 import { RSS_ALTERNATE, SITE_DESCRIPTION } from "../lib/site";
 
@@ -47,6 +48,7 @@ export default function HomePage() {
   return (
     <>
       <Ticker items={tickItems} />
+      <LiveScores />
       <div className="home-top-panels">
         <TeamStatusPanel />
         <FixturesPanel />
