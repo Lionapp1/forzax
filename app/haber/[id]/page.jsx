@@ -155,6 +155,10 @@ export default async function ArticlePage({ params }) {
   const recommendedDate = recommended
     ? new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(recommended.date))
     : "";
+  const normalizeText = value => String(value || "").toLocaleLowerCase("tr").replace(/\s+/g, " ").trim();
+  const dekText = normalizeText(a.dek);
+  const firstBodyText = normalizeText(a.body?.[0]);
+  const showDek = Boolean(dekText && !firstBodyText.includes(dekText.slice(0, 80)));
   const published = Number.isNaN(new Date(a.date).getTime()) ? new Date().toISOString() : new Date(a.date).toISOString();
   const articleUrl = `${SITE_URL}/haber/${a.id}`;
   const articleJsonLd = {
@@ -194,7 +198,7 @@ export default async function ArticlePage({ params }) {
       <header className="art-head">
         <Tag a={a} />
         <h1>{a.title}</h1>
-        <p className="dek">{a.dek}</p>
+        {showDek && <p className="dek">{a.dek}</p>}
         <div className="art-bar">
           <div className="meta">
             <span><Icon name="i-cal" small /> {dateStr}</span>
