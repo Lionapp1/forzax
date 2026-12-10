@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 export default function ReadingProgress() {
-  const path = usePathname();
+  const path = usePathname() || "/";
   useEffect(() => {
     const bar = document.getElementById("progress");
     if (!bar) return;

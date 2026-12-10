@@ -33,8 +33,10 @@ export default function Providers({ children }) {
 
   useEffect(() => {
     if (!ready) return;
-    localStorage.setItem("forzax.set", JSON.stringify({ theme, serif, fs }));
-    localStorage.setItem("forzax.bm", JSON.stringify(bookmarks));
+    try {
+      localStorage.setItem("forzax.set", JSON.stringify({ theme, serif, fs }));
+      localStorage.setItem("forzax.bm", JSON.stringify(bookmarks));
+    } catch (_) { /* depolama kapalıysa oturum içi durumla devam et */ }
   }, [ready, theme, serif, fs, bookmarks]);
 
   useEffect(() => {

@@ -7,8 +7,12 @@ import Icon from "./Icon";
 const TABS = [["/", "Ana sayfa", "i-home"], ["/kesfet", "Keşfet", "i-grid"], ["/arama", "Ara", "i-search"], ["/ayarlar", "Ayarlar", "i-settings"]];
 
 export default function BottomTabs() {
-  const path = usePathname();
-  const active = path.startsWith("/haber/") ? "/" : path;
+  const path = usePathname() || "/";
+  const active = path.startsWith("/haber/")
+    ? "/"
+    : path === "/kayitli"
+      ? "/ayarlar"
+      : path;
   return (
     <nav className="tabs" aria-label="Alt menü">
       {TABS.map(([href, label, icon]) => (

@@ -150,11 +150,15 @@ export default async function ArticlePage({ params }) {
     </Fragment>
   ));
 
-  const dateStr = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(a.date));
+  const formatDate = value => {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime())
+      ? ""
+      : new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(date);
+  };
+  const dateStr = formatDate(a.date);
   const readMin = Math.max(1, Math.round(wordCount / 200));
-  const recommendedDate = recommended
-    ? new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(recommended.date))
-    : "";
+  const recommendedDate = recommended ? formatDate(recommended.date) : "";
   const normalizeText = value => String(value || "").toLocaleLowerCase("tr").replace(/\s+/g, " ").trim();
   const dekText = normalizeText(a.dek);
   const firstBodyText = normalizeText(a.body?.[0]);
