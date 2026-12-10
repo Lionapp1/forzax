@@ -9,7 +9,7 @@ import BottomTabs from "../components/BottomTabs";
 import ToTop from "../components/ToTop";
 import Toast from "../components/Toast";
 import PwaRegister from "../components/PwaRegister";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "../lib/site";
+import { OG_IMAGE, RSS_ALTERNATE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SITE_VERIFICATION, SOCIAL_LINKS } from "../lib/site";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -20,19 +20,27 @@ export const metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: "sports",
-  alternates: { canonical: "/" },
+  applicationName: SITE_NAME,
+  alternates: {
+    canonical: "/",
+    languages: { "tr-TR": "/", "x-default": "/" },
+    types: { "application/rss+xml": RSS_ALTERNATE }
+  },
+  verification: SITE_VERIFICATION,
   openGraph: {
     type: "website",
     locale: "tr_TR",
     url: SITE_URL,
     siteName: SITE_NAME,
     title: "ForzaX – Galatasaray Haberleri",
-    description: SITE_DESCRIPTION
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE]
   },
   twitter: {
     card: "summary_large_image",
     title: "ForzaX – Galatasaray Haberleri",
-    description: SITE_DESCRIPTION
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE.url]
   },
   robots: {
     index: true,
@@ -76,14 +84,21 @@ const structuredData = {
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
       name: "ForzaX – Galatasaray Haberleri",
+      alternateName: ["ForzaX", "@forzagundem"],
       inLanguage: "tr-TR",
-      publisher: { "@id": `${SITE_URL}/#publisher` }
+      publisher: { "@id": `${SITE_URL}/#publisher` },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/arama?q={search_term_string}` },
+        "query-input": "required name=search_term_string"
+      }
     },
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#publisher`,
       name: SITE_NAME,
       url: `${SITE_URL}/`,
+      slogan: SITE_DESCRIPTION,
       logo: `${SITE_URL}/icon-512.png`,
       sameAs: SOCIAL_LINKS
     }

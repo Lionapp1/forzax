@@ -5,11 +5,16 @@ import Icon from "../../components/Icon";
 import { PageHeader, Chips } from "../../components/ArticleBits";
 import LiveSection from "../../components/LiveSection";
 import NewsRow from "../../components/NewsRow";
+import { RSS_ALTERNATE } from "../../lib/site";
 
 export const metadata = {
   title: "Keşfet",
   description: "Galatasaray haberlerini kategori ve tarihe göre keşfedin.",
-  alternates: { canonical: "/kesfet" }
+  alternates: {
+    canonical: "/kesfet",
+    languages: { "tr-TR": "/kesfet", "x-default": "/kesfet" },
+    types: { "application/rss+xml": RSS_ALTERNATE }
+  }
 };
 
 export default function ExplorePage() {

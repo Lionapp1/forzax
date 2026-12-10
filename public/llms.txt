@@ -1,0 +1,20 @@
+# ForzaX
+
+> Galatasaray A takımı ve U19 futbol haberleri; reklamsız, sade ve okuması kolay bir arayüzle sunulur.
+
+ForzaX, Galatasaray futbol haberlerini resmi ve güvenilir kaynak bağlantılarıyla derler. Otomatik akış yalnızca A takımı ve U19 futbol haberlerini içerir; basketbol, voleybol, kadın futbolu ve kulüp/idari haberler dışlanır.
+
+## Ana bölümler
+
+- [Ana sayfa](/)
+- [Keşfet](/kesfet)
+- [Transfer](/kategori/transfer)
+- [Maç](/kategori/mac)
+- [Gündem](/kategori/gundem)
+- [RSS beslemesi](/rss.xml)
+- [Site haritası](/sitemap.xml)
+
+## Sosyal medya
+
+- Instagram: https://www.instagram.com/forzagundem/
+- Threads: https://www.threads.com/@forzagundem

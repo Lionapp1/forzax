@@ -9,7 +9,7 @@ export default function robots() {
         disallow: ["/arama", "/kayitli", "/ayarlar"]
       }
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/news-sitemap.xml`],
     host: SITE_URL
   };
 }

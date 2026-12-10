@@ -9,9 +9,15 @@ function dateOf(article) {
 
 export default function sitemap() {
   const now = new Date();
+  const latestOverall = ALL.reduce((max, a) => {
+    const d = dateOf(a);
+    return d > max ? d : max;
+  }, new Date(0));
+  const latest = ALL.length ? latestOverall : now;
+  const image = `${SITE_URL}/opengraph-image`;
   const staticRoutes = [
-    { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "hourly", priority: 1 },
-    { url: `${SITE_URL}/kesfet`, lastModified: now, changeFrequency: "hourly", priority: 0.9 }
+    { url: `${SITE_URL}/`, lastModified: latest, changeFrequency: "hourly", priority: 1, images: [image] },
+    { url: `${SITE_URL}/kesfet`, lastModified: latest, changeFrequency: "hourly", priority: 0.9, images: [image] }
   ];
 
   const categoryRoutes = Object.keys(CATS).map(kategori => {
@@ -24,7 +30,8 @@ export default function sitemap() {
       url: `${SITE_URL}/kategori/${kategori}`,
       lastModified: items.length ? latest : now,
       changeFrequency: "daily",
-      priority: 0.8
+      priority: 0.8,
+      images: [image]
     };
   });
 
@@ -32,7 +39,8 @@ export default function sitemap() {
     url: `${SITE_URL}/haber/${a.id}`,
     lastModified: dateOf(a),
     changeFrequency: "weekly",
-    priority: 0.7
+    priority: 0.7,
+    images: [image]
   }));
 
   return [...staticRoutes, ...categoryRoutes, ...articleRoutes];

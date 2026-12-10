@@ -8,12 +8,16 @@ import ArticleCard from "../components/ArticleCard";
 import NewsRow from "../components/NewsRow";
 import SidePanel from "../components/SidePanel";
 import { Tag, Meta, Cover } from "../components/ArticleBits";
-import { SITE_DESCRIPTION } from "../lib/site";
+import { RSS_ALTERNATE, SITE_DESCRIPTION } from "../lib/site";
 
 export const metadata = {
   title: { absolute: "ForzaX – Galatasaray Haberleri" },
   description: SITE_DESCRIPTION,
-  alternates: { canonical: "/" }
+  alternates: {
+    canonical: "/",
+    languages: { "tr-TR": "/", "x-default": "/" },
+    types: { "application/rss+xml": RSS_ALTERNATE }
+  }
 };
 
 export default function HomePage() {

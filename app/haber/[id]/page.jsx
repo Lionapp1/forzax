@@ -8,7 +8,7 @@ import { Tag, Cover } from "../../../components/ArticleBits";
 import ArticleCard from "../../../components/ArticleCard";
 import ArticleTools from "../../../components/ArticleTools";
 import ArticleBody from "../../../components/ArticleBody";
-import { SITE_NAME, SITE_URL } from "../../../lib/site";
+import { RSS_ALTERNATE, SITE_NAME, SITE_URL } from "../../../lib/site";
 
 export function generateStaticParams() {
   return ALL.map(a => ({ id: a.id }));
@@ -30,7 +30,11 @@ export async function generateMetadata({ params }) {
     title: a.title,
     description: a.dek,
     keywords: ["Galatasaray", CATS[a.cat]?.ad, a.source].filter(Boolean),
-    alternates: { canonical: `/haber/${a.id}` },
+    alternates: {
+      canonical: `/haber/${a.id}`,
+      languages: { "tr-TR": `/haber/${a.id}`, "x-default": `/haber/${a.id}` },
+      types: { "application/rss+xml": RSS_ALTERNATE }
+    },
     openGraph: {
       type: "article",
       locale: "tr_TR",
@@ -85,20 +89,33 @@ export default async function ArticlePage({ params }) {
   const articleUrl = `${SITE_URL}/haber/${a.id}`;
   const articleJsonLd = {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
-    headline: a.title,
-    description: a.dek,
-    datePublished: published,
-    dateModified: published,
-    inLanguage: "tr-TR",
-    articleSection: CATS[a.cat]?.ad,
-    mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
-    image: [`${SITE_URL}/opengraph-image`],
-    publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png` }
-    }
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": `${articleUrl}#article`,
+        headline: a.title,
+        description: a.dek,
+        datePublished: published,
+        dateModified: published,
+        inLanguage: "tr-TR",
+        articleSection: CATS[a.cat]?.ad,
+        mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+        image: [`${SITE_URL}/opengraph-image`],
+        publisher: {
+          "@type": "Organization",
+          name: SITE_NAME,
+          logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png` }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Ana sayfa", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: CATS[a.cat]?.ad, item: `${SITE_URL}/kategori/${a.cat}` },
+          { "@type": "ListItem", position: 3, name: a.title, item: articleUrl }
+        ]
+      }
+    ]
   };
 
   return (

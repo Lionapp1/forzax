@@ -4,7 +4,7 @@ import { LIVE } from "../../../lib/news";
 import { PageHeader, Chips } from "../../../components/ArticleBits";
 import NewsRow from "../../../components/NewsRow";
 import ArticleCard from "../../../components/ArticleCard";
-import { SITE_NAME, SITE_URL } from "../../../lib/site";
+import { OG_IMAGE, RSS_ALTERNATE, SITE_NAME, SITE_URL } from "../../../lib/site";
 
 export function generateStaticParams() {
   return Object.keys(CATS).map(k => ({ kategori: k }));
@@ -25,19 +25,25 @@ export async function generateMetadata({ params }) {
   return {
     title: c.ad,
     description,
-    alternates: { canonical: `/kategori/${kategori}` },
+    alternates: {
+      canonical: `/kategori/${kategori}`,
+      languages: { "tr-TR": `/kategori/${kategori}`, "x-default": `/kategori/${kategori}` },
+      types: { "application/rss+xml": RSS_ALTERNATE }
+    },
     openGraph: {
       type: "website",
       locale: "tr_TR",
       url,
       siteName: SITE_NAME,
       title: `${c.ad} Haberleri · ForzaX`,
-      description
+      description,
+      images: [OG_IMAGE]
     },
     twitter: {
       card: "summary_large_image",
       title: `${c.ad} Haberleri · ForzaX`,
-      description
+      description,
+      images: [OG_IMAGE.url]
     }
   };
 }
