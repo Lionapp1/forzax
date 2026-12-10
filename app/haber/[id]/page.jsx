@@ -65,9 +65,22 @@ export default async function ArticlePage({ params }) {
   const next = ALL[(ALL.indexOf(a) + 1) % ALL.length];
   const rel = ALL.filter(x => x.cat === a.cat && x.id !== a.id).slice(0, 3);
 
-  const keyPoints = !a.facts && a.dek
-    ? a.dek.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean).slice(0, 2)
-    : [];
+  const bodyText = a.body.join(" ");
+  const wordCount = bodyText.split(/\s+/).filter(Boolean).length;
+  const isLongArticle = wordCount >= 350 || a.body.length >= 4;
+  const keyPoints = !a.facts && isLongArticle ? (() => {
+    const sentences = text => text.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length > 25);
+    const seen = new Set();
+    const picks = [];
+    for (const sentence of [...sentences(a.dek || ""), ...sentences(bodyText)]) {
+      const key = sentence.toLocaleLowerCase("tr").slice(0, 80);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      picks.push(sentence);
+      if (picks.length >= 3) break;
+    }
+    return picks;
+  })() : [];
 
   const body = a.body.map((p, j) => (
     <Fragment key={j}>
@@ -93,7 +106,7 @@ export default async function ArticlePage({ params }) {
   ));
 
   const dateStr = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(a.date));
-  const readMin = Math.max(1, Math.round(a.body.join(" ").split(/\s+/).length / 200));
+  const readMin = Math.max(1, Math.round(wordCount / 200));
   const published = Number.isNaN(new Date(a.date).getTime()) ? new Date().toISOString() : new Date(a.date).toISOString();
   const articleUrl = `${SITE_URL}/haber/${a.id}`;
   const articleJsonLd = {
