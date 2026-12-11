@@ -1080,3 +1080,9 @@ table.standings tr.zone-rel td:first-child{box-shadow:inset 4px 0 0 #8a8f98}
 .post-readmore{display:inline-flex;align-items:center;gap:2px;font-size:13.5px;font-weight:800;color:var(--brand)}
 .post-readmore .ic{transition:transform .15s}
 .post-readmore:hover .ic{transform:translateX(3px)}
+
+/* ---------- Basili tutma menulerini kapat (iOS callout + Android baglam menusu) ---------- */
+*{-webkit-touch-callout:none !important}
+a,button,.tabs a,.post-card,.person-card,.player-card,.wp-card-btn,.story-item{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+img{-webkit-user-drag:none;user-drag:none}
+a{-webkit-touch-callout:none}

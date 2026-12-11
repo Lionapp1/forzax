@@ -61,15 +61,22 @@ export default function Providers({ children }) {
   }, [dark]);
 
   useEffect(() => {
-    const standalone = window.matchMedia("(display-mode: standalone)").matches;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
-    if (!standalone && !coarse) return;
-    const allowedSelector = standalone ? "input, textarea" : "input, textarea, .art-body";
+    if (!coarse) return;
+    // Basili tutma menuleri (baglanti/gorsel/metn uretu) her yerde kapali; yalnizca yazma alanlari haric
+    const allowedSelector = "input, textarea, [contenteditable]";
     const preventContextMenu = event => {
       if (!event.target.closest?.(allowedSelector)) event.preventDefault();
     };
+    const preventDrag = event => {
+      if (event.target.closest?.("img, a")) event.preventDefault();
+    };
     document.addEventListener("contextmenu", preventContextMenu);
-    return () => document.removeEventListener("contextmenu", preventContextMenu);
+    document.addEventListener("dragstart", preventDrag);
+    return () => {
+      document.removeEventListener("contextmenu", preventContextMenu);
+      document.removeEventListener("dragstart", preventDrag);
+    };
   }, []);
 
   const toast = useCallback(msg => {
