@@ -7,8 +7,10 @@ export default function ArticleBack({ fallbackHref = "/" }) {
   const router = useRouter();
 
   const goBack = () => {
-    if (window.history.length > 1) router.back();
-    else router.push(fallbackHref);
+    let inApp = false;
+    try { inApp = sessionStorage.getItem("forzax.inapp") === "1"; } catch (_) {}
+    if (inApp) router.back();
+    else router.replace(fallbackHref);
   };
 
   return (

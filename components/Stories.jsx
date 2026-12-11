@@ -87,6 +87,20 @@ export default function Stories({ articles }) {
   });
 
   useEffect(() => {
+    if (!open) return;
+    try { window.history.pushState({ storyViewer: true }, ""); } catch (_) {}
+    const onPop = () => close();
+    window.addEventListener("popstate", onPop);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      try {
+        if (window.history.state && window.history.state.storyViewer) window.history.back();
+      } catch (_) {}
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  useEffect(() => {
     if (!open || paused) return;
     const timer = setTimeout(next, 5000);
     return () => clearTimeout(timer);

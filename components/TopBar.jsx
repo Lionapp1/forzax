@@ -21,6 +21,12 @@ export default function TopBar() {
   try { articleId = decodeURIComponent(rawArticleId); } catch (_) { articleId = rawArticleId; }
   const isArticle = Boolean(articleId);
   const pageTitle = PAGE_TITLES[rawPath] || "";
+  const parentHref =
+    rawPath.startsWith("/kategori") || rawPath.startsWith("/kayitli") || rawPath.startsWith("/arama")
+      ? "/kesfet"
+      : ["/hakkimizda", "/iletisim", "/gizlilik-politikasi", "/kullanim-sartlari"].includes(rawPath)
+        ? "/ayarlar"
+        : "";
   const showSearch = !isArticle && !rawPath.startsWith("/arama");
   const active = isArticle ? "/" : rawPath;
 
@@ -29,6 +35,13 @@ export default function TopBar() {
       <div className="topbar-in">
         {isArticle ? (
           <ArticleBack fallbackHref="/" />
+        ) : parentHref ? (
+          <>
+            <Link className="art-back" href={parentHref} aria-label="Geri dön">
+              <Icon name="i-back" small /> Geri
+            </Link>
+            {pageTitle ? <h1 className="topbar-title">{pageTitle}</h1> : null}
+          </>
         ) : pageTitle ? (
           <h1 className="topbar-title">{pageTitle}</h1>
         ) : (

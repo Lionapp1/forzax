@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Icon from "./Icon";
 import { useApp } from "./Providers";
-import { getProfile, setProfile, profileHandle } from "../lib/profile";
+import { getProfile, setProfile } from "../lib/profile";
 
 function Switch({ checked, onChange, label }) {
   return (
@@ -27,28 +27,14 @@ function SectionTitle({ icon, children }) {
 
 export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
   const app = useApp();
-  const [name, setName] = useState("ForzaX Oyuncusu");
   const [favHero, setFavHero] = useState("");
-  const [likes, setLikes] = useState(0);
 
   useEffect(() => {
     const p = getProfile();
-    setName(p.name);
     setFavHero(p.favHero || "");
-    try {
-      const l = JSON.parse(localStorage.getItem("forzax.postLikes") || "[]");
-      setLikes(Array.isArray(l) ? l.length : 0);
-    } catch (_) {}
   }, []);
 
   const fav = useMemo(() => playersLite.find(h => h.slug === favHero) || null, [favHero, playersLite]);
-  const savedNews = app.bookmarks.filter(id => !id.startsWith("hero:")).length;
-
-  function saveName(value) {
-    setName(value);
-    setProfile({ name: value });
-  }
-
   function saveFav(slug) {
     setFavHero(slug);
     setProfile({ favHero: slug });
@@ -73,30 +59,8 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
 
   return (
     <div className="settings-wrap">
-      <section className="panel settings-card profile-head-card" aria-labelledby="account-title">
-        <SectionTitle icon="i-user">Hesabım</SectionTitle>
-        <div className="profile-main" style={{ marginTop: 0, padding: 0 }}>
-          <span className="profile-avatar" aria-hidden="true">{name.charAt(0).toLocaleUpperCase("tr")}</span>
-          <div className="profile-ids">
-            <label className="profile-name-label" htmlFor="profile-name">Görünen ad</label>
-            <input
-              id="profile-name"
-              className="profile-name-input"
-              value={name}
-              maxLength={28}
-              onChange={e => saveName(e.target.value)}
-              placeholder="Adın"
-              autoComplete="nickname"
-            />
-            <span className="profile-handle">{profileHandle(name)} · ForzaX üyesi</span>
-          </div>
-        </div>
-        <div className="profile-stats" style={{ padding: "14px 0 0" }}>
-          <span><b>{likes}</b><small>Beğeni</small></span>
-          <span><b>{savedNews}</b><small>Kayıtlı haber</small></span>
-          <span><b>{playerCount}</b><small>Futbolcu</small></span>
-        </div>
-
+      <section className="panel settings-card" aria-labelledby="fav-title">
+        <SectionTitle icon="i-heart">Favori Futbolcum</SectionTitle>
         <label className="profile-label" htmlFor="fav-player">Favori futbolcum</label>
         <select
           id="fav-player"
