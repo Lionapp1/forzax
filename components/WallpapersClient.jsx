@@ -10,6 +10,34 @@ const FILTERS = [
   { id: "desktop", label: "Masaüstü" }
 ];
 
+function slugify(text) {
+  return (text || "galatasaray")
+    .toLocaleLowerCase("tr")
+    .replaceAll("ı", "i").replaceAll("ş", "s").replaceAll("ğ", "g")
+    .replaceAll("ü", "u").replaceAll("ö", "o").replaceAll("ç", "c")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "galatasaray";
+}
+
+async function downloadWallpaper(item) {
+  const url = wallpaperUrl(item.file, 2400);
+  const filename = `forzax-${slugify(item.label)}-${item.kind === "phone" ? "telefon" : "masaüstü"}.jpg`;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("fetch failed");
+    const blob = await res.blob();
+    const objectUrl = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = objectUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 4000);
+  } catch (_) {
+    window.open(url, "_blank", "noopener");
+  }
+}
+
 export default function WallpapersClient({ items }) {
   const [kind, setKind] = useState("all");
   const [openIndex, setOpenIndex] = useState(-1);
@@ -111,14 +139,9 @@ export default function WallpapersClient({ items }) {
               <b>{current.label}</b>
               <small>{current.w} × {current.h} · {openIndex + 1}/{list.length}</small>
             </span>
-            <a
-              className="wp-download big"
-              href={wallpaperUrl(current.file, 2400)}
-              target="_blank"
-              rel="noopener"
-            >
-              <Icon name="i-image" small /> Tam boy indir
-            </a>
+            <button type="button" className="wp-download big" onClick={() => downloadWallpaper(current)}>
+              <Icon name="i-image" small /> Galeriye indir
+            </button>
           </div>
         </div>
       )}
