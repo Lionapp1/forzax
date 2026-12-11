@@ -128,6 +128,26 @@ input,textarea,.art-body{-webkit-user-select:text;user-select:text}
 .goal-list li span{flex:1;min-width:0;overflow-wrap:anywhere}
 .goal-list li b{color:var(--brand);font-weight:800}
 @keyframes goalIn{from{opacity:0;transform:translateX(-4px) scale(.98)}to{opacity:1;transform:none}}
+.reels-feed{margin-top:12px;height:calc(100dvh - var(--topbar-h) - env(safe-area-inset-top) - var(--tabs-h) - env(safe-area-inset-bottom) - 52px);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:none;border:1px solid var(--border);border-radius:22px;background:#171114}
+.reels-feed::-webkit-scrollbar{display:none}
+@media (min-width:768px){.reels-feed{height:calc(100dvh - var(--topbar-h) - env(safe-area-inset-top) - 76px);max-width:480px;margin-inline:auto}}
+.reel-slide{position:relative;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:linear-gradient(160deg,#221419,#171114)}
+.reel-video-wrap{position:absolute;inset:0}
+.reel-video-wrap iframe{width:100%;height:100%;display:block;border:0}
+.reel-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,.75);font-weight:700}
+.reel-placeholder .ic{width:40px;height:40px}
+.reel-overlay{position:absolute;inset:auto 0 0;z-index:2;display:flex;align-items:flex-end;gap:14px;padding:44px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff}
+.reel-info{flex:1;min-width:0}
+.reel-info h2{margin:10px 0 12px;font-size:21px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.reel-actions-row{display:flex;flex-wrap:wrap;gap:8px}
+.reel-actions-row .btn{border-color:rgba(255,255,255,.4)}
+.reel-side-actions{display:flex;flex:none;flex-direction:column;gap:8px}
+.reel-action{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px;padding:9px 6px;border-radius:16px;background:rgba(255,255,255,.14);color:#fff;font-size:11px;font-weight:800;backdrop-filter:blur(6px)}
+.reel-action .ic{width:20px;height:20px}
+.reel-action.liked{color:#ffb3ab}
+.reel-action.liked .ic{fill:#ff6f61;stroke:#ff6f61}
+.reel-hint{position:absolute;top:54px;left:50%;z-index:3;transform:translateX(-50%);padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.48);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;animation:reelHint 2.4s ease-in-out infinite}
+@keyframes reelHint{0%,100%{transform:translate(-50%,0);opacity:.85}50%{transform:translate(-50%,-5px);opacity:1}}
 
 /* ---------- cards ---------- */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s}
