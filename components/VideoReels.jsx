@@ -127,13 +127,20 @@ export default function VideoReels({ videos }) {
                   <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" />
                 </div>
               )}
+              <span className="reel-mask-top" aria-hidden="true" />
+              <span className="reel-mask-bottom" aria-hidden="true" />
+              {isActive && !playing && (
+                <div className="reel-paused-cover" aria-hidden="true">
+                  <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" />
+                  {hasInfo && (
+                    <span className="reel-center-icon"><Icon name="i-play" /></span>
+                  )}
+                </div>
+              )}
             </div>
             {isActive && (
               <>
                 <button type="button" className="reel-tap" onClick={togglePlay} aria-label={playing ? "Videoyu duraklat" : "Videoyu sesli oynat"} />
-                {!playing && hasInfo && (
-                  <span className="reel-center-icon" aria-hidden="true"><Icon name="i-play" /></span>
-                )}
                 <button type="button" className="reel-sound-btn" onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn ? "Sessize al" : "Sesi aç"}>
                   <Icon name={soundOn ? "i-volume" : "i-volume-off"} />
                 </button>
