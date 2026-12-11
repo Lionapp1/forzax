@@ -988,3 +988,23 @@ html:has(.reels-feed){background:#000}
 
 /* Alt menu: 5 sekme (Reels kaldirildi) */
 .tabs{grid-template-columns:repeat(5,1fr)}
+
+/* ---------- Duvar kagidi goruntuleyici ---------- */
+.wp-filter{align-items:center}
+.wp-card-btn{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;text-align:left}
+.wp-card-btn .wp-card-inner{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--surface-2)}
+.wp-card-btn img{width:100%;display:block;object-fit:cover}
+.wp-card-btn.wp-phone img{aspect-ratio:9/16}
+.wp-card-btn.wp-desktop img{aspect-ratio:16/9}
+.wp-card-btn .wp-cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(10,6,8,.78));color:#fff}
+.wp-viewer{position:fixed;inset:0;z-index:90;background:rgba(8,5,7,.97);display:flex;align-items:center;justify-content:center}
+.wp-viewer-img{max-width:100%;max-height:100dvh;object-fit:contain}
+.wp-viewer-close{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:14px;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;border:0;cursor:pointer}
+.wp-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1;border:0;cursor:pointer;display:grid;place-items:center}
+.wp-nav.prev{left:10px}
+.wp-nav.next{right:10px}
+.wp-viewer-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:12px;padding:38px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(8,5,7,.9));color:#fff}
+.wp-viewer-text{display:flex;flex-direction:column;flex:1;line-height:1.3}
+.wp-viewer-text b{font-size:16px}
+.wp-viewer-text small{opacity:.8;font-size:12.5px}
+.wp-download.big{font-size:14px;padding:11px 18px}
