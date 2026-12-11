@@ -12,10 +12,12 @@ export default function VideoReels({ videos }) {
   const [hasInfo, setHasInfo] = useState(false);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [userPaused, setUserPaused] = useState(false);
   const frameRefs = useRef([]);
   const feedRef = useRef(null);
   const rafRef = useRef(0);
   const activeRef = useRef(0);
+  const scrubbingRef = useRef(false);
 
   useEffect(() => {
     activeRef.current = active;
@@ -24,6 +26,8 @@ export default function VideoReels({ videos }) {
     setHasInfo(false);
     setProgress(0);
     setDuration(videos[active]?.durationSec || 0);
+    setUserPaused(false);
+    scrubbingRef.current = false;
   }, [active, videos]);
 
   const sendTo = (index, func, args = []) => {
@@ -38,6 +42,17 @@ export default function VideoReels({ videos }) {
     const nextIndex = (activeRef.current + 1) % videos.length;
     feed.scrollTo({ top: nextIndex * feed.clientHeight, behavior: "smooth" });
   };
+
+  useEffect(() => {
+    frameRefs.current.forEach((frame, index) => {
+      const win = frame?.contentWindow;
+      if (!win) return;
+      win.postMessage(
+        JSON.stringify({ event: "command", func: index === active ? "playVideo" : "pauseVideo", args: [] }),
+        YT_ORIGIN
+      );
+    });
+  }, [active]);
 
   useEffect(() => {
     const onMessage = event => {
@@ -55,7 +70,7 @@ export default function VideoReels({ videos }) {
       }
       if (typeof info.muted === "boolean") setSoundOn(!info.muted);
       if (typeof info.duration === "number" && info.duration > 0) setDuration(info.duration);
-      if (typeof info.currentTime === "number" && info.duration > 0) {
+      if (!scrubbingRef.current && typeof info.currentTime === "number" && info.duration > 0) {
         setProgress(Math.min(1, Math.max(0, info.currentTime / info.duration)));
       }
     };
@@ -65,11 +80,12 @@ export default function VideoReels({ videos }) {
 
   useEffect(() => {
     const timer = setInterval(() => {
+      if (!userPaused) sendTo(activeRef.current, "playVideo");
       sendTo(activeRef.current, "getCurrentTime");
       sendTo(activeRef.current, "getDuration");
-    }, 500);
+    }, 250);
     return () => clearInterval(timer);
-  }, [active]);
+  }, [active, userPaused]);
 
   const onScroll = () => {
     if (rafRef.current) return;
@@ -82,12 +98,19 @@ export default function VideoReels({ videos }) {
   };
 
   const togglePlay = () => {
-    sendTo(active, playing ? "pauseVideo" : "playVideo");
-    if (!playing && !soundOn) {
-      sendTo(active, "unMute");
-      setSoundOn(true);
+    if (playing) {
+      sendTo(active, "pauseVideo");
+      setPlaying(false);
+      setUserPaused(true);
+    } else {
+      sendTo(active, "playVideo");
+      if (!soundOn) {
+        sendTo(active, "unMute");
+        setSoundOn(true);
+      }
+      setPlaying(true);
+      setUserPaused(false);
     }
-    setPlaying(prev => !prev);
   };
 
   const toggleSound = event => {
@@ -96,6 +119,7 @@ export default function VideoReels({ videos }) {
     sendTo(active, soundOn ? "mute" : "unMute");
     setSoundOn(prev => !prev);
     setPlaying(true);
+    setUserPaused(false);
   };
 
   const seek = event => {
@@ -117,7 +141,7 @@ export default function VideoReels({ videos }) {
                 <iframe
                   ref={el => { frameRefs.current[index] = el; }}
                   title={video.title}
-                  src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=${isActive ? 1 : 0}&mute=1&enablejsapi=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&fs=0&disablekb=1`}
+                  src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=0&mute=1&enablejsapi=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&fs=0&disablekb=1`}
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                   allowFullScreen
                   loading={isActive ? "eager" : "lazy"}
@@ -129,10 +153,10 @@ export default function VideoReels({ videos }) {
               )}
               <span className="reel-mask-top" aria-hidden="true" />
               <span className="reel-mask-bottom" aria-hidden="true" />
-              {isActive && !playing && (
+              {nearActive && (!isActive || !playing) && (
                 <div className="reel-paused-cover" aria-hidden="true">
                   <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" />
-                  {hasInfo && (
+                  {isActive && hasInfo && (
                     <span className="reel-center-icon"><Icon name="i-play" /></span>
                   )}
                 </div>
@@ -151,6 +175,9 @@ export default function VideoReels({ videos }) {
                     max="1000"
                     value={Math.round(progress * 1000)}
                     onChange={seek}
+                    onPointerDown={() => { scrubbingRef.current = true; }}
+                    onPointerUp={() => { scrubbingRef.current = false; }}
+                    onPointerCancel={() => { scrubbingRef.current = false; }}
                     style={{ "--p": `${progress * 100}%` }}
                     aria-label="Video ilerlemesi"
                   />
