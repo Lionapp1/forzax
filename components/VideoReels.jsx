@@ -3,32 +3,73 @@
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 
+const YT_ORIGIN = "https://www.youtube-nocookie.com";
+
 export default function VideoReels({ videos }) {
   const [active, setActive] = useState(0);
   const [soundOn, setSoundOn] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [hasInfo, setHasInfo] = useState(false);
   const [progress, setProgress] = useState(0);
-  const videoRefs = useRef([]);
+  const [duration, setDuration] = useState(0);
+  const frameRefs = useRef([]);
   const feedRef = useRef(null);
   const rafRef = useRef(0);
+  const activeRef = useRef(0);
 
   useEffect(() => {
+    activeRef.current = active;
     setSoundOn(false);
     setPlaying(false);
+    setHasInfo(false);
     setProgress(0);
-  }, [active]);
+    setDuration(videos[active]?.durationSec || 0);
+  }, [active, videos]);
+
+  const sendTo = (index, func, args = []) => {
+    const win = frameRefs.current[index]?.contentWindow;
+    if (!win) return;
+    win.postMessage(JSON.stringify({ event: "command", func, args }), YT_ORIGIN);
+  };
+
+  const goNext = () => {
+    const feed = feedRef.current;
+    if (!feed || !feed.clientHeight) return;
+    const nextIndex = (activeRef.current + 1) % videos.length;
+    feed.scrollTo({ top: nextIndex * feed.clientHeight, behavior: "smooth" });
+  };
 
   useEffect(() => {
-    videoRefs.current.forEach((video, index) => {
-      if (!video) return;
-      if (index === active) {
-        video.muted = !soundOn;
-        video.play().catch(() => {});
-      } else {
-        video.pause();
+    const onMessage = event => {
+      if (!event.origin.includes("youtube")) return;
+      let data;
+      try { data = typeof event.data === "string" ? JSON.parse(event.data) : event.data; } catch (_) { return; }
+      const info = data?.info;
+      if (!info) return;
+      const index = frameRefs.current.findIndex(frame => frame?.contentWindow === event.source);
+      if (index !== activeRef.current) return;
+      setHasInfo(true);
+      if (typeof info.playerState === "number") {
+        setPlaying(info.playerState === 1);
+        if (info.playerState === 0) goNext();
       }
-    });
-  }, [active, soundOn, videos.length]);
+      if (typeof info.muted === "boolean") setSoundOn(!info.muted);
+      if (typeof info.duration === "number" && info.duration > 0) setDuration(info.duration);
+      if (typeof info.currentTime === "number" && info.duration > 0) {
+        setProgress(Math.min(1, Math.max(0, info.currentTime / info.duration)));
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [videos.length]);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      sendTo(activeRef.current, "getCurrentTime");
+      sendTo(activeRef.current, "getDuration");
+    }, 500);
+    return () => clearInterval(timer);
+  }, [active]);
 
   const onScroll = () => {
     if (rafRef.current) return;
@@ -41,42 +82,27 @@ export default function VideoReels({ videos }) {
   };
 
   const togglePlay = () => {
-    const video = videoRefs.current[active];
-    if (!video) return;
-    if (video.paused) {
-      video.muted = false;
+    sendTo(active, playing ? "pauseVideo" : "playVideo");
+    if (!playing && !soundOn) {
+      sendTo(active, "unMute");
       setSoundOn(true);
-      video.play().catch(() => {});
-    } else {
-      video.pause();
     }
+    setPlaying(prev => !prev);
   };
 
   const toggleSound = event => {
     event.stopPropagation();
-    const video = videoRefs.current[active];
-    if (!video) return;
-    const nextSoundOn = !soundOn;
-    video.muted = !nextSoundOn;
-    setSoundOn(nextSoundOn);
-    if (!nextSoundOn) return;
-    video.play().catch(() => {});
+    sendTo(active, "playVideo");
+    sendTo(active, soundOn ? "mute" : "unMute");
+    setSoundOn(prev => !prev);
+    setPlaying(true);
   };
 
   const seek = event => {
-    const video = videoRefs.current[active];
     const value = Number(event.target.value) / 1000;
+    const total = duration || videos[active]?.durationSec || 0;
     setProgress(value);
-    if (video && Number.isFinite(video.duration) && video.duration > 0) {
-      video.currentTime = value * video.duration;
-    }
-  };
-
-  const goNext = () => {
-    const feed = feedRef.current;
-    if (!feed || !feed.clientHeight) return;
-    const nextIndex = (active + 1) % videos.length;
-    feed.scrollTo({ top: nextIndex * feed.clientHeight, behavior: "smooth" });
+    if (total > 0) sendTo(active, "seekTo", [value * total, true]);
   };
 
   return (
@@ -88,31 +114,24 @@ export default function VideoReels({ videos }) {
           <section className={"reel-slide" + (isActive ? " active" : "")} key={video.id} aria-label={video.title}>
             <div className="reel-video-wrap">
               {nearActive ? (
-                <video
-                  ref={el => { videoRefs.current[index] = el; }}
-                  src={video.src}
-                  poster={video.poster}
-                  muted={!soundOn}
-                  playsInline
-                  onEnded={() => { if (isActive) goNext(); }}
-                  preload={isActive ? "auto" : "metadata"}
-                  onPlay={() => { if (isActive) setPlaying(true); }}
-                  onPause={() => { if (isActive) setPlaying(false); }}
-                  onTimeUpdate={event => {
-                    const el = event.currentTarget;
-                    if (isActive && el.duration > 0) setProgress(el.currentTime / el.duration);
-                  }}
+                <iframe
+                  ref={el => { frameRefs.current[index] = el; }}
+                  title={video.title}
+                  src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=${isActive ? 1 : 0}&mute=1&enablejsapi=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&fs=0&disablekb=1`}
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                  loading={isActive ? "eager" : "lazy"}
                 />
               ) : (
                 <div className="reel-poster" aria-hidden="true">
-                  <img src={video.poster} alt="" loading="lazy" />
+                  <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" />
                 </div>
               )}
             </div>
             {isActive && (
               <>
                 <button type="button" className="reel-tap" onClick={togglePlay} aria-label={playing ? "Videoyu duraklat" : "Videoyu sesli oynat"} />
-                {!playing && (
+                {!playing && hasInfo && (
                   <span className="reel-center-icon" aria-hidden="true"><Icon name="i-play" /></span>
                 )}
                 <button type="button" className="reel-sound-btn" onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn ? "Sessize al" : "Sesi aç"}>
