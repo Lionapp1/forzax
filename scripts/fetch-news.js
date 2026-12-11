@@ -9,6 +9,7 @@ const path = require("node:path");
 
 const FEEDS = [
   { url: "https://www.galatasaray.org/xml/gs.rss", source: "Galatasaray.org", official: true },
+  { url: "https://news.google.com/rss/search?q=%22Galatasaray%20U19%22&hl=tr&gl=TR&ceid=TR:tr", source: "Google Haberler", stripSuffix: true, limit: 6 },
   { url: "https://ajansspor.com/feed", source: "Ajansspor" },
   { url: "https://www.fotomac.com.tr/rss/anasayfa", source: "Fotomaç" },
   { url: "https://www.hurriyet.com.tr/rss/spor", source: "Hürriyet" },
@@ -25,7 +26,7 @@ const OUT = path.join(__dirname, "..", "public", "news.json");
 
 /* Yalnızca A takımı ve U19 futbol haberleri: diğer branşlar ve kulüp/idari haberler dışlanır. */
 const OTHER_SPORT = /basketbol|voleybol|hentbol|sutopu|su-sporlari|atletizm|e-?spor|tenis|golf|formula|motosiklet|kad[ıi]n[- ]?futbol|kadin-futbol|kad[ıi]nlar|kadinlar/i;
-const NOISE = /divan kurulu|genel kurul|kongre|vefat|başsağlığı|bilet|sponsor|toplantı|camiadan|taraft[aı]r[ıi]n dikkatine|dikkatine/i;
+const NOISE = /divan kurulu|genel kurul|kongre|vefat|başsağlığı|bilet|sponsor|toplantı|camiadan|taraft[aı]r[ıi]n dikkatine|dikkatine|canlı izle|ücretsiz hd|all football|bahis/i;
 const GS = /galatasaray|\bgs\b|osimhen|ziyech|okan buruk|barış alper|torreira|muslera|sörloth|demiroviç|vlahoviç|ugochukwu|gabriel sara|deniz gül|uğurcan|sallai/i;
 const YOUTH = /u19|u-19|futbol altyap[ıi]s[ıi]|galatasaray akademisi|gs akademisi|a tak[ıi]m[ıi]/i;
 const FOOTBALL = /futbol|maç|gol|kadro|teknik direktör|süper lig|şampiyonlar ligi|türkiye kupas[ıi]|süper kupa|transfer|bonservis|forvet|kaleci|defans|orta saha/i;
@@ -98,7 +99,9 @@ function parse(xml, feed) {
   const blocks = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
   const out = [];
   for (const b of blocks) {
-    const title = textOf(b, "title");
+    let title = textOf(b, "title");
+    if (feed.stripSuffix) title = title.replace(/\s+-\s+[^-]+$/, "").trim();
+    const itemSource = textOf(b, "source") || feed.source;
     const url = linkOf(b);
     if (!title || !url || !/^https?:\/\//i.test(url)) continue;
     const desc = textOf(b, "description") || textOf(b, "content:encoded") || "";
@@ -118,8 +121,8 @@ function parse(xml, feed) {
       dek: dek || title,
       date,
       body: [desc || title],
-      sources: [[feed.source + " – orijinal haber", url]],
-      source: feed.source,
+      sources: [[itemSource + " – orijinal haber", url]],
+      source: itemSource,
       url,
       live: true
     });
@@ -135,7 +138,8 @@ async function fetchFeed(feed) {
   if (!res.ok) throw new Error("HTTP " + res.status);
   const xml = await res.text();
   if (!/<rss|<feed/i.test(xml)) throw new Error("RSS değil");
-  const items = parse(xml, feed);
+  const parsed = parse(xml, feed).sort((a, b) => new Date(b.date) - new Date(a.date));
+  const items = feed.limit ? parsed.slice(0, feed.limit) : parsed;
   console.log("  " + feed.source + ": " + items.length + " haber");
   return items;
 }
@@ -149,16 +153,31 @@ async function fetchFeed(feed) {
     else console.warn("  " + FEEDS[i].source + " atlandı: " + r.reason.message);
   });
 
-  const seen = new Set();
-  const items = all
-    .filter(a => {
-      const k = a.title.toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, "");
-      if (!k || seen.has(k)) return false;
-      seen.add(k);
-      return true;
-    })
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
-    .slice(0, MAX_ITEMS);
+  const tokenSet = title => new Set(
+    String(title || "").toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, " ").split(/\s+/).filter(t => t.length > 2)
+  );
+  const exactSeen = new Set();
+  const kept = [];
+  const sorted = [...all].sort((a, b) => new Date(b.date) - new Date(a.date));
+  for (const item of sorted) {
+    const exactKey = item.title.toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, "");
+    if (!exactKey || exactSeen.has(exactKey)) continue;
+    const tokens = tokenSet(item.title);
+    const nearDuplicate = kept.some(prev => {
+      if (prev.cat !== item.cat) return false;
+      if (Math.abs(new Date(prev.date).getTime() - new Date(item.date).getTime()) > 2 * 864e5) return false;
+      const prevTokens = tokenSet(prev.title);
+      let intersection = 0;
+      tokens.forEach(token => { if (prevTokens.has(token)) intersection++; });
+      const union = new Set([...tokens, ...prevTokens]).size || 1;
+      return intersection / union >= 0.38;
+    });
+    if (nearDuplicate) continue;
+    exactSeen.add(exactKey);
+    kept.push(item);
+    if (kept.length >= MAX_ITEMS) break;
+  }
+  const items = kept;
 
   if (!items.length) {
     console.warn("Hiç haber çekilemedi; mevcut news.json korunuyor.");

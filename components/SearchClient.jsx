@@ -7,7 +7,8 @@ import NewsRow from "./NewsRow";
 export default function SearchClient({ initialQ, all }) {
   const [q, setQ] = useState(initialQ || "");
   const L = q.trim().toLocaleLowerCase("tr");
-  const list = L ? all.filter(a => (a.title + " " + a.dek + " " + (a.body || []).join(" ")).toLocaleLowerCase("tr").includes(L)) : all;
+  const popular = ["Osimhen", "Okan Buruk", "Barış Alper", "Transfer", "U19", "Süper Lig", "Şampiyonlar Ligi"];
+  const list = L ? all.filter(a => (a.title + " " + a.dek + " " + (a.body || []).join(" ")).toLocaleLowerCase("tr").includes(L)) : [];
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -25,17 +26,31 @@ export default function SearchClient({ initialQ, all }) {
           placeholder="Örn. Osimhen, Barış Alper" aria-label="Haber ara" autoFocus />
         <button className="iconbtn" type="submit" aria-label="Ara"><Icon name="i-search" /></button>
       </form>
-      <div className="section-h">
-        <h2>{L ? "Sonuçlar" : "Gündemdekiler"}</h2>
-      </div>
-      {list.length ? (
-        <div className="card listcard">{list.map(a => <NewsRow key={a.id} a={a} highlight={L} />)}</div>
+      {L ? (
+        <>
+          <div className="section-h">
+            <h2>Sonuçlar</h2>
+          </div>
+          {list.length ? (
+            <div className="card listcard">{list.map(a => <NewsRow key={a.id} a={a} highlight={L} />)}</div>
+          ) : (
+            <div className="empty">
+              <Icon name="i-search" />
+              <b>Sonuç bulunamadı</b>
+              Farklı veya daha kısa bir anahtar kelime deneyin.
+            </div>
+          )}
+        </>
       ) : (
-        <div className="empty">
-          <Icon name="i-search" />
-          <b>Sonuç bulunamadı</b>
-          Farklı veya daha kısa bir anahtar kelime deneyin.
-        </div>
+        <section className="panel search-start" aria-labelledby="popular-search-title">
+          <div className="ph" id="popular-search-title"><Icon name="i-trend" /> Popüler aramalar</div>
+          <div className="search-tags">
+            {popular.map(term => (
+              <button key={term} type="button" className="chip" onClick={() => setQ(term)}>{term}</button>
+            ))}
+          </div>
+          <p className="note">Başlık, özet ve haber metinlerinde arama yapın.</p>
+        </section>
       )}
     </>
   );

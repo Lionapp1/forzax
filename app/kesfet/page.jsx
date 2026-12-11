@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { CATS } from "../../lib/articles";
-import { ALL, LIVE, LIVE_AT } from "../../lib/news";
+import { ALL } from "../../lib/news";
 import Icon from "../../components/Icon";
 import { Chips } from "../../components/ArticleBits";
-import LiveSection from "../../components/LiveSection";
 import NewsRow from "../../components/NewsRow";
 import { RSS_ALTERNATE } from "../../lib/site";
 
@@ -19,10 +18,10 @@ export const metadata = {
 
 export default function ExplorePage() {
   const all = ALL.slice().sort((a, b) => new Date(b.date) - new Date(a.date));
+
   return (
     <>
       <Chips current="tumu" />
-      <LiveSection items={LIVE} at={LIVE_AT} n={5} />
       <div className="exploreg">
         {Object.keys(CATS).map(k => (
           <Link className="exitem" href={"/kategori/" + k} key={k}>
@@ -31,8 +30,24 @@ export default function ExplorePage() {
           </Link>
         ))}
       </div>
-      <div className="section-h"><h2><Icon name="i-news" small /> Tüm haberler</h2></div>
-      <div className="card listcard">{all.map(a => <NewsRow key={a.id} a={a} />)}</div>
+      {Object.keys(CATS).map(k => {
+        const items = all.filter(a => a.cat === k).slice(0, 3);
+        return (
+          <section key={k} aria-labelledby={`explore-${k}-title`}>
+            <div className="section-h">
+              <h2 id={`explore-${k}-title`}><Icon name={CATS[k].ikon} small /> {CATS[k].ad}</h2>
+              <Link className="link" href={"/kategori/" + k}>Tümünü gör<Icon name="i-chevron" small /></Link>
+            </div>
+            {items.length ? (
+              <div className="card listcard">
+                {items.map(a => <NewsRow key={a.id} a={a} />)}
+              </div>
+            ) : (
+              <p className="note">Bu kategoride şu an haber yok; yeni haberler düştükçe burada görünecek.</p>
+            )}
+          </section>
+        );
+      })}
     </>
   );
 }

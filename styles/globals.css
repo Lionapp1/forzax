@@ -297,6 +297,8 @@ h1,h2,h3{line-height:1.22;letter-spacing:-.3px;text-wrap:balance}
 .searchbox input::placeholder{color:var(--text-3)}
 .searchbox .iconbtn{background:var(--brand);color:#fff;width:44px;height:44px;flex:none}
 .searchbox .iconbtn:hover{filter:brightness(1.08);background:var(--brand)}
+.search-start{margin-top:14px}
+.search-tags{display:flex;flex-wrap:wrap;gap:8px}
 .pageh{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
 .pageh h1{font-size:clamp(26px,4vw,34px);margin:0;font-weight:800}
 .pageh p{margin:4px 0 0;color:var(--text-2);font-size:15px}
