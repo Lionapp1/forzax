@@ -153,7 +153,10 @@ input,textarea,.art-body{-webkit-user-select:text;user-select:text}
 @keyframes heartBurst{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.15)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
 .post-title-link{cursor:pointer}
 .post-detail-backdrop{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(12,7,10,.72);backdrop-filter:blur(6px)}
-.post-detail{width:min(720px,100%);max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;background:var(--surface);box-shadow:var(--shadow-lg);animation:detailIn .22s ease-out both}
+.post-detail{width:min(720px,100%);max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;background:var(--surface);box-shadow:var(--shadow-lg);animation:detailIn .22s ease-out backwards;transition:transform .22s ease}
+.post-detail-grab{height:28px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+.post-detail-grab:active{cursor:grabbing}
+.post-detail-grab span{width:44px;height:5px;border-radius:999px;background:var(--border-2)}
 @keyframes detailIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .post-detail-head{border-bottom:1px solid var(--border)}
 .post-detail-media .cover{border-radius:0}

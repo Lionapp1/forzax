@@ -15,9 +15,19 @@ export default function PostCard({ article, first = false }) {
   const [likesLoaded, setLikesLoaded] = useState(false);
   const [detailOpen, setDetailOpen] = useState(false);
   const [burst, setBurst] = useState(false);
+  const [dragY, setDragY] = useState(0);
+  const [dragging, setDragging] = useState(false);
   const clickTimer = useRef(0);
   const burstTimer = useRef(0);
+  const dragStartY = useRef(null);
   const liked = likes.indexOf(article.id) >= 0;
+
+  const closeDetail = () => {
+    setDetailOpen(false);
+    setDragY(0);
+    setDragging(false);
+    dragStartY.current = null;
+  };
 
   useEffect(() => {
     try {
@@ -36,7 +46,7 @@ export default function PostCard({ article, first = false }) {
     if (!detailOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKey = event => { if (event.key === "Escape") setDetailOpen(false); };
+    const onKey = event => { if (event.key === "Escape") closeDetail(); };
     document.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = previousOverflow;
@@ -71,6 +81,24 @@ export default function PostCard({ article, first = false }) {
     setBurst(true);
     if (burstTimer.current) clearTimeout(burstTimer.current);
     burstTimer.current = setTimeout(() => setBurst(false), 650);
+  };
+
+  const startDrag = event => {
+    dragStartY.current = event.clientY;
+    setDragging(true);
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  };
+  const moveDrag = event => {
+    if (dragStartY.current == null) return;
+    setDragY(Math.max(0, event.clientY - dragStartY.current));
+  };
+  const endDrag = () => {
+    if (dragStartY.current == null) return;
+    const shouldClose = dragY > 110;
+    dragStartY.current = null;
+    setDragging(false);
+    setDragY(0);
+    if (shouldClose) setDetailOpen(false);
   };
 
   const detailDate = Number.isNaN(new Date(article.date).getTime())
@@ -120,15 +148,39 @@ export default function PostCard({ article, first = false }) {
       </div>
 
       {detailOpen && (
-        <div className="post-detail-backdrop" onClick={event => { if (event.target === event.currentTarget) setDetailOpen(false); }}>
-          <section className="post-detail" role="dialog" aria-modal="true" aria-label={article.title}>
+        <div className="post-detail-backdrop" onClick={event => { if (event.target === event.currentTarget) closeDetail(); }}>
+          <section
+            className="post-detail"
+            role="dialog"
+            aria-modal="true"
+            aria-label={article.title}
+            style={{ transform: dragY ? `translateY(${dragY}px)` : undefined, transition: dragging ? "none" : undefined }}
+          >
+            <div
+              className="post-detail-grab"
+              role="button"
+              tabIndex={0}
+              aria-label="Aşağı çekerek kapat"
+              onPointerDown={startDrag}
+              onPointerMove={moveDrag}
+              onPointerUp={endDrag}
+              onPointerCancel={endDrag}
+              onKeyDown={event => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  closeDetail();
+                }
+              }}
+            >
+              <span aria-hidden="true" />
+            </div>
             <header className="post-head post-detail-head">
               <span className="post-avatar" aria-hidden="true">FX</span>
               <span className="post-author">
                 <b>ForzaX</b>
                 <small>{article.source ? `${article.source} · ` : ""}{detailDate}</small>
               </span>
-              <button type="button" className="iconbtn" onClick={() => setDetailOpen(false)} aria-label="Detayı kapat">
+              <button type="button" className="iconbtn" onClick={closeDetail} aria-label="Detayı kapat">
                 <Icon name="i-x" />
               </button>
             </header>
@@ -149,7 +201,7 @@ export default function PostCard({ article, first = false }) {
                   </ul>
                 </div>
               )}
-              <Link className="btn solid post-open-article" href={"/haber/" + article.id} onClick={() => setDetailOpen(false)}>
+              <Link className="btn solid post-open-article" href={"/haber/" + article.id} onClick={closeDetail}>
                 Haberi aç
               </Link>
             </div>
