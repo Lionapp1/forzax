@@ -1008,3 +1008,10 @@ html:has(.reels-feed){background:#000}
 .wp-viewer-text b{font-size:16px}
 .wp-viewer-text small{opacity:.8;font-size:12.5px}
 .wp-download.big{font-size:14px;padding:11px 18px}
+
+/* ---------- Alt menu dokunma alanlari: tam hucre, malzemesiz katmanlar ---------- */
+.tabs{align-items:stretch}
+.tabs a{height:100%;min-height:48px;touch-action:manipulation}
+.toast{pointer-events:none}
+.update-pill{pointer-events:none}
+.update-pill button{pointer-events:auto}

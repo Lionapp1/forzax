@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CATS } from "../../lib/articles";
 import { ALL } from "../../lib/news";
 import { PLAYERS } from "../../lib/team";
-import { WALLPAPERS, wallpaperUrl } from "../../lib/wallpapers";
+import { WALLPAPERS, thumbOf } from "../../lib/wallpapers";
 import Icon from "../../components/Icon";
 import { Chips, Cover } from "../../components/ArticleBits";
 import NewsRow from "../../components/NewsRow";
@@ -86,7 +86,7 @@ export default function ExplorePage() {
         <div className="wp-strip">
           {WALLPAPERS.slice(0, 4).map(item => (
             <Link key={item.file} className="wp-strip-item" href="/duvar-kagitlari" aria-label={`${item.label} duvar kağıtlarını gör`}>
-              <img src={wallpaperUrl(item.file, 600)} alt="" loading="lazy" decoding="async" />
+              <img src={thumbOf(item.url, 600)} alt="" loading="lazy" decoding="async" />
               <span>{item.label}</span>
             </Link>
           ))}

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Icon from "./Icon";
-import { wallpaperUrl } from "../lib/wallpapers";
+import { thumbOf } from "../lib/wallpapers";
 
 const FILTERS = [
   { id: "all", label: "Tümü" },
@@ -19,7 +19,7 @@ function slugify(text) {
 }
 
 async function downloadWallpaper(item) {
-  const url = wallpaperUrl(item.file, 2400);
+  const url = thumbOf(item.url, 2400);
   const filename = `forzax-${slugify(item.label)}-${item.kind === "phone" ? "telefon" : "masaüstü"}.jpg`;
   try {
     const res = await fetch(url);
@@ -131,7 +131,7 @@ export default function WallpapersClient({ items }) {
           <img
             key={current.file}
             className="wp-viewer-img"
-            src={wallpaperUrl(current.file, 1600)}
+            src={thumbOf(current.url, 1600)}
             alt={current.label}
           />
           <div className="wp-viewer-bar">
@@ -153,7 +153,7 @@ function WpButton({ item, onOpen }) {
   return (
     <button type="button" className={"wp-card-btn wp-" + item.kind} onClick={onOpen} aria-label={`${item.label} duvar kağıdını aç`}>
       <span className="wp-card-inner">
-        <img src={wallpaperUrl(item.file, 700)} alt="" loading="lazy" decoding="async" />
+        <img src={thumbOf(item.url, 700)} alt="" loading="lazy" decoding="async" style={item.focus ? { objectPosition: item.focus } : undefined} />
         <span className="wp-cap">
           <span>
             <b>{item.label}</b>
