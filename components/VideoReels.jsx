@@ -1,13 +1,18 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 
 export default function VideoReels({ videos }) {
   const [active, setActive] = useState(0);
-  const [startedId, setStartedId] = useState(null);
+  const [soundOn, setSoundOn] = useState(false);
+  const frameRefs = useRef([]);
   const feedRef = useRef(null);
   const rafRef = useRef(0);
+
+  useEffect(() => {
+    setSoundOn(false);
+  }, [active]);
 
   const onScroll = () => {
     if (rafRef.current) return;
@@ -19,30 +24,39 @@ export default function VideoReels({ videos }) {
     });
   };
 
+  const toggleSound = () => {
+    const win = frameRefs.current[active]?.contentWindow;
+    if (!win) return;
+    const send = func => win.postMessage(
+      JSON.stringify({ event: "command", func, args: [] }),
+      "https://www.youtube-nocookie.com"
+    );
+    send("playVideo");
+    send(soundOn ? "mute" : "unMute");
+    setSoundOn(prev => !prev);
+  };
+
   return (
     <div className="reels-feed" ref={feedRef} onScroll={onScroll} aria-label="Reels videoları">
       {videos.map((video, index) => {
-        const started = startedId === video.id;
+        const nearActive = Math.abs(index - active) <= 1;
         return (
-          <section className="reel-slide" key={video.id} aria-label={video.title}>
+          <section className={"reel-slide" + (index === active ? " active" : "")} key={video.id} aria-label={video.title}>
             <div className="reel-video-wrap">
-              {started ? (
+              {nearActive ? (
                 <iframe
+                  ref={el => { frameRefs.current[index] = el; }}
                   title={video.title}
-                  src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&mute=0&loop=1&playlist=${video.id}&controls=1&playsinline=1&rel=0&modestbranding=1`}
+                  src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=${index === active ? 1 : 0}&mute=1&enablejsapi=1&loop=1&playlist=${video.id}&controls=0&playsinline=1&rel=0&modestbranding=1`}
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                   allowFullScreen
+                  loading={index === active ? "eager" : "lazy"}
                 />
               ) : (
-                <button
-                  type="button"
-                  className="reel-poster"
-                  onClick={() => setStartedId(video.id)}
-                  aria-label={`${video.title} videosunu oynat`}
-                >
+                <div className="reel-poster" aria-hidden="true">
                   <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" />
-                  <span className="reel-play" aria-hidden="true"><Icon name="i-play" /></span>
-                </button>
+                  <span className="reel-play"><Icon name="i-play" /></span>
+                </div>
               )}
             </div>
             <div className="reel-overlay">
@@ -50,8 +64,13 @@ export default function VideoReels({ videos }) {
                 <span className="tag">{video.tag}</span>
                 <h2>{video.title}</h2>
               </div>
+              {index === active && (
+                <button type="button" className="reel-sound" onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn ? "Sessize al" : "Sesi aç"}>
+                  <Icon name={soundOn ? "i-volume" : "i-volume-off"} />
+                </button>
+              )}
             </div>
-            {index === 0 && !started && <div className="reel-hint" aria-hidden="true">Kaydırmak için yukarı kaydır</div>}
+            {index === 0 && <div className="reel-hint" aria-hidden="true">Kaydırmak için yukarı kaydır</div>}
           </section>
         );
       })}

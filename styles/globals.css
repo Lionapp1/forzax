@@ -150,6 +150,15 @@ input,textarea,.art-body{-webkit-user-select:text;user-select:text}
 .reel-action.liked .ic{fill:#ff6f61;stroke:#ff6f61}
 .reel-hint{position:absolute;top:54px;left:50%;z-index:3;transform:translateX(-50%);padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.48);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;animation:reelHint 2.4s ease-in-out infinite}
 @keyframes reelHint{0%,100%{transform:translate(-50%,0);opacity:.85}50%{transform:translate(-50%,-5px);opacity:1}}
+.reel-poster{cursor:default}
+.reel-sound{pointer-events:auto;flex:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(6px)}
+.reel-sound .ic{width:22px;height:22px}
+.reel-slide.active .reel-overlay{animation:reelOverlayFade 7s ease forwards}
+@keyframes reelOverlayFade{0%,70%{opacity:1}100%{opacity:.55}}
+@media (max-width:767px){
+  .page:has(.reels-feed){padding-top:0;padding-bottom:calc(var(--tabs-h) + env(safe-area-inset-bottom))}
+  .reels-feed{width:calc(100% + 32px);margin-left:-16px;margin-top:0;height:calc(100dvh - var(--topbar-h) - env(safe-area-inset-top) - var(--tabs-h) - env(safe-area-inset-bottom));border:0;border-radius:0}
+}
 
 /* ---------- cards ---------- */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s}
