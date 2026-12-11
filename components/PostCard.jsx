@@ -142,10 +142,6 @@ export default function PostCard({ article, first = false }) {
         >
           <Heading>{article.title}</Heading>
         </div>
-        <p>{article.dek}</p>
-        <button type="button" className="post-expand-btn" onClick={toggleExpanded} aria-expanded={expanded}>
-          {expanded ? "Daha az göster" : "Devamını gör"} <Icon name="i-chevron" small />
-        </button>
         {expanded && (
           <div className="post-expanded">
             {(article.facts || keyPoints.length > 0) && (
@@ -163,7 +159,7 @@ export default function PostCard({ article, first = false }) {
               </div>
             )}
             <ArticleBody>
-              {expandedParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+              {(article.body || []).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             </ArticleBody>
             {article.sources?.length > 0 && (
               <div className="post-sources">
