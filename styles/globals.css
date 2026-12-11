@@ -1067,3 +1067,16 @@ table.standings tr.zone-rel td:first-child{box-shadow:inset 4px 0 0 #8a8f98}
 .result-score.win{background:var(--brand);color:#fff}
 .result-score.loss{background:transparent;border:1.5px solid var(--border-2);color:var(--text-2)}
 .result-note{text-align:center;font-size:11.5px;color:var(--text-3);font-weight:600}
+
+/* ---------- Ana sayfa akisi: tikla-habere-git ---------- */
+.post-media-link{display:block;cursor:pointer}
+.post-media-link .cover{transition:transform .25s}
+.post-media-link:hover .cover{transform:scale(1.015)}
+.post-title-link{cursor:pointer}
+.post-title{font-size:19px;line-height:1.35;margin:2px 0 6px}
+.post-title a{color:var(--text);text-decoration:none}
+.post-title a:hover{color:var(--brand)}
+.post-dek{margin:0 0 10px;color:var(--text-2);font-size:14.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post-readmore{display:inline-flex;align-items:center;gap:2px;font-size:13.5px;font-weight:800;color:var(--brand)}
+.post-readmore .ic{transition:transform .15s}
+.post-readmore:hover .ic{transform:translateX(3px)}
