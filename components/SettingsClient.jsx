@@ -66,6 +66,7 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
     ["/kesfet", "Gündem (Keşfet)", "i-news", "Maç, transfer, U19 ve gündem"],
     ["/kadro", "Kadro & Yönetim", "i-shield", "Oyuncular, Okan Buruk ve başkan"],
     ["/reels", "Reels", "i-play", "Marşlar, maç özetleri"],
+    ["/duvar-kagitlari", "Duvar Kağıtları", "i-image", "Telefon ve masaüstü için yüksek çözünürlük"],
     ["/kayitli", "Kaydedilenler", "i-bookmark", `${app.bookmarks.length} kayıt`],
     ["/hakkimizda", "Hakkımızda", "i-star", "ForzaX nedir?"],
     ["/gizlilik-politikasi", "Gizlilik ve KVKK", "i-shield", "Verilerin bu cihazda kalır"]
@@ -190,6 +191,8 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
           </Link>
         ))}
       </nav>
+
+      <p className="settings-version">ForzaX · Galatasaray Haberleri — taraftar uygulaması</p>
     </div>
   );
 }
