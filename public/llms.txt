@@ -1,7 +1,7 @@
 # ForzaX
 
-> Galatasaray A takımı ve U19 futbol haberleri; kadro, teknik heyet, yönetim ve maç gündemi tek yerde, reklamsız ve okuması kolay bir arayüzle.
+> Galatasaray A takımı ve U19 futbol haberleri; kadro, teknik heyet, yönetim, fikstür ve puan durumu tek yerde, reklamsız ve okuması kolay bir arayüzle.
 
-ForzaX, Galatasaray futbol haberlerini resmi ve güvenilir kaynak bağlantılarıyla derler. Otomatik akış yalnızca A takımı ve U19 futbol haberlerini içerir; basketbol, voleybol, kadın futbolu ve kulüp/idari haberler dışlanır. Ana sayfada hikâyeler ve haber akışı, Keşfet'te kategoriler, Kadro sayfasında fotoğraflarıyla futbolcular, teknik direktör Okan Buruk ve Başkan Dursun Özbek yönetimindeki yönetim kurulu, Reels'te marşlar ve maç özetleri bulunur.
+ForzaX, Galatasaray futbol haberlerini resmi ve güvenilir kaynak bağlantılarıyla derler. Otomatik akış yalnızca A takımı ve U19 futbol haberlerini içerir; basketbol, voleybol, kadın futbolu ve kulüp/idari haberler dışlanır. Ana sayfada hikâyeler ve haber akışı, Keşfet'te kategoriler, Kadro sayfasında fotoğraflarıyla futbolcular, teknik direktör Okan Buruk ve Başkan Dursun Özbek yönetimindeki yönetim kurulu, Fikstür sayfasında maç programı ve Süper Lig puan durumu bulunur.
 
-Bölümler: / (gündem), /kesfet, /kadro, /kategori/[kategori], /haber/[id], /reels, /profil
+Bölümler: / (gündem), /kesfet, /kadro, /fikstur, /kategori/[kategori], /haber/[id], /ayarlar

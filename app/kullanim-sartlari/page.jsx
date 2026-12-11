@@ -14,7 +14,7 @@ export default function TermsPage() {
         <ul>
           <li>ForzaX, haberleri kaynak bağlantılarıyla birlikte sunar. Haber metinleri ve görseller üzerindeki haklar ilgili yayıncılara aittir.</li>
           <li>Site kişisel kullanım içindir; içeriklerin toplu olarak yeniden yayımlanması kaynak iznine tabidir.</li>
-          <li>Skor, fikstür ve transfer bilgileri kaynaklara göre değişebilir; kesin bilgiler için resmi kaynakları takip edin.</li>
+          <li>Skor, fikstür, puan durumu ve transfer bilgileri kaynaklara göre değişebilir; kesin bilgiler için resmi kaynakları takip edin. Puan durumu bilgilendirme amaçlıdır.</li>
           <li>Hatalı veya eksik bilgi gördüğünüzde İletişim sayfasından bize bildirebilirsiniz.</li>
         </ul>
         <p>Bu şartlar güncellenebilir; güncel sürüm bu sayfada yayımlanır.</p>

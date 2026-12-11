@@ -28,10 +28,15 @@ function SectionTitle({ icon, children }) {
 export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
   const app = useApp();
   const [favHero, setFavHero] = useState("");
+  const [perm, setPerm] = useState("default");
 
   useEffect(() => {
     const p = getProfile();
     setFavHero(p.favHero || "");
+    if (!("Notification" in window)) { setPerm("unsupported"); return; }
+    setPerm(Notification.permission);
+    if (Notification.permission === "denied" && app.notify) app.setNotify(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fav = useMemo(() => playersLite.find(h => h.slug === favHero) || null, [favHero, playersLite]);
@@ -40,6 +45,47 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
     setProfile({ favHero: slug });
     app.toast(slug ? "Favori futbolcu güncellendi" : "Favori futbolcu kaldırıldı");
   }
+
+  async function toggleNotify(next) {
+    if (!next) {
+      app.setNotify(false);
+      app.toast("Bildirimler kapatıldı");
+      return;
+    }
+    if (!("Notification" in window)) {
+      app.toast("Bu cihaz bildirimleri desteklemiyor");
+      return;
+    }
+    let permission = Notification.permission;
+    if (permission === "default") {
+      permission = await Notification.requestPermission();
+      setPerm(permission);
+    }
+    if (permission === "denied") {
+      app.toast("Tarayıcı bildirimi engelliyor — cihaz ayarlarından açabilirsin");
+      return;
+    }
+    if (permission !== "granted") return;
+    app.setNotify(true);
+    app.toast("Bildirimler açıldı");
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      await reg.showNotification("ForzaX", {
+        body: "Bildirimler aktif. Yeni haberler burada belirecek.",
+        icon: "/icon-192.png",
+        badge: "/icon-192.png",
+        tag: "forzax-test"
+      });
+    } catch (_) {
+      try { new Notification("ForzaX — Bildirimler aktif"); } catch (_) {}
+    }
+  }
+
+  const permText =
+    perm === "granted" ? "İzin verildi — yeni haberlerde bildirim alırsın"
+    : perm === "denied" ? "Tarayıcıda engelli — cihaz ayarlarından açabilirsin"
+    : perm === "unsupported" ? "Bu cihaz bildirimleri desteklemiyor"
+    : "Açarsan tarayıcı izin isteyecek";
 
   function resetAll() {
     try {
@@ -129,9 +175,14 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
       <section className="panel settings-card" aria-labelledby="notif-title">
         <SectionTitle icon="i-bolt">Bildirimler</SectionTitle>
         <div className="setting-row" style={{ borderTop: 0, paddingTop: 4 }}>
-          <span><b>Yeni haber bildirimi</b><small>Yalnızca izin verirsen; tarayıcı ayarlarından her zaman kapatabilirsin</small></span>
-          <Switch checked={app.notify} onChange={app.setNotify} label="Bildirimler" />
+          <span><b>Yeni haber bildirimi</b><small>{permText}</small></span>
+          <Switch checked={app.notify} onChange={toggleNotify} label="Bildirimler" />
         </div>
+        {perm === "granted" && (
+          <button type="button" className="danger-btn" style={{ alignSelf: "flex-start" }} onClick={() => toggleNotify(true)}>
+            Test bildirimi gönder
+          </button>
+        )}
       </section>
 
       <section className="panel settings-card" aria-labelledby="data-title">
