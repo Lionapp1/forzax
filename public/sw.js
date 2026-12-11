@@ -1,7 +1,7 @@
 /* ForzaX service worker: temel sayfaları önbelleğe alır, çevrimdışı okumayı destekler.
    Sayfa gezinmeleri her zaman önce ağdan gelir; önbellek yalnızca çevrimdışı yedeğidir.
    Yeni sürüm çıktığında eski önbellekler activate adımında silinir ve sayfa yenilenir. */
-const CACHE = "forzax-pwa-v26";
+const CACHE = "forzax-pwa-v27";
 const CORE = [
   "/",
   "/manifest.webmanifest",

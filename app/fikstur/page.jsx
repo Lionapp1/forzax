@@ -71,14 +71,28 @@ export default function FixturesPage() {
         <div className="section-h">
           <h2 id="results-title"><Icon name="i-ball" small /> Son Sonuçlar</h2>
         </div>
-        <div className="fixt-list">
-          {RESULTS.map(m => (
-            <div className="fixt-row" key={m.who}>
-              <span className="fdate"><b>{m.gun}</b><small>{m.ay}</small></span>
-              <span className="who">{m.who}<small>{m.note}</small></span>
-              <b className="score">{m.score}</b>
-            </div>
-          ))}
+        <div className="result-list">
+          {RESULTS.map(m => {
+            const [home, away] = m.who.split(" – ");
+            const [hs, as_] = m.score.split(" - ").map(Number);
+            const gsHome = home === "Galatasaray";
+            const gsGoals = gsHome ? hs : as_;
+            const oppGoals = gsHome ? as_ : hs;
+            const cls = gsGoals > oppGoals ? "win" : gsGoals < oppGoals ? "loss" : "draw";
+            return (
+              <article className="result-row" key={m.who}>
+                <span className="fdate"><b>{m.gun}</b><small>{m.ay}</small></span>
+                <div className="result-main">
+                  <div className="result-teams">
+                    <span className={"rt" + (gsHome ? " gs" : "")}>{home}</span>
+                    <span className={"result-score " + cls}>{m.score}</span>
+                    <span className={"rt" + (!gsHome ? " gs" : "")}>{away}</span>
+                  </div>
+                  <small className="result-note">{m.note}</small>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
