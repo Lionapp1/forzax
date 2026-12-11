@@ -112,6 +112,10 @@ export default function RootLayout({ children }) {
     <html lang="tr" suppressHydrationWarning>
       <body>
         <Providers>
+          <link rel="preconnect" href="https://hlkiurt3.rocketcdn.com" />
+          <link rel="preconnect" href="https://i.ytimg.com" />
+          <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+          <link rel="preconnect" href="https://upload.wikimedia.org" />
           <IconSprites />
           <ReadingProgress />
           <TopBar />

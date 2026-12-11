@@ -16,7 +16,7 @@ function PlayerCard({ player }) {
   return (
     <article className="player-card">
       <span className="player-photo">
-        {player.photo ? <img src={player.photo} alt={player.name} loading="lazy" /> : initials(player.name)}
+        {player.photo ? <img src={player.photo} alt={player.name} loading="lazy" decoding="async" /> : initials(player.name)}
         <b className="player-no">#{player.no}</b>
       </span>
       <span className="player-name">{player.name}</span>
@@ -30,7 +30,7 @@ function PersonRow({ photo, name, role, big = false }) {
   return (
     <div className={"person-wide" + (big ? " big" : "")}>
       <span className="person-wide-photo">
-        {photo ? <img src={photo} alt={name} loading="lazy" /> : initials(name)}
+        {photo ? <img src={photo} alt={name} loading="lazy" decoding="async" /> : initials(name)}
       </span>
       <span className="person-wide-text">
         <b>{name}</b>

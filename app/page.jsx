@@ -4,6 +4,7 @@ import { ALL, toStoryArticle } from "../lib/news";
 import { PLAYERS, STAFF, MANAGEMENT } from "../lib/team";
 import { REELS } from "../lib/reels";
 import FixturesPanel from "../components/FixturesPanel";
+import MatchCountdown from "../components/MatchCountdown";
 import Stories from "../components/Stories";
 import PostCard from "../components/PostCard";
 import Icon from "../components/Icon";
@@ -24,7 +25,7 @@ function PersonCard({ photo, name, sub, href }) {
   const inner = (
     <>
       <span className="person-photo" aria-hidden="true">
-        {photo ? <img src={photo} alt="" loading="lazy" /> : name.charAt(0)}
+        {photo ? <img src={photo} alt="" loading="lazy" decoding="async" /> : name.charAt(0)}
       </span>
       <span className="person-name">{name}</span>
       <small>{sub}</small>
@@ -38,7 +39,7 @@ function PersonCard({ photo, name, sub, href }) {
 }
 
 export default function HomePage() {
-  const feed = [...ALL].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 8);
+  const feed = [...ALL].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 6);
   const stars = PLAYERS.filter(p => [45, 53, 10, 20, 34, 1, 23, 42].includes(p.no));
   const okan = STAFF[0];
   const president = MANAGEMENT[0];
@@ -51,7 +52,7 @@ export default function HomePage() {
         <h2 id="club-strip-title" className="sr-only">Teknik direktör ve başkan</h2>
         <Link className="club-hero-card" href="/kadro#teknik-heyet">
           <span className="club-hero-photo">
-            {okan.photo ? <img src={okan.photo} alt="" loading="lazy" /> : "OB"}
+            {okan.photo ? <img src={okan.photo} alt="" loading="lazy" decoding="async" /> : "OB"}
           </span>
           <span className="club-hero-text">
             <small>Teknik Direktör</small>
@@ -60,7 +61,7 @@ export default function HomePage() {
         </Link>
         <Link className="club-hero-card" href="/kadro#yonetim">
           <span className="club-hero-photo">
-            {president.photo ? <img src={president.photo} alt="" loading="lazy" /> : "DÖ"}
+            {president.photo ? <img src={president.photo} alt="" loading="lazy" decoding="async" /> : "DÖ"}
           </span>
           <span className="club-hero-text">
             <small>Başkan</small>
@@ -68,6 +69,8 @@ export default function HomePage() {
           </span>
         </Link>
       </section>
+
+      <MatchCountdown href={ALL.find(a => /eyüpspor/i.test(a.title)) ? "/haber/" + ALL.find(a => /eyüpspor/i.test(a.title)).id : "/kesfet"} />
 
       <div className="social-feed">
         {feed.map((article, index) => (
@@ -95,6 +98,7 @@ export default function HomePage() {
             <PostCard article={article} first={index === 0} />
           </Fragment>
         ))}
+        <Link className="btn feed-more" href="/kesfet">Tüm gündemi gör <Icon name="i-chevron" small /></Link>
       </div>
 
       <section aria-labelledby="home-reels-title">
@@ -105,7 +109,7 @@ export default function HomePage() {
         <div className="reel-strip">
           {REELS.slice(0, 6).map(video => (
             <Link key={video.id} className="reel-mini" href={`/reels?v=${video.id}`} aria-label={`${video.title} videosunu aç`}>
-              <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" />
+              <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
               <span className="reel-mini-play" aria-hidden="true"><Icon name="i-play" /></span>
             </Link>
           ))}

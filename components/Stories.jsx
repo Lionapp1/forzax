@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Icon from "./Icon";
 import { CATS } from "../lib/articles";
+import { getProfile } from "../lib/profile";
 
 const GROUPS = [
   { id: "gs", label: "Galatasaray", icon: "i-shield", test: () => true },
@@ -25,6 +26,8 @@ export default function Stories({ articles }) {
   }, [articles]);
 
   const [open, setOpen] = useState(false);
+  const [initial, setInitial] = useState("F");
+  useEffect(() => { try { setInitial(getProfile().name.charAt(0).toLocaleUpperCase("tr")); } catch (_) {} }, []);
   const [storyIndex, setStoryIndex] = useState(0);
   const [slideIndex, setSlideIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -94,6 +97,10 @@ export default function Stories({ articles }) {
   return (
     <>
       <div className="stories-row" aria-label="Hikayeler">
+        <Link href="/ayarlar" className="story-item" aria-label="Hikâyen — ayarlara git">
+          <span className="story-ring own"><span className="story-own-initial">{initial}</span></span>
+          <span>Sen</span>
+        </Link>
         {stories.map((item, index) => (
           <button key={item.id} type="button" className={"story-item" + (seen.indexOf(item.id) >= 0 ? " seen" : "")} onClick={() => openStory(index)} aria-label={`${item.label} hikayelerini aç`}>
             <span className="story-ring"><Icon name={item.icon} /></span>
