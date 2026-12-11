@@ -884,3 +884,23 @@ mark{background:var(--gold-soft);color:var(--text);border-radius:3px;padding:0 2
   .tabs a.tab-center .ic{width:44px;height:44px;padding:11px;transform:translateY(-8px);margin-bottom:-8px}
   .tabs a.tab-center:active .ic{transform:translateY(-8px) scale(.94)}
 }
+
+/* ---------- Reels profesyonel katman: baslik, aksiyon cubugu, cift tik burst ---------- */
+.reel-cap{position:absolute;left:14px;right:84px;bottom:calc(env(safe-area-inset-bottom) + 40px);z-index:5;display:flex;flex-direction:column;gap:4px;color:#fff;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.65)}
+.reel-cap-tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.4px;background:var(--brand);border-radius:999px;padding:3px 10px}
+.reel-cap b{font-size:16.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.reel-cap small{font-size:12px;opacity:.9;font-weight:600}
+.reel-rail{position:absolute;right:10px;bottom:calc(env(safe-area-inset-bottom) + 52px);z-index:6;display:flex;flex-direction:column;gap:16px;align-items:center}
+.reel-rail-btn{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:#fff;font:inherit;font-size:11px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.7);cursor:pointer;padding:4px}
+.reel-rail-btn .ic{width:46px;height:46px;padding:11px;border-radius:50%;background:rgba(0,0,0,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .15s,background .15s}
+.reel-rail-btn:active .ic{transform:scale(.88)}
+.reel-rail-btn.liked{color:#ff8f88}
+.reel-rail-btn.liked .ic{fill:var(--brand);stroke:#ff6f61;background:rgba(168,29,37,.85)}
+.reel-burst{position:absolute;top:50%;left:50%;z-index:7;transform:translate(-50%,-50%);pointer-events:none;color:var(--brand);animation:reelBurst .7s ease-out forwards}
+.reel-burst .ic{width:96px;height:96px;fill:var(--brand);stroke:#fff;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+@keyframes reelBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-10deg)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(4deg)}100%{opacity:0;transform:translate(-50%,-60%) scale(1.05) rotate(0)}}
+/* Alt menu mikro cilasi (fotograftaki gorunume gore) */
+.tabs a{color:var(--text-2)}
+.tabs a.on .ic{transform:none}
+.club-hero-text b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.club-hero-text small{font-size:11px}

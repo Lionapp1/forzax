@@ -14,6 +14,9 @@ export default function VideoReels({ videos }) {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
+  const [likedIds, setLikedIds] = useState([]);
+  const [burst, setBurst] = useState(false);
+  const soundPrefRef = useRef(false);
   const frameRefs = useRef([]);
   const feedRef = useRef(null);
   const rafRef = useRef(0);
@@ -24,8 +27,15 @@ export default function VideoReels({ videos }) {
   useEffect(() => { durationRef.current = duration; }, [duration]);
 
   useEffect(() => {
+    try {
+      const l = JSON.parse(localStorage.getItem("forzax.reelLikes") || "[]");
+      if (Array.isArray(l)) setLikedIds(l);
+    } catch (_) {}
+  }, []);
+
+  useEffect(() => {
     activeRef.current = active;
-    setSoundOn(false);
+    setSoundOn(soundPrefRef.current);
     setPlaying(false);
     setHasInfo(false);
     setProgress(0);
@@ -129,6 +139,7 @@ export default function VideoReels({ videos }) {
         if (!frame) return;
         if (i === activeRef.current) {
           if (!userPaused) sendTo(i, "playVideo");
+          if (soundPrefRef.current) sendTo(i, "unMute");
           sendTo(i, "getCurrentTime");
           sendTo(i, "getDuration");
         } else {
@@ -155,15 +166,21 @@ export default function VideoReels({ videos }) {
     return () => cancelAnimationFrame(raf);
   }, [playing]);
 
-  const onScroll = () => {
-    if (rafRef.current) return;
-    rafRef.current = requestAnimationFrame(() => {
-      rafRef.current = 0;
-      const feed = feedRef.current;
-      if (!feed || !feed.clientHeight) return;
-      setActive(Math.min(videos.length - 1, Math.max(0, Math.round(feed.scrollTop / feed.clientHeight))));
-    });
-  };
+  useEffect(() => {
+    const feed = feedRef.current;
+    if (!feed || !("IntersectionObserver" in window)) return;
+    const slides = feed.querySelectorAll(".reel-slide");
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting && e.intersectionRatio >= 0.55) {
+          const idx = Number(e.target.dataset.index || 0);
+          setActive(idx);
+        }
+      }
+    }, { root: feed, threshold: [0.55, 0.75] });
+    slides.forEach(sl => io.observe(sl));
+    return () => io.disconnect();
+  }, [videos.length]);
 
   const togglePlay = () => {
     scrubbingRef.current = false;
@@ -184,11 +201,48 @@ export default function VideoReels({ videos }) {
 
   const toggleSound = event => {
     event.stopPropagation();
+    const next = !soundOn;
+    soundPrefRef.current = next;
     sendTo(active, "playVideo");
-    sendTo(active, soundOn ? "mute" : "unMute");
-    setSoundOn(prev => !prev);
+    sendTo(active, next ? "unMute" : "mute");
+    setSoundOn(next);
     setPlaying(true);
     setUserPaused(false);
+  };
+
+  const burstTimer = useRef(0);
+  const doubleTap = event => {
+    event.stopPropagation();
+    setBurst(true);
+    clearTimeout(burstTimer.current);
+    burstTimer.current = setTimeout(() => setBurst(false), 750);
+    const vid = videos[active];
+    if (vid && !likedIds.includes(vid.id)) toggleLike(vid.id);
+  };
+
+  const toggleLike = id => {
+    setLikedIds(prev => {
+      const next = prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id];
+      try { localStorage.setItem("forzax.reelLikes", JSON.stringify(next)); } catch (_) {}
+      return next;
+    });
+  };
+
+  const seedFor = id => {
+    let h = 11;
+    for (const ch of id) h = (h * 33 + ch.charCodeAt(0)) % 9973;
+    return 240 + (h % 5200);
+  };
+
+  const shareVideo = async event => {
+    event.stopPropagation();
+    const vid = videos[active];
+    if (!vid) return;
+    const url = `${location.origin}/reels?v=${vid.id}`;
+    try {
+      if (navigator.share) { await navigator.share({ title: vid.title, url }); return; }
+      await navigator.clipboard.writeText(url);
+    } catch (_) {}
   };
 
   const fmt = sec => {
@@ -230,12 +284,12 @@ export default function VideoReels({ videos }) {
   };
 
   return (
-    <div className="reels-feed" ref={feedRef} onScroll={onScroll} onKeyDown={onFeedKeyDown} tabIndex={0} aria-label="Reels videoları">
+    <div className="reels-feed" ref={feedRef} onKeyDown={onFeedKeyDown} tabIndex={0} aria-label="Reels videoları">
       {videos.map((video, index) => {
         const nearActive = Math.abs(index - active) <= 2;
         const isActive = index === active;
         return (
-          <section className={"reel-slide" + (isActive ? " active" : "")} key={video.id} aria-label={video.title}>
+          <section className={"reel-slide" + (isActive ? " active" : "")} key={video.id} data-index={index} aria-label={video.title}>
             <div className="reel-video-wrap">
               {nearActive ? (
                 <iframe
@@ -266,10 +320,24 @@ export default function VideoReels({ videos }) {
             </div>
             {isActive && (
               <>
-                <button type="button" className="reel-tap" onClick={togglePlay} aria-label={playing ? "Videoyu duraklat" : "Videoyu sesli oynat"} />
-                <button type="button" className="reel-sound-btn" onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn ? "Sessize al" : "Sesi aç"}>
-                  <Icon name={soundOn ? "i-volume" : "i-volume-off"} />
-                </button>
+                <button type="button" className="reel-tap" onClick={togglePlay} onDoubleClick={doubleTap} aria-label={playing ? "Videoyu duraklat" : "Videoyu sesli oynat"} />
+                {burst && <span className="reel-burst" aria-hidden="true"><Icon name="i-heart" /></span>}
+                <div className="reel-cap" aria-hidden="true">
+                  <span className="reel-cap-tag">{video.tag}</span>
+                  <b>{video.title}</b>
+                  <small>@forzax · Galatasaray Reels</small>
+                </div>
+                <div className="reel-rail">
+                  <button type="button" className={"reel-rail-btn" + (likedIds.includes(video.id) ? " liked" : "")} onClick={e => { e.stopPropagation(); toggleLike(video.id); }} aria-pressed={likedIds.includes(video.id)} aria-label="Beğen">
+                    <Icon name="i-heart" /><span>{seedFor(video.id) + (likedIds.includes(video.id) ? 1 : 0)}</span>
+                  </button>
+                  <button type="button" className="reel-rail-btn" onClick={shareVideo} aria-label="Paylaş">
+                    <Icon name="i-share" /><span>Paylaş</span>
+                  </button>
+                  <button type="button" className="reel-rail-btn" onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn ? "Sessize al" : "Sesi aç"}>
+                    <Icon name={soundOn ? "i-volume" : "i-volume-off"} /><span>{soundOn ? "Ses açık" : "Ses"}</span>
+                  </button>
+                </div>
                 <div className="reel-progress">
                   <span className="reel-times">{fmt(currentTime)} / {fmt(duration || videos[active]?.durationSec || 0)}</span>
                   <input
