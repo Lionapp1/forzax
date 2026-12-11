@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T11:16:27.570Z",
+  "generatedAt": "2026-12-11T12:02:39.001Z",
   "items": [
     {
       "id": "live-xwbxcx",
@@ -21,6 +21,28 @@
       ],
       "source": "Galatasaray.org",
       "url": "http://www.galatasaray.org/haber/futbol/maca-dogru-eyupspor-galatasaray/61604",
+      "live": true
+    },
+    {
+      "id": "live-uc2bls",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Okan Buruk'tan AEK itirafı: Yaptığım hataydı",
+      "dek": "Galatasaray Teknik Direktörü Okan Buruk, AEK Atina karşılaşmasının ardından yaşanan tartışmalı hareketine ilişkin açıklamalarda bulundu. Hakemin kararlarına sert tepki gösteren Buruk, yaptığı hareketin yanlış olduğunu kabul ederken hakeminin takımın…",
+      "date": "2026-12-11T11:45:00.000Z",
+      "body": [
+        "Galatasaray Teknik Direktörü Okan Buruk, AEK Atina karşılaşmasının ardından yaşanan tartışmalı hareketine ilişkin açıklamalarda bulundu. Hakemin kararlarına sert tepki gösteren Buruk, yaptığı hareketin yanlış olduğunu kabul ederken hakeminin takımın psikolojisini bozduğunu söyledi."
+      ],
+      "sources": [
+        [
+          "Odatv – orijinal haber",
+          "https://www.odatv.com/spor/okan-buruktan-aek-itirafi-yaptigim-hataydi-120175009"
+        ]
+      ],
+      "source": "Odatv",
+      "url": "https://www.odatv.com/spor/okan-buruktan-aek-itirafi-yaptigim-hataydi-120175009",
       "live": true
     },
     {
@@ -131,28 +153,6 @@
       ],
       "source": "Ajansspor",
       "url": "https://ajansspor.com/haber/eyupspor-galatasaray-maci-ne-zaman-saat-kacta-hangi-kanalda-740483",
-      "live": true
-    },
-    {
-      "id": "live-phwf0r",
-      "cat": "transfer",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "4 Büyükler'de yaprak dökümü!",
-      "dek": "2026-2027 sezonunun sona ermesiyle Beşiktaş, Fenerbahçe, Galatasaray ve Trabzonspor'da birçok futbolcunun sözleşmesi bitecek. Aralarında yıldız isimlerin de bulunduğu oyuncular, sezon sonunda bonservissiz bir şekilde takımlardan ayrılabilir... İşte 4…",
-      "date": "2026-12-11T06:48:57.000Z",
-      "body": [
-        "2026-2027 sezonunun sona ermesiyle Beşiktaş, Fenerbahçe, Galatasaray ve Trabzonspor'da birçok futbolcunun sözleşmesi bitecek. Aralarında yıldız isimlerin de bulunduğu oyuncular, sezon sonunda bonservissiz bir şekilde takımlardan ayrılabilir... İşte 4 Büyükler'de sözleşmesi bitecek futbolcular..."
-      ],
-      "sources": [
-        [
-          "Habertürk – orijinal haber",
-          "https://www.haberturk.com/spor/foto/iste-besiktas-fenerbahce-galatasaray-ve-trabzonspor-da-sozlesmesi-bitecek-futbolcular-3933908"
-        ]
-      ],
-      "source": "Habertürk",
-      "url": "https://www.haberturk.com/spor/foto/iste-besiktas-fenerbahce-galatasaray-ve-trabzonspor-da-sozlesmesi-bitecek-futbolcular-3933908",
       "live": true
     },
     {
@@ -417,94 +417,6 @@
       ],
       "source": "Galatasaray.org",
       "url": "http://www.galatasaray.org/haber/futbol/sampiyonlar-ligi/aek-3-3-galatasaray/61586",
-      "live": true
-    },
-    {
-      "id": "live-rwlslj",
-      "cat": "u19",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "AEK Galatasaray U19 maç sonucu kaç kaç? Galatasaray U19, GS U19, UEFA Gençlik Ligi ve Galatasaray 19 yaş altı futbol takımı gündemde: AEK GS U19, GS AEK U19 maçında neler yaşandı?",
-      "dek": "AEK Galatasaray U19 maç sonucu kaç kaç? Galatasaray U19, GS U19, UEFA Gençlik Ligi ve Galatasaray 19 yaş altı futbol takımı gündemde: AEK GS U19, GS AEK U19 maçında neler yaşandı? Doğubayazıt Gazetesi",
-      "date": "2026-12-08T14:51:00.000Z",
-      "body": [
-        "AEK Galatasaray U19 maç sonucu kaç kaç? Galatasaray U19, GS U19, UEFA Gençlik Ligi ve Galatasaray 19 yaş altı futbol takımı gündemde: AEK GS U19, GS AEK U19 maçında neler yaşandı? Doğubayazıt Gazetesi"
-      ],
-      "sources": [
-        [
-          "Doğubayazıt Gazetesi – orijinal haber",
-          "https://news.google.com/rss/articles/CBMirgJBVV95cUxOdnFHYnRRNkJoNjVHNHpMQmIwb1daVEFQaUpDVERQb28tTi00a0hrc3BYMmVvMWh0YmZ2RnBBSzZzdHRRNFNDVVFCWmFnZlNvazkyV0JTM1RtMUdSZkhtV01QZ3M5VzJNS093RW1rUmw5TExfSXZLMjBRMDNBUU96Mzhxd3E4UThxUlktb3NYQ2hlQlZUM09GNzFmMXN6akZhYnJwRzFmSGxJSkJlSTh0VWRMX2dEamFHYnRfenEwN3I4dHBEMHlfUWM2RGhCZFNUbWxTVUhBWG5OYWNQdzNIdFRkMk1PZ2tqOUZUS1hCdk9qR3UzVjlaZmhvRW9nbWRrUkJXVHRjQnFnUlFfRUNjWmYyTXRZcXhyS2tCWHVrV2x6cm8tLWcweVZBY3pkZw?oc=5"
-        ]
-      ],
-      "source": "Doğubayazıt Gazetesi",
-      "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxOdnFHYnRRNkJoNjVHNHpMQmIwb1daVEFQaUpDVERQb28tTi00a0hrc3BYMmVvMWh0YmZ2RnBBSzZzdHRRNFNDVVFCWmFnZlNvazkyV0JTM1RtMUdSZkhtV01QZ3M5VzJNS093RW1rUmw5TExfSXZLMjBRMDNBUU96Mzhxd3E4UThxUlktb3NYQ2hlQlZUM09GNzFmMXN6akZhYnJwRzFmSGxJSkJlSTh0VWRMX2dEamFHYnRfenEwN3I4dHBEMHlfUWM2RGhCZFNUbWxTVUhBWG5OYWNQdzNIdFRkMk1PZ2tqOUZUS1hCdk9qR3UzVjlaZmhvRW9nbWRrUkJXVHRjQnFnUlFfRUNjWmYyTXRZcXhyS2tCWHVrV2x6cm8tLWcweVZBY3pkZw?oc=5",
-      "live": true
-    },
-    {
-      "id": "live-d474ku",
-      "cat": "u19",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Galatasaray U19, kavga çıkan maçta AEK karşısında 2-0'dan döndü",
-      "dek": "Galatasaray U19, kavga çıkan maçta AEK karşısında 2-0'dan döndü Haber7",
-      "date": "2026-12-08T14:01:00.000Z",
-      "body": [
-        "Galatasaray U19, kavga çıkan maçta AEK karşısında 2-0'dan döndü Haber7"
-      ],
-      "sources": [
-        [
-          "Haber7 – orijinal haber",
-          "https://news.google.com/rss/articles/CBMisAFBVV95cUxQQ0ZoLVg4NVdieXgwcmRnNmxnUnA1amIxdWIwdDlIS0gzX3ZrWHJPNUttRjV2NmNVcE44aVVEUThudzZSRFdSWFlpN1AxZk1tOHdHc1hTTXdLTGVsU2FGTE9sNEtOTENTbnhXZFRYTmtBUVo3MjJqdkpMTFR5Mk5sX1hwRFRYYlRPYXNLSEI3RzZ1WTJETjZpSTlDbUJVUDhkSkhYeFR2aXBYMGpIUkhxVdIBtwFBVV95cUxQN3c3Sm9FQllRMTQ2Xzc2SDR3Y0NLYWo4NF9VV2JmNmw5a19tbmhQV3hwSkpjS0xyMTNuVXM5dzg3WUNhV3UzbjRFamdtZUszUzRXSGNocXRPWmpxNHc5YTF2bzYwZUpTYUItSUpIclNTZ2NYSUlyOTlfYVFqS1d0YmFRRTR6VnZ6eGdRX254cmMwLUZPcXJ5Si1OY1hGek5NNTZsTFVxUkZmcWlhTGZNQW9YNmlaRTg?oc=5"
-        ]
-      ],
-      "source": "Haber7",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQQ0ZoLVg4NVdieXgwcmRnNmxnUnA1amIxdWIwdDlIS0gzX3ZrWHJPNUttRjV2NmNVcE44aVVEUThudzZSRFdSWFlpN1AxZk1tOHdHc1hTTXdLTGVsU2FGTE9sNEtOTENTbnhXZFRYTmtBUVo3MjJqdkpMTFR5Mk5sX1hwRFRYYlRPYXNLSEI3RzZ1WTJETjZpSTlDbUJVUDhkSkhYeFR2aXBYMGpIUkhxVdIBtwFBVV95cUxQN3c3Sm9FQllRMTQ2Xzc2SDR3Y0NLYWo4NF9VV2JmNmw5a19tbmhQV3hwSkpjS0xyMTNuVXM5dzg3WUNhV3UzbjRFamdtZUszUzRXSGNocXRPWmpxNHc5YTF2bzYwZUpTYUItSUpIclNTZ2NYSUlyOTlfYVFqS1d0YmFRRTR6VnZ6eGdRX254cmMwLUZPcXJ5Si1OY1hGek5NNTZsTFVxUkZmcWlhTGZNQW9YNmlaRTg?oc=5",
-      "live": true
-    },
-    {
-      "id": "live-5av8ou",
-      "cat": "u19",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Galatasaray - AEK U19 maçında kavga: Gol sonrası futbolcular birbirine girdi",
-      "dek": "Galatasaray - AEK U19 maçında kavga: Gol sonrası futbolcular birbirine girdi Notbir",
-      "date": "2026-12-08T14:00:22.000Z",
-      "body": [
-        "Galatasaray - AEK U19 maçında kavga: Gol sonrası futbolcular birbirine girdi Notbir"
-      ],
-      "sources": [
-        [
-          "Notbir – orijinal haber",
-          "https://news.google.com/rss/articles/CBMiogFBVV95cUxNMTIxZHlfSnNzNDVNaEJrMW9tQXFPQ3RwOTl6MGs0N3V1Qk4yUzRwMEdNZTFGTXlxdU5vd0hnWm1YN1dHdXdNa0psdFl3Ry1Wc3NxWEFlMHh2cm91UTVHTkJ1TDRMLVpGZUxIUEllSjVhWHY0US03LW0wbDdMTklzQ2tCYTFaYzd2Z3NKVzF6VlNrRDBWaDU1QWZaQi0zUDdTcXc?oc=5"
-        ]
-      ],
-      "source": "Notbir",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNMTIxZHlfSnNzNDVNaEJrMW9tQXFPQ3RwOTl6MGs0N3V1Qk4yUzRwMEdNZTFGTXlxdU5vd0hnWm1YN1dHdXdNa0psdFl3Ry1Wc3NxWEFlMHh2cm91UTVHTkJ1TDRMLVpGZUxIUEllSjVhWHY0US03LW0wbDdMTklzQ2tCYTFaYzd2Z3NKVzF6VlNrRDBWaDU1QWZaQi0zUDdTcXc?oc=5",
-      "live": true
-    },
-    {
-      "id": "live-c2p0x4",
-      "cat": "u19",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Galatasaray U19'a 2-0'dan geri dönüş yetmedi!",
-      "dek": "Galatasaray U19'a 2-0'dan geri dönüş yetmedi! webaslan.com",
-      "date": "2026-12-08T12:56:28.000Z",
-      "body": [
-        "Galatasaray U19'a 2-0'dan geri dönüş yetmedi! webaslan.com"
-      ],
-      "sources": [
-        [
-          "webaslan.com – orijinal haber",
-          "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbk10VGk3ZXZmcXpEanFYWC1PQUJvQlZWQlRKendEQkd6RzhYbHF0WXhkN2VqcDBGWWdMbHJXVmNreTB4RlN4TlgzNGh2LS1ic1p3QTEyNkNRaHk4Mk1MTlRPdTZYQU54eGpIY3U5ZllxWUFHZ191T0gzYWNXQy1jZjRkWFJtWkRoX2xlNm04TVJ5UmpEZ1E?oc=5"
-        ]
-      ],
-      "source": "webaslan.com",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbk10VGk3ZXZmcXpEanFYWC1PQUJvQlZWQlRKendEQkd6RzhYbHF0WXhkN2VqcDBGWWdMbHJXVmNreTB4RlN4TlgzNGh2LS1ic1p3QTEyNkNRaHk4Mk1MTlRPdTZYQU54eGpIY3U5ZllxWUFHZ191T0gzYWNXQy1jZjRkWFJtWkRoX2xlNm04TVJ5UmpEZ1E?oc=5",
       "live": true
     }
   ]
