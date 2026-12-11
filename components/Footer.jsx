@@ -6,16 +6,13 @@ import Icon from "./Icon";
 import SocialLinks from "./SocialLinks";
 
 const EXPLORE_LINKS = [
-  { href: "/kahramanlar", label: "Tüm Kahramanlar", icon: "i-star" },
-  { href: "/kahramanlar?role=marksman", label: "Nişancı", icon: "i-bolt" },
-  { href: "/kahramanlar?role=mage", label: "Büyücü", icon: "i-star" },
-  { href: "/kahramanlar?role=assassin", label: "Suikastçı", icon: "i-swaps" },
-  { href: "/kahramanlar?role=fighter", label: "Savaşçı", icon: "i-ball" },
-  { href: "/kahramanlar?role=tank", label: "Tank", icon: "i-shield" },
-  { href: "/kahramanlar?role=support", label: "Destek", icon: "i-heart" },
+  { href: "/kesfet", label: "Gündem (Keşfet)", icon: "i-news" },
+  { href: "/kategori/mac", label: "Maç Haberleri", icon: "i-ball" },
+  { href: "/kategori/transfer", label: "Transfer", icon: "i-swaps" },
+  { href: "/kategori/gundem", label: "Gündem", icon: "i-star" },
+  { href: "/kategori/u19", label: "U19", icon: "i-bolt" },
+  { href: "/kadro", label: "Kadro & Yönetim", icon: "i-shield" },
   { href: "/reels", label: "Reels", icon: "i-play" },
-  { href: "/esyalar", label: "Eşyalar", icon: "i-grid" },
-  { href: "/sohbet", label: "Sohbet", icon: "i-chat" },
   { href: "/profil", label: "Profil", icon: "i-user" }
 ];
 
@@ -26,7 +23,7 @@ const CORPORATE_LINKS = [
   { href: "/kullanim-sartlari", label: "Kullanım Şartları", icon: "i-type" }
 ];
 
-const HIDDEN_ROUTES = new Set(["/kayitli", "/sohbet"]);
+const HIDDEN_ROUTES = new Set(["/kayitli"]);
 
 export default function Footer() {
   const pathname = usePathname();
@@ -41,7 +38,7 @@ export default function Footer() {
             Forza<span className="brand-x">X</span>
           </Link>
           <p>
-            Mobile Legends kahraman rehberleri: yetenekler, emblemler ve counterlar tek yerde.
+            Galatasaray A takımı ve U19 futbol haberleri; kadro, teknik heyet ve yönetim tek yerde.
             Haberler, kaynak bağlantılarıyla birlikte yayımlanır.
           </p>
         </div>

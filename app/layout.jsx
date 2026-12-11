@@ -15,9 +15,9 @@ import { OG_IMAGE, RSS_ALTERNATE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SITE_VE
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "ForzaX – Mobile Legends Rehberi", template: "%s · ForzaX" },
+  title: { default: "ForzaX – Galatasaray Haberleri", template: "%s · ForzaX" },
   description: SITE_DESCRIPTION,
-  keywords: ["Mobile Legends", "MLBB kahramanlar", "kahraman rehberi", "emblemler", "runeler", "counterlar", "yetenekler"],
+  keywords: ["Galatasaray", "Galatasaray haberleri", "Okan Buruk", "Osimhen", "U19", "Süper Lig", "transfer"],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
@@ -34,13 +34,13 @@ export const metadata = {
     locale: "tr_TR",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "ForzaX – Mobile Legends Rehberi",
+    title: "ForzaX – Galatasaray Haberleri",
     description: SITE_DESCRIPTION,
     images: [OG_IMAGE]
   },
   twitter: {
     card: "summary_large_image",
-    title: "ForzaX – Mobile Legends Rehberi",
+    title: "ForzaX – Galatasaray Haberleri",
     description: SITE_DESCRIPTION,
     images: [OG_IMAGE.url]
   },
@@ -85,7 +85,7 @@ const structuredData = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
-      name: "ForzaX – Mobile Legends Rehberi",
+      name: "ForzaX – Galatasaray Haberleri",
       alternateName: ["ForzaX", "@forzagundem"],
       inLanguage: "tr-TR",
       publisher: { "@id": `${SITE_URL}/#publisher` },

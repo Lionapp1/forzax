@@ -1,21 +1,20 @@
 import ProfileClient from "../../components/ProfileClient";
-import { HEROES } from "../../lib/heroes";
-import { ITEMS } from "../../lib/items";
+import { PLAYERS, playerSlug } from "../../lib/team";
 
 export const metadata = {
   title: "Profil",
-  description: "ForzaX profilin: favori kahramanın, beğenilerin, kaydedilenler ve uygulama ayarları.",
+  description: "ForzaX profilin: favori futbolcun, beğenilerin, kaydedilenler ve uygulama ayarları.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/profil" }
 };
 
 export default function ProfilePage() {
-  const heroesLite = HEROES.map(h => ({
-    slug: h.slug,
-    name: h.name,
-    image: h.image || null,
-    gradient: h.gradient,
-    strength: h.strengths?.[0] || ""
+  const playersLite = PLAYERS.map(p => ({
+    slug: playerSlug(p.name),
+    name: p.name,
+    photo: p.photo || null,
+    pos: p.pos,
+    nat: p.nat
   }));
-  return <ProfileClient heroesLite={heroesLite} heroCount={HEROES.length} itemsCount={ITEMS.length} />;
+  return <ProfileClient playersLite={playersLite} playerCount={PLAYERS.length} />;
 }

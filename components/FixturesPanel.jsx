@@ -1,10 +1,9 @@
 import Icon from "./Icon";
 
 const FIX = [
+  ["12", "Ara", "Eyüpspor – Galatasaray", "Süper Lig · 15. hafta · 19.00"],
   ["23", "Ara", "Muş Spor – Galatasaray", "Ziraat Türkiye Kupası · 5. eleme turu"],
   ["4", "Oca", "Galatasaray – Konyaspor", "Süper Kupa · Yarı final"],
-  ["19", "Oca", "Galatasaray – Feyenoord", "Şampiyonlar Ligi"],
-  ["27", "Oca", "Paris SG – Galatasaray", "Şampiyonlar Ligi · Lig aşaması, son hafta"]
 ];
 
 export default function FixturesPanel() {

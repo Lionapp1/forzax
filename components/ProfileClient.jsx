@@ -21,7 +21,7 @@ function Switch({ checked, onChange, label }) {
   );
 }
 
-export default function ProfileClient({ heroesLite = [], heroCount = 0, itemsCount = 0 }) {
+export default function ProfileClient({ playersLite = [], playerCount = 0 }) {
   const app = useApp();
   const [name, setName] = useState("ForzaX Oyuncusu");
   const [favHero, setFavHero] = useState("");
@@ -37,7 +37,7 @@ export default function ProfileClient({ heroesLite = [], heroCount = 0, itemsCou
     } catch (_) {}
   }, []);
 
-  const fav = useMemo(() => heroesLite.find(h => h.slug === favHero) || null, [favHero, heroesLite]);
+  const fav = useMemo(() => playersLite.find(h => h.slug === favHero) || null, [favHero, playersLite]);
   const savedNews = app.bookmarks.filter(id => !id.startsWith("hero:")).length;
   const savedHeroes = app.bookmarks.filter(id => id.startsWith("hero:")).length;
 
@@ -49,7 +49,7 @@ export default function ProfileClient({ heroesLite = [], heroCount = 0, itemsCou
   function saveFav(slug) {
     setFavHero(slug);
     setProfile({ favHero: slug });
-    app.toast(slug ? "Favori kahraman güncellendi" : "Favori kahraman kaldırıldı");
+    app.toast(slug ? "Favori futbolcu güncellendi" : "Favori futbolcu kaldırıldı");
   }
 
   function resetAll() {
@@ -60,10 +60,9 @@ export default function ProfileClient({ heroesLite = [], heroCount = 0, itemsCou
   }
 
   const menuLinks = [
-    ["/esyalar", "Eşyalar", "i-grid", `${itemsCount} eşya, pasifleriyle`],
-    ["/kahramanlar#emblemler", "Emblemler", "i-star", "7 emblem seti"],
-    ["/reels", "Reels", "i-play", "Kahraman tanıtım videoları"],
-    ["/sohbet", "Yapay zekâ sohbeti", "i-chat", "Asistana sor"],
+    ["/kesfet", "Gündem (Keşfet)", "i-news", "Maç, transfer, U19 ve gündem"],
+    ["/kadro", "Kadro & Yönetim", "i-shield", "Oyuncular, Okan Buruk ve başkan"],
+    ["/reels", "Reels", "i-play", "Marşlar, maç özetleri"],
     ["/kayitli", "Kaydedilenler", "i-bookmark", `${app.bookmarks.length} kayıt`]
   ];
 
@@ -89,15 +88,15 @@ export default function ProfileClient({ heroesLite = [], heroCount = 0, itemsCou
         </div>
         <div className="profile-stats">
           <span><b>{likes}</b><small>Beğeni</small></span>
-          <span><b>{savedHeroes}</b><small>Kayıtlı kahraman</small></span>
+          <span><b>{savedHeroes}</b><small>Kayıtlı futbolcu</small></span>
           <span><b>{savedNews}</b><small>Kayıtlı haber</small></span>
-          <span><b>{heroCount}</b><small>Kahraman</small></span>
+          <span><b>{playerCount}</b><small>Futbolcu</small></span>
         </div>
       </section>
 
       <section className="panel profile-section" aria-labelledby="fav-title">
-        <div className="ph" id="fav-title"><Icon name="i-heart" /> Favori kahramanım</div>
-        <label className="profile-label" htmlFor="fav-hero">Seçtiğin kahraman profilinde görünür</label>
+        <div className="ph" id="fav-title"><Icon name="i-heart" /> Favori futbolcum</div>
+        <label className="profile-label" htmlFor="fav-hero">Seçtiğin futbolcu profilinde görünür</label>
         <select
           id="fav-hero"
           className="profile-select"
@@ -105,16 +104,16 @@ export default function ProfileClient({ heroesLite = [], heroCount = 0, itemsCou
           onChange={e => saveFav(e.target.value)}
         >
           <option value="">Henüz seçilmedi</option>
-          {heroesLite.map(h => <option key={h.slug} value={h.slug}>{h.name}</option>)}
+          {playersLite.map(h => <option key={h.slug} value={h.slug}>{h.name} — {h.pos}</option>)}
         </select>
         {fav && (
-          <Link className="fav-card" href={`/kahraman/${fav.slug}`}>
-            <span className="fav-img" style={{ background: fav.gradient }}>
-              {fav.image && <img src={fav.image} alt="" loading="lazy" />}
+          <Link className="fav-card" href="/kadro">
+            <span className="fav-img" >
+              {fav.photo && <img src={fav.photo} alt="" loading="lazy" />}
             </span>
             <span className="fav-text">
               <b>{fav.name}</b>
-              <small>{fav.strength}</small>
+              <small>{fav.pos} · {fav.nat}</small>
             </span>
             <Icon name="i-chevron" />
           </Link>

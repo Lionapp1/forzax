@@ -777,3 +777,44 @@ mark{background:var(--gold-soft);color:var(--text);border-radius:3px;padding:0 2
 .profile-menu-row small{color:var(--text-2);font-size:12.5px}
 .profile-menu-row .ic:last-child{color:var(--text-3)}
 .kesfet-shortcuts{margin-bottom:12px}
+
+/* ---------- Galatasaray: kadro, yönetim, kişiler ---------- */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.club-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.club-hero-card{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px;color:var(--text);box-shadow:var(--shadow)}
+.club-hero-photo{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;overflow:hidden;flex:none;border:2px solid var(--border-2)}
+.club-hero-photo img{width:100%;height:100%;object-fit:cover}
+.club-hero-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.club-hero-text small{font-size:12px;color:var(--text-2);font-weight:700}
+.club-hero-text b{font-size:17px}
+.feed-kadro{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
+.person-row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.person-row::-webkit-scrollbar{display:none}
+.person-card{display:flex;flex-direction:column;align-items:center;gap:4px;width:92px;flex:none;text-align:center;color:var(--text)}
+.person-photo{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:22px;overflow:hidden;border:2px solid var(--border-2)}
+.person-photo img{width:100%;height:100%;object-fit:cover}
+.person-name{font-size:13px;font-weight:700;line-height:1.25}
+.person-card small{font-size:11.5px;color:var(--text-2);line-height:1.25}
+.squad-hero{background:linear-gradient(130deg,var(--brand),#7d0d14);color:#fff;border-radius:22px;padding:26px 20px;margin-bottom:20px}
+.squad-hero h1{margin:8px 0 6px;font-size:28px}
+.squad-hero p{opacity:.92;max-width:560px;margin:0 0 14px}
+.squad-hero .tag{background:rgba(255,255,255,.18);color:#fff}
+.player-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:8px}
+@media (min-width:768px){.player-grid{grid-template-columns:repeat(4,1fr)}}
+.player-card{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 10px 12px;text-align:center;box-shadow:var(--shadow)}
+.player-photo{position:relative;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--surface-2);color:var(--brand);font-weight:800;font-size:26px;overflow:hidden;border:2px solid var(--border-2);margin-bottom:6px}
+.player-photo img{width:100%;height:100%;object-fit:cover}
+.player-no{position:absolute;right:4px;bottom:4px;background:var(--brand);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px}
+.player-name{font-weight:700;font-size:15px;line-height:1.25}
+.player-card small{color:var(--text-2);font-size:12.5px}
+.player-note{font-style:normal;font-size:11.5px;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:999px;padding:2px 9px;margin-top:4px}
+.staff-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.person-wide{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 14px}
+.person-wide.big{padding:14px}
+.person-wide-photo{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:800;overflow:hidden;flex:none;border:2px solid var(--border-2)}
+.person-wide.big .person-wide-photo{width:68px;height:68px;font-size:20px}
+.person-wide-photo img{width:100%;height:100%;object-fit:cover}
+.person-wide-text{display:flex;flex-direction:column;line-height:1.3}
+.person-wide-text b{font-size:15.5px}
+.person-wide-text small{color:var(--text-2);font-size:13px}
+.reels-filter{margin-bottom:12px}

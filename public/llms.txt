@@ -1,7 +1,7 @@
 # ForzaX
 
-> Mobile Legends kahraman rehberi: 132 kahraman; yetenekleri, emblemleri, önerilen eşya dizilimleri (build), güçlü ve zayıf yönleri ile counterları tek yerde.
+> Galatasaray A takımı ve U19 futbol haberleri; kadro, teknik heyet, yönetim ve maç gündemi tek yerde, reklamsız ve okuması kolay bir arayüzle.
 
-ForzaX, Mobile Legends: Bang Bang oyuncuları için Türkçe bir rehberdir. Ana sayfada öne çıkan kahramanlar ve gönderiler, Kahramanlar sayfasında rol filtreleri ve arama, Eşyalar sayfasında 114 eşyanın Türkçe istatistik ve pasif açıklamaları, Reels bölümünde kahraman tanıtım videoları bulunur. Her kahraman sayfasında yeteneklerin Türkçe açıklamaları, önerilen emblem dizilimi, savaş büyüsü ve eşya buildi yer alır.
+ForzaX, Galatasaray futbol haberlerini resmi ve güvenilir kaynak bağlantılarıyla derler. Otomatik akış yalnızca A takımı ve U19 futbol haberlerini içerir; basketbol, voleybol, kadın futbolu ve kulüp/idari haberler dışlanır. Ana sayfada hikâyeler ve haber akışı, Keşfet'te kategoriler, Kadro sayfasında fotoğraflarıyla futbolcular, teknik direktör Okan Buruk ve Başkan Dursun Özbek yönetimindeki yönetim kurulu, Reels'te marşlar ve maç özetleri bulunur.
 
-Bölümler: / (ana sayfa), /kahramanlar, /kahraman/[slug], /esyalar, /reels
+Bölümler: / (gündem), /kesfet, /kadro, /kategori/[kategori], /haber/[id], /reels, /profil

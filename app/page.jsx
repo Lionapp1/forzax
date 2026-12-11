@@ -1,16 +1,18 @@
+import { Fragment } from "react";
 import Link from "next/link";
-import { HEROES, ROLES, EMBLEMS } from "../lib/heroes";
+import { ALL, toStoryArticle } from "../lib/news";
+import { PLAYERS, STAFF, MANAGEMENT } from "../lib/team";
 import { REELS } from "../lib/reels";
-import HeroCard from "../components/HeroCard";
-import StoryRow from "../components/StoryRow";
-import Composer from "../components/Composer";
-import FeedPost from "../components/FeedPost";
+import FixturesPanel from "../components/FixturesPanel";
+import Stories from "../components/Stories";
+import PostCard from "../components/PostCard";
 import Icon from "../components/Icon";
-import { RSS_ALTERNATE, SITE_DESCRIPTION } from "../lib/site";
+import { RSS_ALTERNATE } from "../lib/site";
 
 export const metadata = {
-  title: { absolute: "ForzaX – Mobile Legends Rehberi" },
-  description: SITE_DESCRIPTION,
+  title: { absolute: "ForzaX – Galatasaray Haberleri" },
+  description:
+    "Galatasaray A takımı ve U19 futbol haberleri; kadro, teknik heyet, yönetim, maçlar ve Reels videolarıyla.",
   alternates: {
     canonical: "/",
     languages: { "tr-TR": "/", "x-default": "/" },
@@ -18,84 +20,109 @@ export const metadata = {
   }
 };
 
-const ROLE_ICONS = {
-  marksman: "i-bolt",
-  mage: "i-star",
-  assassin: "i-swaps",
-  fighter: "i-ball",
-  tank: "i-shield",
-  support: "i-heart"
-};
-
-function pickHero(slug) {
-  return HEROES.find(h => h.slug === slug) || HEROES[0];
+function PersonCard({ photo, name, sub, href }) {
+  const inner = (
+    <>
+      <span className="person-photo" aria-hidden="true">
+        {photo ? <img src={photo} alt="" loading="lazy" /> : name.charAt(0)}
+      </span>
+      <span className="person-name">{name}</span>
+      <small>{sub}</small>
+    </>
+  );
+  return href ? (
+    <Link className="person-card" href={href}>{inner}</Link>
+  ) : (
+    <div className="person-card">{inner}</div>
+  );
 }
 
 export default function HomePage() {
-  const storyHeroes = ["granger", "layla", "fanny", "gusion", "tigreal", "kagura", "hayabusa", "miya"].map(pickHero);
-  const feed = ["granger", "layla", "fanny", "gusion", "tigreal", "kagura"].map(pickHero);
-  const popular = HEROES.slice(0, 6);
+  const feed = [...ALL].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 8);
+  const stars = PLAYERS.filter(p => [45, 53, 10, 20, 34, 1, 23, 42].includes(p.no));
+  const okan = STAFF[0];
+  const president = MANAGEMENT[0];
 
   return (
     <>
-      <StoryRow heroes={storyHeroes} />
-      <Composer />
+      <Stories articles={ALL.map(toStoryArticle)} />
 
-      <div className="feed-list">
-        {feed.slice(0, 2).map(hero => <FeedPost key={hero.slug} hero={hero} />)}
+      <section className="club-strip" aria-labelledby="club-strip-title">
+        <h2 id="club-strip-title" className="sr-only">Teknik direktör ve başkan</h2>
+        <Link className="club-hero-card" href="/kadro#teknik-heyet">
+          <span className="club-hero-photo">
+            {okan.photo ? <img src={okan.photo} alt="" loading="lazy" /> : "OB"}
+          </span>
+          <span className="club-hero-text">
+            <small>Teknik Direktör</small>
+            <b>Okan Buruk</b>
+          </span>
+        </Link>
+        <Link className="club-hero-card" href="/kadro#yonetim">
+          <span className="club-hero-photo">
+            {president.photo ? <img src={president.photo} alt="" loading="lazy" /> : "DÖ"}
+          </span>
+          <span className="club-hero-text">
+            <small>Başkan</small>
+            <b>Dursun Özbek</b>
+          </span>
+        </Link>
+      </section>
 
-        <section className="feed-reels" aria-labelledby="feed-reels-title">
-          <div className="section-h compact">
-            <h2 id="feed-reels-title"><Icon name="i-play" small /> Reels’te öne çıkanlar</h2>
-            <Link className="link" href="/reels">Tümü<Icon name="i-chevron" small /></Link>
-          </div>
-          <div className="reel-strip">
-            {REELS.slice(0, 4).map(video => (
-              <Link key={video.id} className="reel-mini" href={`/reels?v=${video.id}`} aria-label={`${video.title} videosunu aç`}>
-                <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" />
-                <span className="reel-mini-play" aria-hidden="true"><Icon name="i-play" /></span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {feed.slice(2).map(hero => <FeedPost key={hero.slug} hero={hero} />)}
-      </div>
-
-      <div className="section-h">
-        <h2><Icon name="i-grid" small /> Rollere göre keşfet</h2>
-        <Link className="link" href="/kahramanlar">Tümü<Icon name="i-chevron" small /></Link>
-      </div>
-      <div className="exploreg">
-        {ROLES.map(role => (
-          <Link className="exitem" key={role.id} href={`/kahramanlar?role=${role.id}`}>
-            <span className="ico"><Icon name={ROLE_ICONS[role.id]} /></span>
-            <b>{role.label}</b>
-          </Link>
+      <div className="social-feed">
+        {feed.map((article, index) => (
+          <Fragment key={article.id}>
+            {index === 3 && <FixturesPanel />}
+            {index === 5 && (
+              <section className="feed-kadro" aria-labelledby="feed-kadro-title">
+                <div className="section-h compact">
+                  <h2 id="feed-kadro-title"><Icon name="i-shield" small /> Takımımızın yıldızları</h2>
+                  <Link className="link" href="/kadro">Tam kadro<Icon name="i-chevron" small /></Link>
+                </div>
+                <div className="person-row">
+                  {stars.map(p => (
+                    <PersonCard
+                      key={p.no}
+                      photo={p.photo}
+                      name={p.name}
+                      sub={`#${p.no} · ${p.pos}`}
+                      href="/kadro"
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
+            <PostCard article={article} first={index === 0} />
+          </Fragment>
         ))}
       </div>
 
-      <div className="section-h">
-        <h2><Icon name="i-star" small /> Popüler kahramanlar</h2>
-        <Link className="link" href="/kahramanlar">Tüm kahramanlar<Icon name="i-chevron" small /></Link>
-      </div>
-      <div className="hero-grid">
-        {popular.map(hero => <HeroCard key={hero.slug} hero={hero} />)}
-      </div>
+      <section aria-labelledby="home-reels-title">
+        <div className="section-h">
+          <h2 id="home-reels-title"><Icon name="i-play" small /> Reels: marşlar ve özetler</h2>
+          <Link className="link" href="/reels">Tümü<Icon name="i-chevron" small /></Link>
+        </div>
+        <div className="reel-strip">
+          {REELS.slice(0, 6).map(video => (
+            <Link key={video.id} className="reel-mini" href={`/reels?v=${video.id}`} aria-label={`${video.title} videosunu aç`}>
+              <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" />
+              <span className="reel-mini-play" aria-hidden="true"><Icon name="i-play" /></span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
-      <div className="section-h">
-        <h2><Icon name="i-star" small /> Emblemler</h2>
-        <Link className="link" href="/kahramanlar#emblemler">Tümü<Icon name="i-chevron" small /></Link>
-      </div>
-      <div className="emblem-grid">
-        {EMBLEMS.slice(0, 3).map(emblem => (
-          <article className="panel emblem-card" key={emblem.id}>
-            <div className="ph"><Icon name="i-star" /> {emblem.name}</div>
-            <p>{emblem.desc}</p>
-            <p className="emblem-talent"><b>{emblem.talent}</b> — {emblem.talentDesc}</p>
-          </article>
-        ))}
-      </div>
+      <section aria-labelledby="home-mgmt-title">
+        <div className="section-h">
+          <h2 id="home-mgmt-title"><Icon name="i-user" small /> Yönetim</h2>
+          <Link className="link" href="/kadro#yonetim">Tümü<Icon name="i-chevron" small /></Link>
+        </div>
+        <div className="person-row">
+          {MANAGEMENT.map(m => (
+            <PersonCard key={m.name} photo={m.photo} name={m.name} sub={m.role} href="/kadro#yonetim" />
+          ))}
+        </div>
+      </section>
     </>
   );
 }

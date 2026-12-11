@@ -1,12 +1,11 @@
-import { REELS } from "../../lib/reels";
-import VideoReels from "../../components/VideoReels";
+import ReelsClient from "../../components/ReelsClient";
 
 export const metadata = {
   title: "Reels",
-  description: "ForzaX Reels: Galatasaray videolarını dikey akışta kaydırarak izleyin.",
+  description: "ForzaX Reels: Galatasaray marşları, maç özetleri ve gündem videoları dikey akışta.",
   alternates: { canonical: "/reels" }
 };
 
 export default function ReelsPage() {
-  return <VideoReels videos={REELS} />;
+  return <ReelsClient />;
 }

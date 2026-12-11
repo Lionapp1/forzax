@@ -5,11 +5,10 @@ import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 import ArticleBack from "./ArticleBack";
 
-const NAV = [["/", "Ana Sayfa"], ["/kahramanlar", "Keşfet"], ["/sohbet", "Sohbet"], ["/reels", "Reels"], ["/kahramanlar#emblemler", "Emblemler"], ["/esyalar", "Eşyalar"], ["/profil", "Profil"]];
+const NAV = [["/", "Ana Sayfa"], ["/kesfet", "Keşfet"], ["/kadro", "Kadro"], ["/reels", "Reels"], ["/kategori/transfer", "Transfer"], ["/kategori/u19", "U19"], ["/profil", "Profil"]];
 const PAGE_TITLES = {
-  "/kahramanlar": "Keşfet",
-  "/esyalar": "Eşyalar",
-  "/sohbet": "Sohbet",
+  "/kesfet": "Keşfet",
+  "/kadro": "Kadro & Yönetim",
   "/profil": "Profil",
   "/reels": "Reels"
 };
@@ -22,7 +21,7 @@ export default function TopBar() {
   try { articleId = decodeURIComponent(rawArticleId); } catch (_) { articleId = rawArticleId; }
   const isArticle = Boolean(articleId);
   const pageTitle = PAGE_TITLES[rawPath] || "";
-  const showSearch = !isArticle && !rawPath.startsWith("/kahraman");
+  const showSearch = !isArticle && !rawPath.startsWith("/arama");
   const active = isArticle ? "/" : rawPath;
 
   if (rawPath === "/reels") return null;
@@ -48,7 +47,7 @@ export default function TopBar() {
         )}
         <div className="grow" />
         {showSearch && (
-          <Link className="iconbtn top-only" href="/kahramanlar" aria-label="Kahraman ara">
+          <Link className="iconbtn top-only" href="/arama" aria-label="Haber ara">
             <Icon name="i-search" />
           </Link>
         )}

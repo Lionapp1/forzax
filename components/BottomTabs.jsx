@@ -6,18 +6,18 @@ import Icon from "./Icon";
 
 const TABS = [
   ["/", "Ana Sayfa", "i-home", false],
-  ["/kahramanlar", "Keşfet", "i-search", false],
-  ["/sohbet", "Sohbet", "i-chat", true],
+  ["/kesfet", "Keşfet", "i-search", false],
+  ["/kadro", "Kadro", "i-shield", true],
   ["/reels", "Reels", "i-play", false],
   ["/profil", "Profil", "i-user", false]
 ];
 
 export default function BottomTabs() {
   const path = usePathname() || "/";
-  const active = path.startsWith("/haber/")
-    ? "/"
-    : path.startsWith("/kahraman")
-      ? "/kahramanlar"
+  const active = path.startsWith("/haber/") || path.startsWith("/kategori/")
+    ? "/kesfet"
+    : path.startsWith("/arama")
+      ? "/kesfet"
       : path.startsWith("/profil") || path.startsWith("/kayitli")
         ? "/profil"
         : path;
@@ -28,7 +28,7 @@ export default function BottomTabs() {
           key={href}
           className={(active === href ? "on" : "") + (center ? " tab-center" : "")}
           href={href}
-          prefetch={!center}
+          prefetch
         >
           <Icon name={icon} /> {label}
         </Link>
