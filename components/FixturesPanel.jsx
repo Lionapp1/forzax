@@ -1,20 +1,19 @@
+import Link from "next/link";
+import { UPCOMING } from "../lib/standings";
 import Icon from "./Icon";
-
-const FIX = [
-  ["12", "Ara", "Eyüpspor – Galatasaray", "Süper Lig · 15. hafta · 19.00"],
-  ["23", "Ara", "Muş Spor – Galatasaray", "Ziraat Türkiye Kupası · 5. eleme turu"],
-  ["4", "Oca", "Galatasaray – Konyaspor", "Süper Kupa · Yarı final"],
-];
 
 export default function FixturesPanel() {
   return (
     <section className="panel" aria-labelledby="fixtures-title">
-      <div className="ph" id="fixtures-title"><Icon name="i-cal" /> Yaklaşan karşılaşmalar</div>
+      <div className="ph" id="fixtures-title">
+        <Icon name="i-cal" /> Yaklaşan karşılaşmalar
+        <Link className="link" href="/fikstur">Fikstür & Puan Durumu<Icon name="i-chevron" small /></Link>
+      </div>
       <div className="fixt">
-        {FIX.map(f => (
-          <div className="frow" key={f[0] + f[2]}>
-            <div className="fdate"><b>{f[0]}</b><span>{f[1]}</span></div>
-            <div className="who">{f[2]}<small>{f[3]}</small></div>
+        {UPCOMING.map(m => (
+          <div className="frow" key={m.who}>
+            <div className="fdate"><b>{m.gun}</b><span>{m.ay}</span></div>
+            <div className="who">{m.who}<small>{m.note}</small></div>
           </div>
         ))}
       </div>

@@ -1015,3 +1015,39 @@ html:has(.reels-feed){background:#000}
 .toast{pointer-events:none}
 .update-pill{pointer-events:none}
 .update-pill button{pointer-events:auto}
+
+/* ---------- Fikstur & puan durumu ---------- */
+.fixt-list{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.fixt-row{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.fixt-row .fdate{flex:none;width:52px;text-align:center;background:var(--brand-soft);border-radius:12px;padding:8px 4px;color:var(--brand)}
+.fixt-row .fdate b{display:block;font-size:19px;line-height:1.1}
+.fixt-row .fdate small{font-size:11px;font-weight:700;text-transform:uppercase}
+.fixt-row .who{flex:1;min-width:0;font-weight:700;font-size:15.5px;line-height:1.3}
+.fixt-row .who small{display:block;font-weight:500;color:var(--text-2);font-size:12.5px}
+.fixt-row .score{font-size:17px;color:var(--brand);font-variant-numeric:tabular-nums;flex:none}
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:12px}
+table.standings{width:100%;border-collapse:collapse;font-size:14px}
+table.standings th{background:var(--surface-2);color:var(--text-2);font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;padding:10px 8px;text-align:center}
+table.standings th:nth-child(2){text-align:left}
+table.standings td{padding:10px 8px;text-align:center;border-top:1px solid var(--border);color:var(--text-2);font-variant-numeric:tabular-nums}
+table.standings td.team-name{text-align:left;font-weight:600;color:var(--text)}
+table.standings td.pos{font-weight:800;color:var(--text)}
+table.standings td.pts{font-weight:800;color:var(--text)}
+table.standings tr.gs-row{background:var(--brand-soft)}
+table.standings tr.gs-row td.team-name{color:var(--brand);font-weight:800}
+table.standings tr.zone-cl td:first-child{box-shadow:inset 4px 0 0 var(--brand)}
+table.standings tr.zone-clq td:first-child{box-shadow:inset 4px 0 0 #e07b24}
+table.standings tr.zone-el td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
+table.standings tr.zone-uecl td:first-child{box-shadow:inset 4px 0 0 #3d8b5f}
+table.standings tr.zone-rel td:first-child{box-shadow:inset 4px 0 0 #8a8f98}
+.table-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--text-2);margin-bottom:22px}
+.table-legend .lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lg.cl{background:var(--brand)} .lg.clq{background:#e07b24} .lg.el{background:var(--gold)} .lg.uecl{background:#3d8b5f} .lg.rel{background:#8a8f98}
+.scorer-list{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.scorer-row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
+.scorer-row.gs{border-color:var(--brand);background:var(--brand-soft)}
+.scorer-pos{width:30px;height:30px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-weight:800;flex:none}
+.scorer-row.gs .scorer-pos{background:var(--brand);color:#fff}
+.scorer-name{flex:1;font-weight:700;line-height:1.3}
+.scorer-name small{display:block;color:var(--text-2);font-weight:500;font-size:12.5px}
+.scorer-row b{color:var(--brand)}

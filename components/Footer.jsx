@@ -13,7 +13,7 @@ const EXPLORE_LINKS = [
   { href: "/kategori/u19", label: "U19", icon: "i-bolt" },
   { href: "/kadro", label: "Kadro & Yönetim", icon: "i-shield" },
   { href: "/ayarlar", label: "Ayarlar", icon: "i-settings" },
-  { href: "/duvar-kagitlari", label: "Duvar Kağıtları", icon: "i-image" }
+  { href: "/fikstur", label: "Fikstür & Puan Durumu", icon: "i-cal" }
 ];
 
 const CORPORATE_LINKS = [

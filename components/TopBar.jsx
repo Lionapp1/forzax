@@ -10,7 +10,7 @@ const PAGE_TITLES = {
   "/kesfet": "Keşfet",
   "/kadro": "Kadro & Yönetim",
   "/ayarlar": "Ayarlar",
-  "/duvar-kagitlari": "Duvar Kağıtları"
+  "/fikstur": "Fikstür & Puan Durumu"
 };
 
 export default function TopBar() {

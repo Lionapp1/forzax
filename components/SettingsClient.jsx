@@ -65,7 +65,7 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
   const menuLinks = [
     ["/kesfet", "Gündem (Keşfet)", "i-news", "Maç, transfer, U19 ve gündem"],
     ["/kadro", "Kadro & Yönetim", "i-shield", "Oyuncular, Okan Buruk ve başkan"],
-    ["/duvar-kagitlari", "Duvar Kağıtları", "i-image", "Telefon ve masaüstü için yüksek çözünürlük"],
+    ["/fikstur", "Fikstür & Puan Durumu", "i-cal", "Maçlar, sonuçlar ve lig tablosu"],
     ["/kayitli", "Kaydedilenler", "i-bookmark", `${app.bookmarks.length} kayıt`],
     ["/hakkimizda", "Hakkımızda", "i-star", "ForzaX nedir?"],
     ["/gizlilik-politikasi", "Gizlilik ve KVKK", "i-shield", "Verilerin bu cihazda kalır"]

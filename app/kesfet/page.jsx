@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CATS } from "../../lib/articles";
 import { ALL } from "../../lib/news";
 import { PLAYERS } from "../../lib/team";
-import { WALLPAPERS, thumbOf } from "../../lib/wallpapers";
+import { STANDINGS } from "../../lib/standings";
 import Icon from "../../components/Icon";
 import { Chips, Cover } from "../../components/ArticleBits";
 import NewsRow from "../../components/NewsRow";
@@ -54,9 +54,9 @@ export default function ExplorePage() {
           <span className="ico"><Icon name="i-shield" /></span>
           <b>Kadro</b>
         </Link>
-        <Link className="exitem" href="/duvar-kagitlari">
-          <span className="ico"><Icon name="i-image" /></span>
-          <b>Duvar Kağıtları</b>
+        <Link className="exitem" href="/fikstur">
+          <span className="ico"><Icon name="i-cal" /></span>
+          <b>Fikstür & Puan Durumu</b>
         </Link>
       </div>
 
@@ -78,18 +78,23 @@ export default function ExplorePage() {
         </div>
       </section>
 
-      <section aria-labelledby="explore-wp-title">
+      <section aria-labelledby="explore-table-title">
         <div className="section-h">
-          <h2 id="explore-wp-title"><Icon name="i-image" small /> Duvar kağıtları</h2>
-          <Link className="link" href="/duvar-kagitlari">Tümü<Icon name="i-chevron" small /></Link>
+          <h2 id="explore-table-title"><Icon name="i-chart" small /> Puan durumu</h2>
+          <Link className="link" href="/fikstur">Tam tablo<Icon name="i-chevron" small /></Link>
         </div>
-        <div className="wp-strip">
-          {WALLPAPERS.slice(0, 4).map(item => (
-            <Link key={item.file} className="wp-strip-item" href="/duvar-kagitlari" aria-label={`${item.label} duvar kağıtlarını gör`}>
-              <img src={thumbOf(item.url, 600)} alt="" loading="lazy" decoding="async" />
-              <span>{item.label}</span>
-            </Link>
-          ))}
+        <div className="table-wrap mini">
+          <table className="standings">
+            <tbody>
+              {STANDINGS.slice(0, 5).map(t => (
+                <tr key={t.team} className={t.team === "Galatasaray" ? "gs-row" : ""}>
+                  <td className="pos">{t.pos}</td>
+                  <td className="team-name">{t.team}</td>
+                  <td className="pts">{t.pts} puan</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
