@@ -34,6 +34,13 @@ export default async function HeroesPage({ searchParams }) {
         {role !== "all" && <input type="hidden" name="role" value={role} />}
         <button className="iconbtn" type="submit" aria-label="Ara"><Icon name="i-search" /></button>
       </form>
+      <div className="chiprow kesfet-shortcuts" aria-label="Hızlı bağlantılar">
+        <Link className="chip on" href="/kahramanlar"><Icon name="i-search" small /> Kahramanlar</Link>
+        <Link className="chip" href="/esyalar"><Icon name="i-grid" small /> Eşyalar</Link>
+        <Link className="chip" href="/kahramanlar#emblemler"><Icon name="i-star" small /> Emblemler</Link>
+        <Link className="chip" href="/sohbet"><Icon name="i-chat" small /> Asistana Sor</Link>
+        <Link className="chip" href="/reels"><Icon name="i-play" small /> Reels</Link>
+      </div>
       <div className="chiprow" aria-label="Roller">
         <Link className={"chip" + (role === "all" ? " on" : "")} href={hrefFor("all")}><Icon name="i-grid" small /> Tümü</Link>
         {ROLES.map(item => (
