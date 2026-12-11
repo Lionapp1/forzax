@@ -164,12 +164,17 @@ input,textarea,.art-body{-webkit-user-select:text;user-select:text}
 .reels-feed{height:calc(100dvh - env(safe-area-inset-top) - var(--tabs-h) - env(safe-area-inset-bottom));margin-top:env(safe-area-inset-top)}
 @media (min-width:768px){.reels-feed{height:calc(100dvh - env(safe-area-inset-top) - var(--tabs-h) - env(safe-area-inset-bottom));max-width:480px;margin-inline:auto;margin-top:env(safe-area-inset-top);border-radius:22px}}
 .reel-tap{position:absolute;inset:0;z-index:3;width:100%;height:100%;border:0;background:transparent;cursor:pointer}
-.reel-sound-indicator{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:4;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);color:#fff;pointer-events:none}
-.reel-sound-indicator .ic{width:20px;height:20px}
-.reel-progress{position:absolute;left:0;right:0;bottom:0;z-index:4;height:3px;background:rgba(255,255,255,.25)}
-.reel-progress span{display:block;height:100%;background:var(--brand);transform:scaleX(0);transform-origin:left center}
-.reel-slide.active .reel-progress span{animation:reelProgress linear both}
-@keyframes reelProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.reel-center-icon{position:absolute;top:50%;left:50%;z-index:4;width:72px;height:72px;transform:translate(-50%,-50%);border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;pointer-events:none;backdrop-filter:blur(4px)}
+.reel-center-icon .ic{width:30px;height:30px;margin-left:3px}
+.reel-sound-btn{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:6;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(6px)}
+.reel-sound-btn .ic{width:22px;height:22px}
+.reel-progress{position:absolute;left:0;right:0;bottom:0;z-index:6;height:24px;display:flex;align-items:center;padding:0 2px}
+.reel-progress input{width:100%;height:24px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.reel-progress input::-webkit-slider-runnable-track{height:3px;border-radius:999px;background:linear-gradient(to right,var(--brand) var(--p,0%),rgba(255,255,255,.35) var(--p,0%))}
+.reel-progress input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;margin-top:-5px;border-radius:50%;background:#fff;border:2px solid var(--brand)}
+.reel-progress input::-moz-range-track{height:3px;border-radius:999px;background:rgba(255,255,255,.35)}
+.reel-progress input::-moz-range-progress{height:3px;border-radius:999px;background:var(--brand)}
+.reel-progress input::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--brand)}
 
 /* ---------- cards ---------- */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s}
