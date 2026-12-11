@@ -1,7 +1,7 @@
 /* ForzaX service worker: temel sayfaları önbelleğe alır, çevrimdışı okumayı destekler.
-   Haber verisi her zaman ağdan gelir. Next.js rota verisi stale-while-revalidate
-   ile anında gösterilir ve arka planda tazelenir. */
-const CACHE = "forzax-pwa-v5";
+   Sayfa gezinmeleri her zaman önce ağdan gelir; önbellek yalnızca çevrimdışı yedeğidir.
+   Yeni sürüm çıktığında eski önbellekler activate adımında silinir ve sayfa yenilenir. */
+const CACHE = "forzax-pwa-v6";
 const CORE = [
   "/",
   "/manifest.webmanifest",
@@ -22,6 +22,10 @@ self.addEventListener("install", event => {
       .then(cache => Promise.allSettled(CORE.map(url => cache.add(url))))
       .then(() => self.skipWaiting())
   );
+});
+
+self.addEventListener("message", event => {
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", event => {

@@ -1,7 +1,7 @@
 {
-  "name": "ForzaX – Galatasaray Haberleri",
+  "name": "ForzaX – Mobile Legends Rehberi",
   "short_name": "ForzaX",
-  "description": "Galatasaray A takımı ve U19 futbol haberleri; çevrimdışı okuma desteğiyle.",
+  "description": "Mobile Legends kahraman rehberleri: yetenekler, emblemler, eşyalar ve counterlar.",
   "lang": "tr",
   "start_url": "/",
   "scope": "/",

@@ -5,9 +5,8 @@ import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 import ArticleBack from "./ArticleBack";
 
-const NAV = [["/", "Ana sayfa"], ["/kahramanlar", "Kahramanlar"], ["/reels", "Reels"], ["/kahramanlar#emblemler", "Emblemler"]];
+const NAV = [["/", "Ana sayfa"], ["/kahramanlar", "Kahramanlar"], ["/reels", "Reels"], ["/kahramanlar#emblemler", "Emblemler"], ["/esyalar", "Eşyalar"]];
 const PAGE_TITLES = {
-  "/ayarlar": "Okuma ayarları",
   "/kahramanlar": "Kahramanlar",
   "/esyalar": "Eşyalar",
   "/reels": "Reels"
@@ -22,7 +21,6 @@ export default function TopBar() {
   const isArticle = Boolean(articleId);
   const pageTitle = PAGE_TITLES[rawPath] || "";
   const showSearch = !isArticle && !rawPath.startsWith("/kahraman");
-  const showSettings = !isArticle && rawPath !== "/ayarlar";
   const active = isArticle ? "/" : rawPath;
 
   if (rawPath === "/reels") return null;
@@ -50,11 +48,6 @@ export default function TopBar() {
         {showSearch && (
           <Link className="iconbtn top-only" href="/kahramanlar" aria-label="Kahraman ara">
             <Icon name="i-search" />
-          </Link>
-        )}
-        {showSettings && (
-          <Link className="iconbtn top-only" href="/ayarlar" aria-label="Okuma ayarları">
-            <Icon name="i-settings" />
           </Link>
         )}
       </div>

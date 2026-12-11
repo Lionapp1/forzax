@@ -1,11 +1,5 @@
-import SettingsClient from "../../components/SettingsClient";
+import { permanentRedirect } from "next/navigation";
 
-export const metadata = {
-  title: "Okuma ayarları",
-  description: "Yazı boyutu, yazı tipi ve tema seçeneklerini düzenleyin.",
-  robots: { index: false, follow: true }
-};
-
-export default function SettingsPage() {
-  return <SettingsClient />;
+export default function SettingsRedirectPage() {
+  permanentRedirect("/kahramanlar");
 }

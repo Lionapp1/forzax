@@ -4,17 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 
-const TABS = [["/", "Ana sayfa", "i-home"], ["/kahramanlar", "Kahramanlar", "i-star"], ["/reels", "Reels", "i-play"], ["/ayarlar", "Ayarlar", "i-settings"]];
+const TABS = [["/", "Ana sayfa", "i-home"], ["/kahramanlar", "Kahramanlar", "i-star"], ["/reels", "Reels", "i-play"], ["/esyalar", "Eşyalar", "i-grid"]];
 
 export default function BottomTabs() {
   const path = usePathname() || "/";
   const active = path.startsWith("/haber/")
     ? "/"
-    : path === "/kayitli"
-      ? "/ayarlar"
-      : path.startsWith("/kahraman")
-        ? "/kahramanlar"
-        : path;
+    : path.startsWith("/kahraman")
+      ? "/kahramanlar"
+      : path;
   return (
     <nav className="tabs" aria-label="Alt menü">
       {TABS.map(([href, label, icon]) => (
