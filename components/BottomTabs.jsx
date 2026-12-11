@@ -9,7 +9,7 @@ const TABS = [
   ["/kesfet", "Keşfet", "i-search", false],
   ["/kadro", "Kadro", "i-shield", true],
   ["/reels", "Reels", "i-play", false],
-  ["/profil", "Profil", "i-user", false]
+  ["/ayarlar", "Ayarlar", "i-settings", false]
 ];
 
 export default function BottomTabs() {
@@ -18,8 +18,8 @@ export default function BottomTabs() {
     ? "/kesfet"
     : path.startsWith("/arama")
       ? "/kesfet"
-      : path.startsWith("/profil") || path.startsWith("/kayitli")
-        ? "/profil"
+      : path.startsWith("/ayarlar") || path.startsWith("/profil") || path.startsWith("/kayitli")
+        ? "/ayarlar"
         : path;
   return (
     <nav className="tabs" aria-label="Alt menü">

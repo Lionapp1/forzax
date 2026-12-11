@@ -14,6 +14,14 @@ export default function ReelsClient() {
 
   return (
     <>
+      <div className="reels-head">
+        <span className="chat-avatar" aria-hidden="true"><Icon name="i-play" /></span>
+        <div className="reels-head-text">
+          <b>Reels</b>
+          <span>Galatasaray marşları, maç özetleri ve gündem videoları</span>
+        </div>
+        <a className="iconbtn" href="/arama" aria-label="Haber ara"><Icon name="i-search" /></a>
+      </div>
       <div className="chiprow reels-filter" aria-label="Reels kategorileri">
         {REEL_KINDS.map(k => (
           <button

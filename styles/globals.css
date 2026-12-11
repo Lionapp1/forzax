@@ -818,3 +818,21 @@ mark{background:var(--gold-soft);color:var(--text);border-radius:3px;padding:0 2
 .person-wide-text b{font-size:15.5px}
 .person-wide-text small{color:var(--text-2);font-size:13px}
 .reels-filter{margin-bottom:12px}
+.settings-wrap{display:flex;flex-direction:column;gap:16px;max-width:680px;margin-inline:auto}
+.settings-card{padding:16px;display:flex;flex-direction:column;gap:12px}
+.settings-h{margin:0;font-size:17px;display:flex;align-items:center;gap:8px}
+.sample-text{margin:2px 0 4px;padding:12px 14px;background:var(--surface-2);border:1px dashed var(--border-2);border-radius:12px;color:var(--text-2);line-height:1.5}
+/* Reels: üst başlık + ilerletme çubuğu düzeltmeleri */
+.reels-head{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+.reels-head-text{display:flex;flex-direction:column;line-height:1.25;flex:1;min-width:0}
+.reels-head-text b{font-size:20px}
+.reels-head-text span{font-size:12.5px;color:var(--text-2)}
+.reel-progress{height:36px;padding:0 12px;gap:10px}
+.reel-progress input{flex:1;height:36px}
+.reel-progress input::-webkit-slider-runnable-track{height:4px}
+.reel-progress input::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6px}
+.reel-progress input::-moz-range-thumb{width:14px;height:14px}
+.reel-times{font-size:11.5px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8);min-width:92px;text-align:center;font-variant-numeric:tabular-nums;flex:none}
+.reels-feed{height:calc(100dvh - var(--topbar-h) - var(--tabs-h) - env(safe-area-inset-bottom) - 164px)}
+@media (max-width:767px){.reels-feed{height:calc(100dvh - var(--tabs-h) - env(safe-area-inset-bottom) - 164px);margin-top:0}}
+@media (min-width:768px){.reels-feed{height:calc(100dvh - var(--topbar-h) - 164px)}}

@@ -5,11 +5,11 @@ import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 import ArticleBack from "./ArticleBack";
 
-const NAV = [["/", "Ana Sayfa"], ["/kesfet", "Keşfet"], ["/kadro", "Kadro"], ["/reels", "Reels"], ["/kategori/transfer", "Transfer"], ["/kategori/u19", "U19"], ["/profil", "Profil"]];
+const NAV = [["/", "Ana Sayfa"], ["/kesfet", "Keşfet"], ["/kadro", "Kadro"], ["/reels", "Reels"], ["/kategori/transfer", "Transfer"], ["/kategori/u19", "U19"], ["/ayarlar", "Ayarlar"]];
 const PAGE_TITLES = {
   "/kesfet": "Keşfet",
   "/kadro": "Kadro & Yönetim",
-  "/profil": "Profil",
+  "/ayarlar": "Ayarlar",
   "/reels": "Reels"
 };
 

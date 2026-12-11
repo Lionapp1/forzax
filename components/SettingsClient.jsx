@@ -13,7 +13,7 @@ function Switch({ checked, onChange, label }) {
       role="switch"
       aria-checked={checked}
       aria-label={label}
-      className={"switch" + (checked ? " on" : "")}
+      className="switch"
       onClick={() => onChange(!checked)}
     >
       <span />
@@ -21,7 +21,11 @@ function Switch({ checked, onChange, label }) {
   );
 }
 
-export default function ProfileClient({ playersLite = [], playerCount = 0 }) {
+function SectionTitle({ icon, children }) {
+  return <h2 className="settings-h"><Icon name={icon} small /> {children}</h2>;
+}
+
+export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
   const app = useApp();
   const [name, setName] = useState("ForzaX Oyuncusu");
   const [favHero, setFavHero] = useState("");
@@ -39,7 +43,6 @@ export default function ProfileClient({ playersLite = [], playerCount = 0 }) {
 
   const fav = useMemo(() => playersLite.find(h => h.slug === favHero) || null, [favHero, playersLite]);
   const savedNews = app.bookmarks.filter(id => !id.startsWith("hero:")).length;
-  const savedHeroes = app.bookmarks.filter(id => id.startsWith("hero:")).length;
 
   function saveName(value) {
     setName(value);
@@ -63,14 +66,16 @@ export default function ProfileClient({ playersLite = [], playerCount = 0 }) {
     ["/kesfet", "Gündem (Keşfet)", "i-news", "Maç, transfer, U19 ve gündem"],
     ["/kadro", "Kadro & Yönetim", "i-shield", "Oyuncular, Okan Buruk ve başkan"],
     ["/reels", "Reels", "i-play", "Marşlar, maç özetleri"],
-    ["/kayitli", "Kaydedilenler", "i-bookmark", `${app.bookmarks.length} kayıt`]
+    ["/kayitli", "Kaydedilenler", "i-bookmark", `${app.bookmarks.length} kayıt`],
+    ["/hakkimizda", "Hakkımızda", "i-star", "ForzaX nedir?"],
+    ["/gizlilik-politikasi", "Gizlilik ve KVKK", "i-shield", "Verilerin bu cihazda kalır"]
   ];
 
   return (
-    <div className="profile-wrap">
-      <section className="profile-cover" aria-label="Profil">
-        <div className="profile-cover-art" aria-hidden="true" />
-        <div className="profile-main">
+    <div className="settings-wrap">
+      <section className="panel settings-card profile-head-card" aria-labelledby="account-title">
+        <SectionTitle icon="i-user">Hesabım</SectionTitle>
+        <div className="profile-main" style={{ marginTop: 0, padding: 0 }}>
           <span className="profile-avatar" aria-hidden="true">{name.charAt(0).toLocaleUpperCase("tr")}</span>
           <div className="profile-ids">
             <label className="profile-name-label" htmlFor="profile-name">Görünen ad</label>
@@ -86,19 +91,15 @@ export default function ProfileClient({ playersLite = [], playerCount = 0 }) {
             <span className="profile-handle">{profileHandle(name)} · ForzaX üyesi</span>
           </div>
         </div>
-        <div className="profile-stats">
+        <div className="profile-stats" style={{ padding: "14px 0 0" }}>
           <span><b>{likes}</b><small>Beğeni</small></span>
-          <span><b>{savedHeroes}</b><small>Kayıtlı futbolcu</small></span>
           <span><b>{savedNews}</b><small>Kayıtlı haber</small></span>
           <span><b>{playerCount}</b><small>Futbolcu</small></span>
         </div>
-      </section>
 
-      <section className="panel profile-section" aria-labelledby="fav-title">
-        <div className="ph" id="fav-title"><Icon name="i-heart" /> Favori futbolcum</div>
-        <label className="profile-label" htmlFor="fav-hero">Seçtiğin futbolcu profilinde görünür</label>
+        <label className="profile-label" htmlFor="fav-player">Favori futbolcum</label>
         <select
-          id="fav-hero"
+          id="fav-player"
           className="profile-select"
           value={favHero}
           onChange={e => saveFav(e.target.value)}
@@ -108,8 +109,8 @@ export default function ProfileClient({ playersLite = [], playerCount = 0 }) {
         </select>
         {fav && (
           <Link className="fav-card" href="/kadro">
-            <span className="fav-img" >
-              {fav.photo && <img src={fav.photo} alt="" loading="lazy" />}
+            <span className="fav-img">
+              {fav.photo ? <img src={fav.photo} alt="" loading="lazy" /> : fav.name.charAt(0)}
             </span>
             <span className="fav-text">
               <b>{fav.name}</b>
@@ -120,11 +121,11 @@ export default function ProfileClient({ playersLite = [], playerCount = 0 }) {
         )}
       </section>
 
-      <section className="panel profile-section" aria-labelledby="settings-title">
-        <div className="ph" id="settings-title"><Icon name="i-user" /> Ayarlar</div>
+      <section className="panel settings-card" aria-labelledby="appearance-title">
+        <SectionTitle icon="i-sun">Görünüm</SectionTitle>
 
-        <div className="setting-row">
-          <span><b>Tema</b><small>Açık, koyu veya sistem</small></span>
+        <div className="setting-row" style={{ borderTop: 0, paddingTop: 4 }}>
+          <span><b>Tema</b><small>Açık, koyu veya sistem ayarını takip et</small></span>
           <div className="segmented" role="group" aria-label="Tema">
             {[["system", "Sistem"], ["light", "Açık"], ["dark", "Koyu"]].map(([value, label]) => (
               <button
@@ -141,12 +142,12 @@ export default function ProfileClient({ playersLite = [], playerCount = 0 }) {
         </div>
 
         <div className="setting-row">
-          <span><b>Yazı tipi</b><small>Okuma alanında editoryal yazı tipi</small></span>
+          <span><b>Yazı tipi</b><small>Haber okuma alanında editoryal yazı tipi</small></span>
           <Switch checked={app.serif} onChange={app.setSerif} label="Editoryal yazı tipi" />
         </div>
 
         <div className="setting-row">
-          <span><b>Yazı boyutu</b><small>{app.fs}px</small></span>
+          <span><b>Yazı boyutu</b><small>{app.fs} piksel</small></span>
           <input
             className="setting-range"
             type="range"
@@ -158,19 +159,31 @@ export default function ProfileClient({ playersLite = [], playerCount = 0 }) {
             onChange={e => app.setFs(Number(e.target.value))}
           />
         </div>
+        <p className="sample-text" style={{ fontSize: app.fs }}>Örnek metin: Galatasaray, RAMS Park'ta taraftarıyla buluşuyor.</p>
+      </section>
 
-        <div className="setting-row">
-          <span><b>Bildirimler</b><small>Yeni içeriklerden haberdar et (yalnızca izin verirsen)</small></span>
+      <section className="panel settings-card" aria-labelledby="notif-title">
+        <SectionTitle icon="i-bolt">Bildirimler</SectionTitle>
+        <div className="setting-row" style={{ borderTop: 0, paddingTop: 4 }}>
+          <span><b>Yeni haber bildirimi</b><small>Yalnızca izin verirsen; tarayıcı ayarlarından her zaman kapatabilirsin</small></span>
           <Switch checked={app.notify} onChange={app.setNotify} label="Bildirimler" />
-        </div>
-
-        <div className="setting-row danger">
-          <span><b>Verilerimi sıfırla</b><small>Beğeniler, kayıtlar ve profil bu cihazdan silinir</small></span>
-          <button type="button" className="btn danger-btn" onClick={resetAll}>Sıfırla</button>
         </div>
       </section>
 
-      <nav className="panel profile-menu" aria-label="Profil bağlantıları">
+      <section className="panel settings-card" aria-labelledby="data-title">
+        <SectionTitle icon="i-bookmark">Verilerim</SectionTitle>
+        <div className="setting-row" style={{ borderTop: 0, paddingTop: 4 }}>
+          <span><b>Kaydedilenler</b><small>{app.bookmarks.length} içerik bu cihazda saklanıyor</small></span>
+          <Link className="link" href="/kayitli">Gör<Icon name="i-chevron" small /></Link>
+        </div>
+        <div className="setting-row danger">
+          <span><b>Verilerimi sıfırla</b><small>Beğeniler, kayıtlar ve profil bu cihazdan tamamen silinir</small></span>
+          <button type="button" className="danger-btn" onClick={resetAll}>Sıfırla</button>
+        </div>
+      </section>
+
+      <nav className="panel profile-menu settings-card" aria-label="Uygulama bağlantıları">
+        <SectionTitle icon="i-grid">Uygulama</SectionTitle>
         {menuLinks.map(([href, label, icon, note]) => (
           <Link key={href} href={href} className="profile-menu-row">
             <Icon name={icon} /> <span><b>{label}</b><small>{note}</small></span> <Icon name="i-chevron" />

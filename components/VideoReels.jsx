@@ -11,6 +11,7 @@ export default function VideoReels({ videos }) {
   const [playing, setPlaying] = useState(false);
   const [hasInfo, setHasInfo] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
   const frameRefs = useRef([]);
@@ -25,6 +26,7 @@ export default function VideoReels({ videos }) {
     setPlaying(false);
     setHasInfo(false);
     setProgress(0);
+    setCurrentTime(0);
     setDuration(videos[active]?.durationSec || 0);
     setUserPaused(false);
     scrubbingRef.current = false;
@@ -83,6 +85,7 @@ export default function VideoReels({ videos }) {
       if (typeof info.muted === "boolean") setSoundOn(!info.muted);
       if (typeof info.duration === "number" && info.duration > 0) setDuration(info.duration);
       if (!scrubbingRef.current && typeof info.currentTime === "number" && info.duration > 0) {
+        setCurrentTime(info.currentTime);
         setProgress(Math.min(1, Math.max(0, info.currentTime / info.duration)));
       }
     };
@@ -134,10 +137,18 @@ export default function VideoReels({ videos }) {
     setUserPaused(false);
   };
 
+  const fmt = sec => {
+    if (!Number.isFinite(sec) || sec < 0) sec = 0;
+    const m = Math.floor(sec / 60);
+    const s2 = Math.floor(sec % 60);
+    return `${m}:${String(s2).padStart(2, "0")}`;
+  };
+
   const seek = event => {
     const value = Number(event.target.value) / 1000;
     const total = duration || videos[active]?.durationSec || 0;
     setProgress(value);
+    setCurrentTime(value * total);
     if (total > 0) sendTo(active, "seekTo", [value * total, true]);
   };
 
@@ -207,6 +218,7 @@ export default function VideoReels({ videos }) {
                   <Icon name={soundOn ? "i-volume" : "i-volume-off"} />
                 </button>
                 <div className="reel-progress">
+                  <span className="reel-times">{fmt(currentTime)} / {fmt(duration || videos[active]?.durationSec || 0)}</span>
                   <input
                     type="range"
                     min="0"
