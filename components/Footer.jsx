@@ -24,7 +24,7 @@ const CORPORATE_LINKS = [
   { href: "/kullanim-sartlari", label: "Kullanım Şartları", icon: "i-type" }
 ];
 
-const HIDDEN_ROUTES = new Set(["/kayitli"]);
+const HIDDEN_ROUTES = new Set(["/kayitli", "/sohbet"]);
 
 export default function Footer() {
   const pathname = usePathname();

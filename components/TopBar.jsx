@@ -5,10 +5,11 @@ import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 import ArticleBack from "./ArticleBack";
 
-const NAV = [["/", "Ana sayfa"], ["/kahramanlar", "Kahramanlar"], ["/reels", "Reels"], ["/kahramanlar#emblemler", "Emblemler"], ["/esyalar", "Eşyalar"]];
+const NAV = [["/", "Ana sayfa"], ["/kahramanlar", "Kahramanlar"], ["/sohbet", "Sohbet"], ["/reels", "Reels"], ["/kahramanlar#emblemler", "Emblemler"], ["/esyalar", "Eşyalar"]];
 const PAGE_TITLES = {
   "/kahramanlar": "Kahramanlar",
   "/esyalar": "Eşyalar",
+  "/sohbet": "Sohbet",
   "/reels": "Reels"
 };
 
