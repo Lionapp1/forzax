@@ -61,21 +61,24 @@ export default function Providers({ children }) {
   }, [dark]);
 
   useEffect(() => {
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    if (!coarse) return;
-    // Basili tutma menuleri (baglanti/gorsel/metn uretu) her yerde kapali; yalnizca yazma alanlari haric
+    // Basili tutma/sag tik menuleri ve metin secimi her yerde kapali; yalnizca yazma alanlari haric
     const allowedSelector = "input, textarea, [contenteditable]";
     const preventContextMenu = event => {
       if (!event.target.closest?.(allowedSelector)) event.preventDefault();
     };
     const preventDrag = event => {
-      if (event.target.closest?.("img, a")) event.preventDefault();
+      if (!event.target.closest?.(allowedSelector)) event.preventDefault();
+    };
+    const preventSelect = event => {
+      if (!event.target.closest?.(allowedSelector)) event.preventDefault();
     };
     document.addEventListener("contextmenu", preventContextMenu);
     document.addEventListener("dragstart", preventDrag);
+    document.addEventListener("selectstart", preventSelect);
     return () => {
       document.removeEventListener("contextmenu", preventContextMenu);
       document.removeEventListener("dragstart", preventDrag);
+      document.removeEventListener("selectstart", preventSelect);
     };
   }, []);
 
