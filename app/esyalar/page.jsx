@@ -16,7 +16,7 @@ export default async function ItemsPage({ searchParams }) {
   const categories = [...new Set(ITEMS.map(item => item.category))];
   const filtered = ITEMS.filter(item =>
     (category === "all" || item.category === category) &&
-    (!query || `${item.name} ${item.modifiers} ${item.passives.map(p => p.name).join(" ")}`.toLocaleLowerCase("tr").includes(query))
+    (!query || `${item.name} ${item.aliases || ""} ${item.modifiers} ${item.passives.map(p => `${p.name} ${p.desc}`).join(" ")}`.toLocaleLowerCase("tr").includes(query))
   );
   const hrefFor = next => {
     const search = new URLSearchParams();
