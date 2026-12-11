@@ -27,6 +27,7 @@ export default function VideoReels({ videos }) {
   const [userPaused, setUserPaused] = useState(false);
   const [likedIds, setLikedIds] = useState([]);
   const [burst, setBurst] = useState(false);
+  const [brokenIds, setBrokenIds] = useState([]);
   const soundPrefRef = useRef(false);
   const frameRefs = useRef([]);
   const feedRef = useRef(null);
@@ -99,6 +100,13 @@ export default function VideoReels({ videos }) {
       let data;
       try { data = typeof event.data === "string" ? JSON.parse(event.data) : event.data; } catch (_) { return; }
       const index = frameRefs.current.findIndex(frame => frame?.contentWindow === event.source);
+      if (index < 0) return;
+      if (data?.event === "onError") {
+        const badId = videos[index]?.id;
+        if (badId) setBrokenIds(prev => (prev.includes(badId) ? prev : [...prev, badId]));
+        if (index === activeRef.current) setTimeout(() => goNext(), 900);
+        return;
+      }
       if (index !== activeRef.current) return;
 
       // getCurrentTime/getDuration komutlarina YouTube sayi olarak cevap verir
@@ -295,14 +303,15 @@ export default function VideoReels({ videos }) {
         return (
           <section className={"reel-slide" + (isActive ? " active" : "")} key={video.id} data-index={index} aria-label={video.title}>
             <div className="reel-video-wrap">
-              {nearActive ? (
+              {true ? (
                 <iframe
                   ref={el => { frameRefs.current[index] = el; }}
                   title={video.title}
                   src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&mute=1&enablejsapi=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&fs=0&disablekb=1&vq=hd1080&showinfo=0`}
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                   allowFullScreen
-                  loading="eager"
+                  loading={isActive ? "eager" : "lazy"}
+                  referrerPolicy="strict-origin-when-cross-origin"
                 />
               ) : (
                 <div className="reel-poster" aria-hidden="true">
@@ -322,7 +331,14 @@ export default function VideoReels({ videos }) {
                 </span>
               )}
             </div>
-            {isActive && (
+            {isActive && brokenIds.includes(video.id) && (
+              <div className="reel-broken" role="status">
+                <b>Bu video açılamıyor</b>
+                <small>Atlamak için kaydır ya da aşağıdaki düğmeye dokun</small>
+                <button type="button" onClick={() => scrollToSlide(index + 1)}>Sonraki videoya geç</button>
+              </div>
+            )}
+            {isActive && !brokenIds.includes(video.id) && (
               <>
                 <button type="button" className="reel-tap" onClick={togglePlay} onDoubleClick={doubleTap} aria-label={playing ? "Videoyu duraklat" : "Videoyu sesli oynat"} />
                 {burst && <span className="reel-burst" aria-hidden="true"><Icon name="i-heart" /></span>}

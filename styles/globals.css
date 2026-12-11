@@ -910,3 +910,14 @@ body:has(.reels-feed){background:#000}
 html:has(.reels-feed){background:#000}
 .reel-progress{padding:0 0 calc(env(safe-area-inset-bottom) * 0)}
 .reel-progress input::-webkit-slider-thumb{width:13px;height:13px}
+
+/* ---------- Alt menu: yuzen (floating) bar, kenarlardan ayrik ---------- */
+:root{--tabs-h:88px}
+.tabs{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:64px;border:1px solid var(--border);border-radius:24px;box-shadow:0 14px 36px rgba(60,30,10,.16),0 3px 10px rgba(60,30,10,.08);padding-top:6px;padding-bottom:8px;overflow:visible}
+@media (orientation:landscape) and (max-height:520px){
+  .tabs{bottom:calc(6px + env(safe-area-inset-bottom));height:54px;border-radius:19px}
+}
+.reel-broken{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(10,6,8,.82);color:#fff;text-align:center;padding:24px}
+.reel-broken b{font-size:18px}
+.reel-broken small{color:rgba(255,255,255,.75);font-size:13px;max-width:280px}
+.reel-broken button{margin-top:8px;font:inherit;font-size:14px;font-weight:700;color:#fff;background:var(--brand);border:0;border-radius:999px;padding:11px 20px;cursor:pointer}
