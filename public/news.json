@@ -1,6 +1,204 @@
 {
-  "generatedAt": "2026-12-11T00:04:14.238Z",
+  "generatedAt": "2026-12-11T11:16:27.570Z",
   "items": [
+    {
+      "id": "live-xwbxcx",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Maça Doğru | Eyüpspor - Galatasaray",
+      "dek": "Galatasarayımız, Trendyol Süper Lig’in 15. haftasında Eyüpspor ile karşı karşıya gelecek. Recep Tayyip Erdoğan Stadyumu’nda 12 Aralık Cumartesi günü oynanacak olan müsabaka saat 19.00’da başlayacak.",
+      "date": "2026-12-11T11:46:00.000Z",
+      "body": [
+        "Galatasarayımız, Trendyol Süper Lig’in 15. haftasında Eyüpspor ile karşı karşıya gelecek. Recep Tayyip Erdoğan Stadyumu’nda 12 Aralık Cumartesi günü oynanacak olan müsabaka saat 19.00’da başlayacak."
+      ],
+      "sources": [
+        [
+          "Galatasaray.org – orijinal haber",
+          "http://www.galatasaray.org/haber/futbol/maca-dogru-eyupspor-galatasaray/61604"
+        ]
+      ],
+      "source": "Galatasaray.org",
+      "url": "http://www.galatasaray.org/haber/futbol/maca-dogru-eyupspor-galatasaray/61604",
+      "live": true
+    },
+    {
+      "id": "live-ie5t7i",
+      "cat": "transfer",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Adı Galatasaray ile anılan Noa Lang'dan transfer sorusuna dikkat çeken cevap",
+      "dek": "Transferde adı Galatasaray ile anılan Napoli'nin Hollandalı futbolcusu Noa Lang, İtalyan ekibindeki geleceğiyle ilgili soruya flaş bir yanıt verdi.",
+      "date": "2026-12-11T09:13:30.000Z",
+      "body": [
+        "Transferde adı Galatasaray ile anılan Napoli'nin Hollandalı futbolcusu Noa Lang, İtalyan ekibindeki geleceğiyle ilgili soruya flaş bir yanıt verdi."
+      ],
+      "sources": [
+        [
+          "Ajansspor – orijinal haber",
+          "https://ajansspor.com/haber/adi-galatasaray-ile-anilan-noa-langdan-transfer-sorusuna-dikkat-ceken-cevap-740487"
+        ]
+      ],
+      "source": "Ajansspor",
+      "url": "https://ajansspor.com/haber/adi-galatasaray-ile-anilan-noa-langdan-transfer-sorusuna-dikkat-ceken-cevap-740487",
+      "live": true
+    },
+    {
+      "id": "live-wqdve9",
+      "cat": "transfer",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Galatasaray'da Nhaga'ya sürpriz talip! Bonservisiyle istiyorlar",
+      "dek": "Ara transfer döneminde kadrosunu güçlendirmek için çalışmalarını sürdüren Galatasaray'da sürpriz bir ayrılık gündeme geldi. Süper Lig ekiplerinden Başakşehir, Sarı-kırmızılılarda düzenli forma şansı bulmakta zorlanan Renato Nhaga'yı bonservisiyle…",
+      "date": "2026-12-11T08:20:00.000Z",
+      "body": [
+        "Ara transfer döneminde kadrosunu güçlendirmek için çalışmalarını sürdüren Galatasaray'da sürpriz bir ayrılık gündeme geldi. Süper Lig ekiplerinden Başakşehir, Sarı-kırmızılılarda düzenli forma şansı bulmakta zorlanan Renato Nhaga'yı bonservisiyle renklerine bağlamak istiyor. İşte detaylar..."
+      ],
+      "sources": [
+        [
+          "Hürriyet – orijinal haber",
+          "https://www.hurriyet.com.tr/sporarena/galatasarayda-nhagaya-surpriz-talip-bonservisiyle-istiyorlar-43409976"
+        ]
+      ],
+      "source": "Hürriyet",
+      "url": "https://www.hurriyet.com.tr/sporarena/galatasarayda-nhagaya-surpriz-talip-bonservisiyle-istiyorlar-43409976",
+      "live": true
+    },
+    {
+      "id": "live-woftox",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Galatasaray'da Eyüpspor maçı öncesi 3 eksik",
+      "dek": "Galatasaray, Süper Lig'in 15. haftasında yarın Eyüpspor'a konuk olacak.",
+      "date": "2026-12-11T08:14:40.000Z",
+      "body": [
+        "Galatasaray, Süper Lig'in 15. haftasında yarın Eyüpspor'a konuk olacak."
+      ],
+      "sources": [
+        [
+          "Hürriyet – orijinal haber",
+          "https://www.hurriyet.com.tr/sporarena/galatasarayda-eyupspor-maci-oncesi-3-eksik-43410161"
+        ]
+      ],
+      "source": "Hürriyet",
+      "url": "https://www.hurriyet.com.tr/sporarena/galatasarayda-eyupspor-maci-oncesi-3-eksik-43410161",
+      "live": true
+    },
+    {
+      "id": "live-1hsrsl",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Galatasaray'da Osimhen geri dönüş maçı belli oldu!",
+      "dek": "Galatasaray'da sakatlığı nedeniyle uzun süredir formasından uzak olan Nijeryalı yıldız Victor Osimhen'in sahalara döneceği maç belli oldu.",
+      "date": "2026-12-11T07:57:20.000Z",
+      "body": [
+        "Galatasaray'da sakatlığı nedeniyle uzun süredir formasından uzak olan Nijeryalı yıldız Victor Osimhen'in sahalara döneceği maç belli oldu."
+      ],
+      "sources": [
+        [
+          "Ajansspor – orijinal haber",
+          "https://ajansspor.com/haber/galatasarayda-osimhen-geri-donus-maci-belli-oldu-740484"
+        ]
+      ],
+      "source": "Ajansspor",
+      "url": "https://ajansspor.com/haber/galatasarayda-osimhen-geri-donus-maci-belli-oldu-740484",
+      "live": true
+    },
+    {
+      "id": "live-ub5lib",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Eyüpspor-Galatasaray maçı ne zaman, saat kaçta, hangi kanalda?",
+      "dek": "Galatasaray, Trendyol Süper Lig'in 15. haftasında yarın Eyüpspor'a konuk olacak.",
+      "date": "2026-12-11T07:32:34.000Z",
+      "body": [
+        "Galatasaray, Trendyol Süper Lig'in 15. haftasında yarın Eyüpspor'a konuk olacak."
+      ],
+      "sources": [
+        [
+          "Ajansspor – orijinal haber",
+          "https://ajansspor.com/haber/eyupspor-galatasaray-maci-ne-zaman-saat-kacta-hangi-kanalda-740483"
+        ]
+      ],
+      "source": "Ajansspor",
+      "url": "https://ajansspor.com/haber/eyupspor-galatasaray-maci-ne-zaman-saat-kacta-hangi-kanalda-740483",
+      "live": true
+    },
+    {
+      "id": "live-phwf0r",
+      "cat": "transfer",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "4 Büyükler'de yaprak dökümü!",
+      "dek": "2026-2027 sezonunun sona ermesiyle Beşiktaş, Fenerbahçe, Galatasaray ve Trabzonspor'da birçok futbolcunun sözleşmesi bitecek. Aralarında yıldız isimlerin de bulunduğu oyuncular, sezon sonunda bonservissiz bir şekilde takımlardan ayrılabilir... İşte 4…",
+      "date": "2026-12-11T06:48:57.000Z",
+      "body": [
+        "2026-2027 sezonunun sona ermesiyle Beşiktaş, Fenerbahçe, Galatasaray ve Trabzonspor'da birçok futbolcunun sözleşmesi bitecek. Aralarında yıldız isimlerin de bulunduğu oyuncular, sezon sonunda bonservissiz bir şekilde takımlardan ayrılabilir... İşte 4 Büyükler'de sözleşmesi bitecek futbolcular..."
+      ],
+      "sources": [
+        [
+          "Habertürk – orijinal haber",
+          "https://www.haberturk.com/spor/foto/iste-besiktas-fenerbahce-galatasaray-ve-trabzonspor-da-sozlesmesi-bitecek-futbolcular-3933908"
+        ]
+      ],
+      "source": "Habertürk",
+      "url": "https://www.haberturk.com/spor/foto/iste-besiktas-fenerbahce-galatasaray-ve-trabzonspor-da-sozlesmesi-bitecek-futbolcular-3933908",
+      "live": true
+    },
+    {
+      "id": "live-sq6lu7",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Okan Buruk'tan flaş karar! Performansı beğenilmedi, kulübeye çekilecek",
+      "dek": "Trendyol Süper Lig'in 15. haftasında yarın deplasmanda Eyüpspor ile karşılaşacak olan Galatasaray'da teknik direktör Okan Buruk performansından memnun kalmadığı yıldız oyuncuyu kulübeye çekecek.",
+      "date": "2026-12-11T06:11:41.000Z",
+      "body": [
+        "Trendyol Süper Lig'in 15. haftasında yarın deplasmanda Eyüpspor ile karşılaşacak olan Galatasaray'da teknik direktör Okan Buruk performansından memnun kalmadığı yıldız oyuncuyu kulübeye çekecek."
+      ],
+      "sources": [
+        [
+          "Ajansspor – orijinal haber",
+          "https://ajansspor.com/haber/okan-buruktan-flas-karar-performansi-begenilmedi-kulubeye-cekilecek-740477"
+        ]
+      ],
+      "source": "Ajansspor",
+      "url": "https://ajansspor.com/haber/okan-buruktan-flas-karar-performansi-begenilmedi-kulubeye-cekilecek-740477",
+      "live": true
+    },
+    {
+      "id": "live-p3828e",
+      "cat": "mac",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Barış Alper Yılmaz için indirim talebi!",
+      "dek": "Galatasaray, Şampiyonlar Ligi'ndeki AEK maçında kırmızı kart gören Barış Alper Yılmaz'ın cezası için indirim talep edecek.",
+      "date": "2026-12-11T04:00:00.000Z",
+      "body": [
+        "Galatasaray, Şampiyonlar Ligi'ndeki AEK maçında kırmızı kart gören Barış Alper Yılmaz'ın cezası için indirim talep edecek."
+      ],
+      "sources": [
+        [
+          "Hürriyet – orijinal haber",
+          "https://www.hurriyet.com.tr/sporarena/baris-alper-yilmaz-icin-indirim-talebi-43409854"
+        ]
+      ],
+      "source": "Hürriyet",
+      "url": "https://www.hurriyet.com.tr/sporarena/baris-alper-yilmaz-icin-indirim-talebi-43409854",
+      "live": true
+    },
     {
       "id": "live-dt8psd",
       "cat": "mac",
@@ -21,28 +219,6 @@
       ],
       "source": "Galatasaray.org",
       "url": "http://www.galatasaray.org/haber/futbol/eyupspor-maci-hazirliklari-basladi/61601",
-      "live": true
-    },
-    {
-      "id": "live-kp73yb",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "AEK maçında Galatasaray'ı yıkan isim gündemde!",
-      "dek": "Galatasaray, AEK forması giyen Angolalı santrfor Zini'nin transfer şartları hakkında bilgi aldı. Yunan basınında yer alan habere göre 24 yaşındaki futbolcu için 6-7 milyon euro bonservis bedeli isteniyor.",
-      "date": "2026-12-10T17:24:20.000Z",
-      "body": [
-        "Galatasaray, AEK forması giyen Angolalı santrfor Zini'nin transfer şartları hakkında bilgi aldı. Yunan basınında yer alan habere göre 24 yaşındaki futbolcu için 6-7 milyon euro bonservis bedeli isteniyor."
-      ],
-      "sources": [
-        [
-          "Ajansspor – orijinal haber",
-          "https://ajansspor.com/haber/aek-macinda-galatasarayi-yikan-isim-gundemde-740445"
-        ]
-      ],
-      "source": "Ajansspor",
-      "url": "https://ajansspor.com/haber/aek-macinda-galatasarayi-yikan-isim-gundemde-740445",
       "live": true
     },
     {
@@ -90,28 +266,6 @@
       "live": true
     },
     {
-      "id": "live-923i5r",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Galatasaray maçına başkomiser hakem: Amatör ligde saldırıya uğradı",
-      "dek": "Galatasaray'ın Süper Lig'de Eyüpspor ile oynayacağı karşılaşmayı İzmir Emniyet Müdürlüğünde başkomiser olarak görev yapan Fatih Tokail yönetecek. Tokail, 2019 yılında bir amatör lig maçında saldırıya uğramış ve ameliyat edilmişti.",
-      "date": "2026-12-10T12:08:00.000Z",
-      "body": [
-        "Galatasaray'ın Süper Lig'de Eyüpspor ile oynayacağı karşılaşmayı İzmir Emniyet Müdürlüğünde başkomiser olarak görev yapan Fatih Tokail yönetecek. Tokail, 2019 yılında bir amatör lig maçında saldırıya uğramış ve ameliyat edilmişti."
-      ],
-      "sources": [
-        [
-          "Odatv – orijinal haber",
-          "https://www.odatv.com/spor/galatasaray-macina-baskomiser-hakem-amator-ligde-saldiriya-ugramisti-simdi-super-ligde-120174870"
-        ]
-      ],
-      "source": "Odatv",
-      "url": "https://www.odatv.com/spor/galatasaray-macina-baskomiser-hakem-amator-ligde-saldiriya-ugramisti-simdi-super-ligde-120174870",
-      "live": true
-    },
-    {
       "id": "live-5vc5uv",
       "cat": "mac",
       "badge": "Canlı",
@@ -131,28 +285,6 @@
       ],
       "source": "Hürriyet",
       "url": "https://www.hurriyet.com.tr/sporarena/besiktas-ve-galatasaray-turk-golcu-icin-karsi-karsiya-43409133",
-      "live": true
-    },
-    {
-      "id": "live-qv3dar",
-      "cat": "mac",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Eyüpspor - Galatasaray maçı Recep Tayyip Erdoğan Stadyumu’nda oynanacak",
-      "dek": "SÜPER Lig’in 15’inci haftasındaki Eyüpspor - Galatasaray karşılaşması Kasımpaşa Recep Tayyip Erdoğan Stadyumu’nda oynanacak.",
-      "date": "2026-12-09T14:23:58.000Z",
-      "body": [
-        "SÜPER Lig’in 15’inci haftasındaki Eyüpspor - Galatasaray karşılaşması Kasımpaşa Recep Tayyip Erdoğan Stadyumu’nda oynanacak."
-      ],
-      "sources": [
-        [
-          "Hürriyet – orijinal haber",
-          "https://www.hurriyet.com.tr/sporarena/eyupspor-galatasaray-maci-recep-tayyip-erdogan-stadyumunda-oynanacak-43408132"
-        ]
-      ],
-      "source": "Hürriyet",
-      "url": "https://www.hurriyet.com.tr/sporarena/eyupspor-galatasaray-maci-recep-tayyip-erdogan-stadyumunda-oynanacak-43408132",
       "live": true
     },
     {
@@ -294,10 +426,10 @@
       "badgeCls": "gold",
       "renk": "",
       "title": "AEK Galatasaray U19 maç sonucu kaç kaç? Galatasaray U19, GS U19, UEFA Gençlik Ligi ve Galatasaray 19 yaş altı futbol takımı gündemde: AEK GS U19, GS AEK U19 maçında neler yaşandı?",
-      "dek": "<a…",
+      "dek": "AEK Galatasaray U19 maç sonucu kaç kaç? Galatasaray U19, GS U19, UEFA Gençlik Ligi ve Galatasaray 19 yaş altı futbol takımı gündemde: AEK GS U19, GS AEK U19 maçında neler yaşandı? Doğubayazıt Gazetesi",
       "date": "2026-12-08T14:51:00.000Z",
       "body": [
-        "<a href=\"https://news.google.com/rss/articles/CBMirgJBVV95cUxOdnFHYnRRNkJoNjVHNHpMQmIwb1daVEFQaUpDVERQb28tTi00a0hrc3BYMmVvMWh0YmZ2RnBBSzZzdHRRNFNDVVFCWmFnZlNvazkyV0JTM1RtMUdSZkhtV01QZ3M5VzJNS093RW1rUmw5TExfSXZLMjBRMDNBUU96Mzhxd3E4UThxUlktb3NYQ2hlQlZUM09GNzFmMXN6akZhYnJwRzFmSGxJSkJlSTh0VWRMX2dEamFHYnRfenEwN3I4dHBEMHlfUWM2RGhCZFNUbWxTVUhBWG5OYWNQdzNIdFRkMk1PZ2tqOUZUS1hCdk9qR3UzVjlaZmhvRW9nbWRrUkJXVHRjQnFnUlFfRUNjWmYyTXRZcXhyS2tCWHVrV2x6cm8tLWcweVZBY3pkZw?oc=5\" target=\"_blank\">AEK Galatasaray U19 maç sonucu kaç kaç? Galatasaray U19, GS U19, UEFA Gençlik Ligi ve Galatasaray 19 yaş altı futbol takımı gündemde: AEK GS U19, GS AEK U19 maçında neler yaşandı?</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Doğubayazıt Gazetesi</font>"
+        "AEK Galatasaray U19 maç sonucu kaç kaç? Galatasaray U19, GS U19, UEFA Gençlik Ligi ve Galatasaray 19 yaş altı futbol takımı gündemde: AEK GS U19, GS AEK U19 maçında neler yaşandı? Doğubayazıt Gazetesi"
       ],
       "sources": [
         [
@@ -310,16 +442,38 @@
       "live": true
     },
     {
+      "id": "live-d474ku",
+      "cat": "u19",
+      "badge": "Canlı",
+      "badgeCls": "gold",
+      "renk": "",
+      "title": "Galatasaray U19, kavga çıkan maçta AEK karşısında 2-0'dan döndü",
+      "dek": "Galatasaray U19, kavga çıkan maçta AEK karşısında 2-0'dan döndü Haber7",
+      "date": "2026-12-08T14:01:00.000Z",
+      "body": [
+        "Galatasaray U19, kavga çıkan maçta AEK karşısında 2-0'dan döndü Haber7"
+      ],
+      "sources": [
+        [
+          "Haber7 – orijinal haber",
+          "https://news.google.com/rss/articles/CBMisAFBVV95cUxQQ0ZoLVg4NVdieXgwcmRnNmxnUnA1amIxdWIwdDlIS0gzX3ZrWHJPNUttRjV2NmNVcE44aVVEUThudzZSRFdSWFlpN1AxZk1tOHdHc1hTTXdLTGVsU2FGTE9sNEtOTENTbnhXZFRYTmtBUVo3MjJqdkpMTFR5Mk5sX1hwRFRYYlRPYXNLSEI3RzZ1WTJETjZpSTlDbUJVUDhkSkhYeFR2aXBYMGpIUkhxVdIBtwFBVV95cUxQN3c3Sm9FQllRMTQ2Xzc2SDR3Y0NLYWo4NF9VV2JmNmw5a19tbmhQV3hwSkpjS0xyMTNuVXM5dzg3WUNhV3UzbjRFamdtZUszUzRXSGNocXRPWmpxNHc5YTF2bzYwZUpTYUItSUpIclNTZ2NYSUlyOTlfYVFqS1d0YmFRRTR6VnZ6eGdRX254cmMwLUZPcXJ5Si1OY1hGek5NNTZsTFVxUkZmcWlhTGZNQW9YNmlaRTg?oc=5"
+        ]
+      ],
+      "source": "Haber7",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQQ0ZoLVg4NVdieXgwcmRnNmxnUnA1amIxdWIwdDlIS0gzX3ZrWHJPNUttRjV2NmNVcE44aVVEUThudzZSRFdSWFlpN1AxZk1tOHdHc1hTTXdLTGVsU2FGTE9sNEtOTENTbnhXZFRYTmtBUVo3MjJqdkpMTFR5Mk5sX1hwRFRYYlRPYXNLSEI3RzZ1WTJETjZpSTlDbUJVUDhkSkhYeFR2aXBYMGpIUkhxVdIBtwFBVV95cUxQN3c3Sm9FQllRMTQ2Xzc2SDR3Y0NLYWo4NF9VV2JmNmw5a19tbmhQV3hwSkpjS0xyMTNuVXM5dzg3WUNhV3UzbjRFamdtZUszUzRXSGNocXRPWmpxNHc5YTF2bzYwZUpTYUItSUpIclNTZ2NYSUlyOTlfYVFqS1d0YmFRRTR6VnZ6eGdRX254cmMwLUZPcXJ5Si1OY1hGek5NNTZsTFVxUkZmcWlhTGZNQW9YNmlaRTg?oc=5",
+      "live": true
+    },
+    {
       "id": "live-5av8ou",
       "cat": "u19",
       "badge": "Canlı",
       "badgeCls": "gold",
       "renk": "",
       "title": "Galatasaray - AEK U19 maçında kavga: Gol sonrası futbolcular birbirine girdi",
-      "dek": "<a…",
+      "dek": "Galatasaray - AEK U19 maçında kavga: Gol sonrası futbolcular birbirine girdi Notbir",
       "date": "2026-12-08T14:00:22.000Z",
       "body": [
-        "<a href=\"https://news.google.com/rss/articles/CBMiogFBVV95cUxNMTIxZHlfSnNzNDVNaEJrMW9tQXFPQ3RwOTl6MGs0N3V1Qk4yUzRwMEdNZTFGTXlxdU5vd0hnWm1YN1dHdXdNa0psdFl3Ry1Wc3NxWEFlMHh2cm91UTVHTkJ1TDRMLVpGZUxIUEllSjVhWHY0US03LW0wbDdMTklzQ2tCYTFaYzd2Z3NKVzF6VlNrRDBWaDU1QWZaQi0zUDdTcXc?oc=5\" target=\"_blank\">Galatasaray - AEK U19 maçında kavga: Gol sonrası futbolcular birbirine girdi</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Notbir</font>"
+        "Galatasaray - AEK U19 maçında kavga: Gol sonrası futbolcular birbirine girdi Notbir"
       ],
       "sources": [
         [
@@ -332,38 +486,16 @@
       "live": true
     },
     {
-      "id": "live-anruuu",
-      "cat": "u19",
-      "badge": "Canlı",
-      "badgeCls": "gold",
-      "renk": "",
-      "title": "Olaylı maçta Galatasaray U19, AEK karşısında 2-0'dan döndü",
-      "dek": "<a…",
-      "date": "2026-12-08T12:58:01.000Z",
-      "body": [
-        "<a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxNLVIzRk51VFZxSUxnOE1FVS03dGRBU0RWMEVKQnZodXdvRy1BMWRhOC1OLTJQMXVXY2tVV05HUU8zN3NXUEdRTW9Za3pyZEZhUjJwS0g1YlJLVThPazRDNC1iY0JsS3h0Q2pYUnlHTEJ3VWhFcFlTeUI0Y3g3NW1SN2E2UnVKSzRWa1BGLXlvM05mMUlXTmtiSzlvdjhmN3JObnY00gGoAUFVX3lxTE9zenVJc3Y1RVplVnk5MjM4R0tDdE1fUnFfVzBtc2Noa3N0ejZNNkRIbmc1NnpBVG1yN2dTbU04Vnk4aGw2WThFYlcxNnloQS1WN0h1T3cxX1JiXzA4QWZtclRHMkZsa0FCQnp5SmhDeUh6WTIwUnJFZnNYN19PRV81UkRlaTJSRHlJOW9ZMk42YjE1Y0U2ZHdDeTRza0lhclFGcTNNX2g3aQ?oc=5\" target=\"_blank\">Olaylı maçta Galatasaray U19, AEK karşısında 2-0'dan döndü</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">NTVSpor</font>"
-      ],
-      "sources": [
-        [
-          "NTVSpor – orijinal haber",
-          "https://news.google.com/rss/articles/CBMiowFBVV95cUxNLVIzRk51VFZxSUxnOE1FVS03dGRBU0RWMEVKQnZodXdvRy1BMWRhOC1OLTJQMXVXY2tVV05HUU8zN3NXUEdRTW9Za3pyZEZhUjJwS0g1YlJLVThPazRDNC1iY0JsS3h0Q2pYUnlHTEJ3VWhFcFlTeUI0Y3g3NW1SN2E2UnVKSzRWa1BGLXlvM05mMUlXTmtiSzlvdjhmN3JObnY00gGoAUFVX3lxTE9zenVJc3Y1RVplVnk5MjM4R0tDdE1fUnFfVzBtc2Noa3N0ejZNNkRIbmc1NnpBVG1yN2dTbU04Vnk4aGw2WThFYlcxNnloQS1WN0h1T3cxX1JiXzA4QWZtclRHMkZsa0FCQnp5SmhDeUh6WTIwUnJFZnNYN19PRV81UkRlaTJSRHlJOW9ZMk42YjE1Y0U2ZHdDeTRza0lhclFGcTNNX2g3aQ?oc=5"
-        ]
-      ],
-      "source": "NTVSpor",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNLVIzRk51VFZxSUxnOE1FVS03dGRBU0RWMEVKQnZodXdvRy1BMWRhOC1OLTJQMXVXY2tVV05HUU8zN3NXUEdRTW9Za3pyZEZhUjJwS0g1YlJLVThPazRDNC1iY0JsS3h0Q2pYUnlHTEJ3VWhFcFlTeUI0Y3g3NW1SN2E2UnVKSzRWa1BGLXlvM05mMUlXTmtiSzlvdjhmN3JObnY00gGoAUFVX3lxTE9zenVJc3Y1RVplVnk5MjM4R0tDdE1fUnFfVzBtc2Noa3N0ejZNNkRIbmc1NnpBVG1yN2dTbU04Vnk4aGw2WThFYlcxNnloQS1WN0h1T3cxX1JiXzA4QWZtclRHMkZsa0FCQnp5SmhDeUh6WTIwUnJFZnNYN19PRV81UkRlaTJSRHlJOW9ZMk42YjE1Y0U2ZHdDeTRza0lhclFGcTNNX2g3aQ?oc=5",
-      "live": true
-    },
-    {
       "id": "live-c2p0x4",
       "cat": "u19",
       "badge": "Canlı",
       "badgeCls": "gold",
       "renk": "",
       "title": "Galatasaray U19'a 2-0'dan geri dönüş yetmedi!",
-      "dek": "<a…",
+      "dek": "Galatasaray U19'a 2-0'dan geri dönüş yetmedi! webaslan.com",
       "date": "2026-12-08T12:56:28.000Z",
       "body": [
-        "<a href=\"https://news.google.com/rss/articles/CBMilgFBVV95cUxQbk10VGk3ZXZmcXpEanFYWC1PQUJvQlZWQlRKendEQkd6RzhYbHF0WXhkN2VqcDBGWWdMbHJXVmNreTB4RlN4TlgzNGh2LS1ic1p3QTEyNkNRaHk4Mk1MTlRPdTZYQU54eGpIY3U5ZllxWUFHZ191T0gzYWNXQy1jZjRkWFJtWkRoX2xlNm04TVJ5UmpEZ1E?oc=5\" target=\"_blank\">Galatasaray U19'a 2-0'dan geri dönüş yetmedi!</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">webaslan.com</font>"
+        "Galatasaray U19'a 2-0'dan geri dönüş yetmedi! webaslan.com"
       ],
       "sources": [
         [

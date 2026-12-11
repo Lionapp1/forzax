@@ -53,10 +53,12 @@ function decode(s) {
 function safeChar(n) { try { return String.fromCodePoint(n); } catch (_) { return ""; } }
 
 function stripHtml(s) {
-  return decode(String(s || "")
+  const clean = value => String(value || "")
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " "))
+    .replace(/<[^>]+>/g, " ");
+  // Bazı beslemeler HTML'i çift kodluyor; önce çözüp sonra tekrar temizle.
+  return decode(clean(decode(clean(s))))
     .replace(/\s+/g, " ")
     .trim();
 }
