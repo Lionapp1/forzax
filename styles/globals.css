@@ -147,6 +147,12 @@ input,textarea,.art-body{-webkit-user-select:text;user-select:text}
 .post-title-link h1,.post-title-link h2{margin:0;font-size:21px;line-height:1.28}
 .post-title-link:hover h1,.post-title-link:hover h2{color:var(--brand)}
 .post-body p{margin:8px 0 0;color:var(--text-2);font-size:15px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post-expand-btn{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:6px 0;color:var(--brand);font-size:14px;font-weight:800}
+.post-expand-btn .ic{width:16px;height:16px;transition:transform .2s}
+.post-expand-btn[aria-expanded="true"] .ic{transform:rotate(90deg)}
+.post-expanded{margin-top:16px;padding-top:16px;border-top:1px solid var(--border);animation:detailIn .22s ease-out both}
+.post-expanded .art-body{margin:0}
+.post-expanded .factbox{margin-top:0}
 .post-media-btn{position:relative;width:100%;border:0;padding:0;background:none;cursor:pointer;text-align:left}
 .heart-burst{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;color:#fff;pointer-events:none;animation:heartBurst .65s ease-out both}
 .heart-burst .ic{width:84px;height:84px;fill:currentColor;stroke:#fff;filter:drop-shadow(0 8px 22px rgba(0,0,0,.35))}

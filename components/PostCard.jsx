@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Cover, Tag } from "./ArticleBits";
+import ArticleBody from "./ArticleBody";
 import TimeAgo from "./TimeAgo";
 import PostActions from "./PostActions";
 import Icon from "./Icon";
@@ -13,21 +13,11 @@ export default function PostCard({ article, first = false }) {
   const Heading = first ? "h1" : "h2";
   const [likes, setLikes] = useState([]);
   const [likesLoaded, setLikesLoaded] = useState(false);
-  const [detailOpen, setDetailOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [burst, setBurst] = useState(false);
-  const [dragY, setDragY] = useState(0);
-  const [dragging, setDragging] = useState(false);
   const clickTimer = useRef(0);
   const burstTimer = useRef(0);
-  const dragStartY = useRef(null);
   const liked = likes.indexOf(article.id) >= 0;
-
-  const closeDetail = () => {
-    setDetailOpen(false);
-    setDragY(0);
-    setDragging(false);
-    dragStartY.current = null;
-  };
 
   useEffect(() => {
     try {
@@ -47,23 +37,6 @@ export default function PostCard({ article, first = false }) {
     if (burstTimer.current) clearTimeout(burstTimer.current);
   }, []);
 
-  useEffect(() => {
-    if (!detailOpen) return;
-    const previousHtmlOverflow = document.documentElement.style.overflow;
-    const previousBodyOverflow = document.body.style.overflow;
-    const scrollY = window.scrollY;
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-    const onKey = event => { if (event.key === "Escape") closeDetail(); };
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.documentElement.style.overflow = previousHtmlOverflow;
-      document.body.style.overflow = previousBodyOverflow;
-      document.removeEventListener("keydown", onKey);
-      window.scrollTo(0, scrollY);
-    };
-  }, [detailOpen]);
-
   const toggleLike = (forceLike = false) => {
     setLikes(prev => {
       const has = prev.indexOf(article.id) >= 0;
@@ -72,12 +45,14 @@ export default function PostCard({ article, first = false }) {
     });
   };
 
+  const toggleExpanded = () => setExpanded(prev => !prev);
+
   const handleMediaClick = () => {
     if (clickTimer.current) return;
     clickTimer.current = setTimeout(() => {
       clickTimer.current = 0;
-      setDetailOpen(true);
-    }, 260);
+      toggleExpanded();
+    }, 220);
   };
 
   const handleMediaDoubleClick = () => {
@@ -91,32 +66,22 @@ export default function PostCard({ article, first = false }) {
     burstTimer.current = setTimeout(() => setBurst(false), 650);
   };
 
-  const startDrag = event => {
-    if (event.target.closest?.("button, a, input, textarea, select")) return;
-    if (event.currentTarget.scrollTop > 0) return;
-    dragStartY.current = event.clientY;
-    event.currentTarget.setPointerCapture?.(event.pointerId);
-  };
-  const moveDrag = event => {
-    if (dragStartY.current == null) return;
-    const nextY = event.clientY - dragStartY.current;
-    if (nextY > 6) {
-      setDragging(true);
-      setDragY(nextY);
+  const bodyText = (article.body || []).join(" ");
+  const wordCount = bodyText.split(/\s+/).filter(Boolean).length;
+  const isLong = wordCount >= 350 || (article.body?.length || 0) >= 4;
+  const keyPoints = !article.facts && isLong ? (() => {
+    const sentences = text => String(text || "").split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length > 25);
+    const seen = new Set();
+    const picks = [];
+    for (const sentence of [...sentences(article.dek), ...sentences(bodyText)]) {
+      const key = sentence.toLocaleLowerCase("tr").slice(0, 80);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      picks.push(sentence);
+      if (picks.length >= 3) break;
     }
-  };
-  const endDrag = () => {
-    if (dragStartY.current == null) return;
-    const shouldClose = dragY > 110;
-    dragStartY.current = null;
-    setDragging(false);
-    setDragY(0);
-    if (shouldClose) closeDetail();
-  };
-
-  const detailDate = Number.isNaN(new Date(article.date).getTime())
-    ? ""
-    : new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(article.date));
+    return picks;
+  })() : [];
 
   return (
     <article className="post-card">
@@ -133,7 +98,8 @@ export default function PostCard({ article, first = false }) {
         className="post-media post-media-btn"
         onClick={handleMediaClick}
         onDoubleClick={handleMediaDoubleClick}
-        aria-label={`${article.title} gönderi detayını aç`}
+        aria-expanded={expanded}
+        aria-label={`${article.title} ${expanded ? "daralt" : "genişlet"}`}
       >
         <Cover a={article} />
         {burst && (
@@ -146,70 +112,54 @@ export default function PostCard({ article, first = false }) {
           className="post-title-link"
           role="button"
           tabIndex={0}
-          aria-label={`${article.title} gönderi detayını aç`}
-          onClick={() => setDetailOpen(true)}
+          aria-expanded={expanded}
+          aria-label={`${article.title} ${expanded ? "daralt" : "genişlet"}`}
+          onClick={toggleExpanded}
           onKeyDown={event => {
             if (event.key === "Enter" || event.key === " ") {
               event.preventDefault();
-              setDetailOpen(true);
+              toggleExpanded();
             }
           }}
         >
           <Heading>{article.title}</Heading>
         </div>
         <p>{article.dek}</p>
-      </div>
-
-      {detailOpen && (
-        <div className="post-detail-backdrop" onClick={event => { if (event.target === event.currentTarget) closeDetail(); }}>
-          <section
-            className="post-detail"
-            role="dialog"
-            aria-modal="true"
-            aria-label={article.title}
-            style={{ transform: dragY ? `translateY(${dragY}px)` : undefined, transition: dragging ? "none" : undefined }}
-            onPointerDown={startDrag}
-            onPointerMove={moveDrag}
-            onPointerUp={endDrag}
-            onPointerCancel={endDrag}
-          >
-            <div className="post-detail-grab" aria-hidden="true">
-              <span />
-            </div>
-            <header className="post-head post-detail-head">
-              <span className="post-avatar" aria-hidden="true">FX</span>
-              <span className="post-author">
-                <b>ForzaX</b>
-                <small>{article.source ? `${article.source} · ` : ""}{detailDate}</small>
-              </span>
-              <button type="button" className="iconbtn" onClick={closeDetail} aria-label="Detayı kapat">
-                <Icon name="i-x" />
-              </button>
-            </header>
-            <div className="post-media post-detail-media">
-              <Cover a={article} />
-            </div>
-            <div className="post-detail-body">
-              <PostActions article={article} liked={liked} onToggleLike={() => toggleLike(false)} />
-              <h2>{article.title}</h2>
-              <p>{article.dek}</p>
-              {article.sources?.length > 0 && (
-                <div className="post-sources">
-                  <b>Kaynaklar</b>
+        <button type="button" className="post-expand-btn" onClick={toggleExpanded} aria-expanded={expanded}>
+          {expanded ? "Daha az göster" : "Devamını gör"} <Icon name="i-chevron" small />
+        </button>
+        {expanded && (
+          <div className="post-expanded">
+            {(article.facts || keyPoints.length > 0) && (
+              <div className="factbox">
+                <div className="ph"><Icon name="i-bolt" small /> Önemli bilgiler</div>
+                {article.facts ? (
+                  <dl>
+                    {article.facts.map((fact, i) => <Fragment key={i}><dt>{fact[0]}</dt><dd>{fact[1]}</dd></Fragment>)}
+                  </dl>
+                ) : (
                   <ul>
-                    {article.sources.map((source, index) => (
-                      <li key={index}><a href={source[1]} target="_blank" rel="noopener">{source[0]}</a></li>
-                    ))}
+                    {keyPoints.map((point, i) => <li key={i}>{point}</li>)}
                   </ul>
-                </div>
-              )}
-              <Link className="btn solid post-open-article" href={"/haber/" + article.id} onClick={closeDetail}>
-                Haberi aç
-              </Link>
-            </div>
-          </section>
-        </div>
-      )}
+                )}
+              </div>
+            )}
+            <ArticleBody>
+              {(article.body || []).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            </ArticleBody>
+            {article.sources?.length > 0 && (
+              <div className="post-sources">
+                <b>Kaynaklar</b>
+                <ul>
+                  {article.sources.map((source, index) => (
+                    <li key={index}><a href={source[1]} target="_blank" rel="noopener">{source[0]}</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </article>
   );
 }
