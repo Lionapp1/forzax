@@ -1142,3 +1142,13 @@ body{background:var(--bg)}
   .story-nav.next{right:0}
   .story-word{font-size:64px}
 }
+
+/* ---------- Hikaye katman duzeltmesi: kapat + Haberi ac ustte, nav ortada ---------- */
+.story-top{z-index:6}
+.story-progress{z-index:6}
+.story-content{z-index:5}
+.story-close{background:rgba(0,0,0,.38);color:#fff;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.story-close:hover{background:rgba(0,0,0,.55)}
+@media (max-width:767px){
+  .story-nav{top:34%;height:32%;width:24%;opacity:.55}
+}
