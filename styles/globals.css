@@ -864,3 +864,23 @@ mark{background:var(--gold-soft);color:var(--text);border-radius:3px;padding:0 2
    bu modda 0 oldugundan mevcut hesaplar dogal haliyle dogru calisir. */
 .topbar-in{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .tabs{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+
+/* ---------- Alt menü (tab bar): oran, ikon ve orta dugme duzeltmesi ---------- */
+:root{--tabs-h:68px}
+.tabs{padding-top:7px;padding-bottom:calc(7px + env(safe-area-inset-bottom));box-shadow:0 -1px 14px rgba(60,35,20,.06);align-items:start}
+.tabs a{gap:2px;font-size:11px;font-weight:600;letter-spacing:.1px;line-height:1.15;padding-top:1px}
+.tabs a .ic{width:23px;height:23px;transition:transform .15s,background .15s,color .15s}
+.tabs a.on{color:var(--brand);font-weight:700}
+.tabs a.on .ic{background:var(--brand-soft);border-radius:999px;width:54px;height:28px;padding:3px 15px;transform:none}
+.tabs a:active .ic{transform:scale(.92)}
+.tabs a.tab-center{justify-content:flex-start;color:var(--brand)}
+.tabs a.tab-center .ic{width:52px;height:52px;padding:14px;border-radius:50%;background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(168,29,37,.38),0 2px 6px rgba(168,29,37,.25);transform:translateY(-13px);margin-bottom:-11px;box-sizing:border-box}
+.tabs a.tab-center.on .ic{background:var(--brand);width:52px;height:52px;padding:14px}
+.tabs a.tab-center:active .ic{transform:translateY(-13px) scale(.94)}
+@media (max-width:360px){.tabs a{font-size:10px}.tabs a.on .ic{width:46px}}
+@media (orientation:landscape) and (max-height:520px){
+  :root{--tabs-h:56px}
+  .tabs{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+  .tabs a.tab-center .ic{width:44px;height:44px;padding:11px;transform:translateY(-8px);margin-bottom:-8px}
+  .tabs a.tab-center:active .ic{transform:translateY(-8px) scale(.94)}
+}
