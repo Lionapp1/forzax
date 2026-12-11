@@ -19,6 +19,9 @@ export default function VideoReels({ videos }) {
   const rafRef = useRef(0);
   const activeRef = useRef(0);
   const scrubbingRef = useRef(false);
+  const baseRef = useRef({ time: 0, at: 0, duration: 0 });
+  const durationRef = useRef(0);
+  useEffect(() => { durationRef.current = duration; }, [duration]);
 
   useEffect(() => {
     activeRef.current = active;
@@ -27,6 +30,7 @@ export default function VideoReels({ videos }) {
     setHasInfo(false);
     setProgress(0);
     setCurrentTime(0);
+    baseRef.current = { time: 0, at: 0, duration: 0 };
     setDuration(videos[active]?.durationSec || 0);
     setUserPaused(false);
     scrubbingRef.current = false;
@@ -73,20 +77,46 @@ export default function VideoReels({ videos }) {
       if (!event.origin.includes("youtube")) return;
       let data;
       try { data = typeof event.data === "string" ? JSON.parse(event.data) : event.data; } catch (_) { return; }
-      const info = data?.info;
-      if (!info) return;
       const index = frameRefs.current.findIndex(frame => frame?.contentWindow === event.source);
       if (index !== activeRef.current) return;
+
+      // getCurrentTime/getDuration komutlarina YouTube sayi olarak cevap verir
+      if (typeof data === "number" && Number.isFinite(data)) {
+        const dur = baseRef.current.duration || durationRef.current;
+        if (dur > 0 && data >= 0 && data <= dur + 2) {
+          baseRef.current = { time: data, at: performance.now(), duration: dur };
+          if (!scrubbingRef.current) { setCurrentTime(data); setProgress(Math.min(1, data / dur)); }
+          setHasInfo(true);
+        } else if (data > 0 && data <= 86400 && !baseRef.current.duration) {
+          // sure cevabi olabilir: mevcut sureden buyukse sureyi guncelle
+          if (data > (durationRef.current || 0)) { setDuration(data); baseRef.current.duration = data; }
+        }
+        return;
+      }
+
+      const info = data?.info;
+      if (!info) return;
       setHasInfo(true);
       if (typeof info.playerState === "number") {
         setPlaying(info.playerState === 1);
+        if (info.playerState === 1) {
+          baseRef.current.at = performance.now();
+          if (typeof info.currentTime === "number") baseRef.current.time = info.currentTime;
+        }
         if (info.playerState === 0) goNext();
       }
       if (typeof info.muted === "boolean") setSoundOn(!info.muted);
-      if (typeof info.duration === "number" && info.duration > 0) setDuration(info.duration);
-      if (!scrubbingRef.current && typeof info.currentTime === "number" && info.duration > 0) {
-        setCurrentTime(info.currentTime);
-        setProgress(Math.min(1, Math.max(0, info.currentTime / info.duration)));
+      if (typeof info.duration === "number" && info.duration > 0) {
+        setDuration(info.duration);
+        baseRef.current.duration = info.duration;
+      }
+      if (typeof info.currentTime === "number" && (baseRef.current.duration || info.duration) > 0) {
+        const dur = info.duration || baseRef.current.duration;
+        baseRef.current = { time: info.currentTime, at: performance.now(), duration: dur };
+        if (!scrubbingRef.current) {
+          setCurrentTime(info.currentTime);
+          setProgress(Math.min(1, Math.max(0, info.currentTime / dur)));
+        }
       }
     };
     window.addEventListener("message", onMessage);
@@ -95,12 +125,35 @@ export default function VideoReels({ videos }) {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      if (!userPaused) sendTo(activeRef.current, "playVideo");
-      sendTo(activeRef.current, "getCurrentTime");
-      sendTo(activeRef.current, "getDuration");
-    }, 250);
+      frameRefs.current.forEach((frame, i) => {
+        if (!frame) return;
+        if (i === activeRef.current) {
+          if (!userPaused) sendTo(i, "playVideo");
+          sendTo(i, "getCurrentTime");
+          sendTo(i, "getDuration");
+        } else {
+          sendTo(i, "pauseVideo");
+        }
+      });
+    }, 500);
     return () => clearInterval(timer);
   }, [active, userPaused]);
+
+  // Pürüzsüz ilerleme: son bilgi ile performans sayaci arasinda enterpolasyon
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      const b = baseRef.current;
+      if (playing && !scrubbingRef.current && b.duration > 0 && b.at > 0) {
+        const t = Math.min(b.duration, b.time + (performance.now() - b.at) / 1000);
+        setCurrentTime(t);
+        setProgress(Math.min(1, t / b.duration));
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing]);
 
   const onScroll = () => {
     if (rafRef.current) return;
@@ -113,6 +166,7 @@ export default function VideoReels({ videos }) {
   };
 
   const togglePlay = () => {
+    scrubbingRef.current = false;
     if (playing) {
       sendTo(active, "pauseVideo");
       setPlaying(false);
@@ -178,7 +232,7 @@ export default function VideoReels({ videos }) {
   return (
     <div className="reels-feed" ref={feedRef} onScroll={onScroll} onKeyDown={onFeedKeyDown} tabIndex={0} aria-label="Reels videoları">
       {videos.map((video, index) => {
-        const nearActive = Math.abs(index - active) <= 1;
+        const nearActive = Math.abs(index - active) <= 2;
         const isActive = index === active;
         return (
           <section className={"reel-slide" + (isActive ? " active" : "")} key={video.id} aria-label={video.title}>
@@ -187,10 +241,10 @@ export default function VideoReels({ videos }) {
                 <iframe
                   ref={el => { frameRefs.current[index] = el; }}
                   title={video.title}
-                  src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=0&mute=1&enablejsapi=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&fs=0&disablekb=1`}
+                  src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&mute=1&enablejsapi=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&fs=0&disablekb=1&vq=hd1080`}
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                   allowFullScreen
-                  loading={isActive ? "eager" : "lazy"}
+                  loading="eager"
                 />
               ) : (
                 <div className="reel-poster" aria-hidden="true">
@@ -199,16 +253,15 @@ export default function VideoReels({ videos }) {
               )}
               <span className="reel-mask-top" aria-hidden="true" />
               <span className="reel-mask-bottom" aria-hidden="true" />
-              {nearActive && (!isActive || !playing) && (
+              {nearActive && !isActive && (
                 <div className="reel-paused-cover" aria-hidden="true">
                   <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" />
-                  {isActive && hasInfo && (
-                    <span className="reel-center-icon"><Icon name="i-play" /></span>
-                  )}
-                  {isActive && !hasInfo && (
-                    <span className="reel-spinner" aria-hidden="true" />
-                  )}
                 </div>
+              )}
+              {isActive && playing === false && (
+                <span className="reel-center-icon" aria-hidden="true">
+                  {hasInfo ? <Icon name="i-play" /> : <span className="reel-spinner" />}
+                </span>
               )}
             </div>
             {isActive && (
@@ -228,6 +281,7 @@ export default function VideoReels({ videos }) {
                     onPointerDown={() => { scrubbingRef.current = true; }}
                     onPointerUp={() => { scrubbingRef.current = false; }}
                     onPointerCancel={() => { scrubbingRef.current = false; }}
+                    onBlur={() => { scrubbingRef.current = false; }}
                     style={{ "--p": `${progress * 100}%` }}
                     aria-label="Video ilerlemesi"
                   />
