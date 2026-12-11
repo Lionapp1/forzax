@@ -1092,3 +1092,30 @@ a{-webkit-touch-callout:none}
   *{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important;-webkit-user-drag:none !important}
   input,textarea,[contenteditable]{-webkit-user-select:text !important;user-select:text !important;-webkit-touch-callout:default !important}
 }
+
+/* ---------- Masaüstü (>=768px): alt menü yok, içerik orantılı kolonlar ---------- */
+@media (min-width:768px){
+  .tabs{display:none !important}
+  .page{padding-bottom:48px}
+}
+@media (min-width:1024px){
+  .social-feed{max-width:700px;margin-inline:auto}
+  .club-strip{max-width:700px;margin-inline:auto}
+  .match-card{max-width:700px;margin-inline:auto}
+  .stories-row{max-width:700px;margin-inline:auto}
+  .explore-top{max-width:900px;margin-inline:auto}
+  .searchbox.explore-search{max-width:720px;margin-inline:auto}
+  .fixt-list,.scorer-list{max-width:880px;margin-inline:auto}
+  .table-wrap{max-width:880px;margin-inline:auto}
+  .table-legend{max-width:880px;margin-inline:auto}
+  .staff-list{max-width:880px;margin-inline:auto}
+  .section-h{max-width:1240px;margin-inline:auto}
+}
+@media (pointer:fine){
+  .player-card,.person-card{transition:transform .18s,box-shadow .18s}
+  .player-card:hover,.person-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .post-card{transition:box-shadow .18s}
+  .post-card:hover{box-shadow:var(--shadow-lg)}
+  .nav a{transition:color .15s}
+  .nav a:hover{color:var(--brand)}
+}
