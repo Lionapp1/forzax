@@ -69,11 +69,29 @@ export default function PostCard({ article, first = false }) {
   const bodyText = (article.body || []).join(" ");
   const wordCount = bodyText.split(/\s+/).filter(Boolean).length;
   const isLong = wordCount >= 350 || (article.body?.length || 0) >= 4;
+  const normalizeText = value => String(value || "").toLocaleLowerCase("tr").replace(/\s+/g, " ").trim();
+  const expandedParagraphs = (() => {
+    const paragraphs = [...(article.body || [])];
+    if (!paragraphs.length) return paragraphs;
+    const dekText = normalizeText(article.dek);
+    const firstText = normalizeText(paragraphs[0]);
+    const overlapsDek = Boolean(dekText && firstText && (
+      firstText.startsWith(dekText.slice(0, 80)) || dekText.startsWith(firstText.slice(0, 80))
+    ));
+    if (overlapsDek) {
+      const core = String(article.dek || "").replace(/…\s*$/, "").trim();
+      const remainder = paragraphs[0].slice(core.length).trim();
+      return remainder.length > 20
+        ? [remainder, ...paragraphs.slice(1)]
+        : paragraphs.slice(1);
+    }
+    return paragraphs.length > 1 ? paragraphs.slice(1) : paragraphs;
+  })();
   const keyPoints = !article.facts && isLong ? (() => {
     const sentences = text => String(text || "").split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length > 25);
     const seen = new Set();
     const picks = [];
-    for (const sentence of [...sentences(article.dek), ...sentences(bodyText)]) {
+    for (const sentence of sentences(expandedParagraphs.join(" "))) {
       const key = sentence.toLocaleLowerCase("tr").slice(0, 80);
       if (seen.has(key)) continue;
       seen.add(key);
@@ -145,7 +163,7 @@ export default function PostCard({ article, first = false }) {
               </div>
             )}
             <ArticleBody>
-              {(article.body || []).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+              {expandedParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             </ArticleBody>
             {article.sources?.length > 0 && (
               <div className="post-sources">
