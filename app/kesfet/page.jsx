@@ -7,11 +7,10 @@ import Icon from "../../components/Icon";
 import { Chips, Cover } from "../../components/ArticleBits";
 import NewsRow from "../../components/NewsRow";
 import { RSS_ALTERNATE } from "../../lib/site";
-import { REELS } from "../../lib/reels";
 
 export const metadata = {
   title: "Keşfet",
-  description: "Galatasaray gündemini keşfet: maç, transfer, U19 haberleri, kadro yıldızları, Reels ve duvar kağıtları.",
+  description: "Galatasaray gündemini keşfet: maç, transfer, U19 haberleri, kadro yıldızları ve duvar kağıtları.",
   alternates: {
     canonical: "/kesfet",
     languages: { "tr-TR": "/kesfet", "x-default": "/kesfet" },
@@ -74,21 +73,6 @@ export default function ExplorePage() {
               </span>
               <span className="person-name">{p.name}</span>
               <small>#{p.no} · {p.pos}</small>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="explore-reels-title">
-        <div className="section-h">
-          <h2 id="explore-reels-title"><Icon name="i-play" small /> Reels’te öne çıkanlar</h2>
-          <Link className="link" href="/reels">Tümünü gör<Icon name="i-chevron" small /></Link>
-        </div>
-        <div className="reel-strip">
-          {REELS.slice(0, 6).map(video => (
-            <Link key={video.id} className="reel-mini" href={`/reels?v=${video.id}`} aria-label={`${video.title} videosunu aç`}>
-              <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
-              <span className="reel-mini-play" aria-hidden="true"><Icon name="i-play" /></span>
             </Link>
           ))}
         </div>

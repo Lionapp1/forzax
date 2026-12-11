@@ -1,5 +1,4 @@
 import { ALL, toClientArticle } from "../../lib/news";
-import { REELS } from "../../lib/reels";
 import SearchClient from "../../components/SearchClient";
 
 export const metadata = {
@@ -10,5 +9,5 @@ export const metadata = {
 
 export default async function SearchPage({ searchParams }) {
   const { q } = await searchParams;
-  return <SearchClient initialQ={typeof q === "string" ? q : ""} all={ALL.map(toClientArticle)} reels={REELS} />;
+  return <SearchClient initialQ={typeof q === "string" ? q : ""} all={ALL.map(toClientArticle)} />;
 }

@@ -985,3 +985,6 @@ html:has(.reels-feed){background:#000}
 .segmented{flex:1;max-width:340px}
 .segmented button{flex:1}
 @media (max-width:520px){.setting-row{flex-wrap:wrap}.setting-range{width:100%;flex:none}}
+
+/* Alt menu: 5 sekme (Reels kaldirildi) */
+.tabs{grid-template-columns:repeat(5,1fr)}

@@ -2,7 +2,6 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { ALL, toStoryArticle } from "../lib/news";
 import { PLAYERS, STAFF, MANAGEMENT } from "../lib/team";
-import { REELS } from "../lib/reels";
 import FixturesPanel from "../components/FixturesPanel";
 import MatchCountdown from "../components/MatchCountdown";
 import Stories from "../components/Stories";
@@ -13,7 +12,7 @@ import { RSS_ALTERNATE } from "../lib/site";
 export const metadata = {
   title: { absolute: "ForzaX – Galatasaray Haberleri" },
   description:
-    "Galatasaray A takımı ve U19 futbol haberleri; kadro, teknik heyet, yönetim, maçlar ve Reels videolarıyla.",
+    "Galatasaray A takımı ve U19 futbol haberleri; kadro, teknik heyet, yönetim, maçlar ve duvar kağıtlarıyla.",
   alternates: {
     canonical: "/",
     languages: { "tr-TR": "/", "x-default": "/" },
@@ -52,7 +51,7 @@ export default function HomePage() {
         <h2 id="club-strip-title" className="sr-only">Teknik direktör ve başkan</h2>
         <Link className="club-hero-card" href="/kadro#teknik-heyet">
           <span className="club-hero-photo">
-            {okan.photo ? <img src={okan.photo} alt="" loading="lazy" decoding="async" /> : "OB"}
+            {okan.photo ? <img src={okan.photo} alt="" loading="eager" fetchPriority="high" decoding="async" /> : "OB"}
           </span>
           <span className="club-hero-text">
             <small>Teknik Direktör</small>
@@ -61,7 +60,7 @@ export default function HomePage() {
         </Link>
         <Link className="club-hero-card" href="/kadro#yonetim">
           <span className="club-hero-photo">
-            {president.photo ? <img src={president.photo} alt="" loading="lazy" decoding="async" /> : "DÖ"}
+            {president.photo ? <img src={president.photo} alt="" loading="eager" fetchPriority="high" decoding="async" /> : "DÖ"}
           </span>
           <span className="club-hero-text">
             <small>Başkan</small>
@@ -100,21 +99,6 @@ export default function HomePage() {
         ))}
         <Link className="btn feed-more" href="/kesfet">Tüm gündemi gör <Icon name="i-chevron" small /></Link>
       </div>
-
-      <section aria-labelledby="home-reels-title">
-        <div className="section-h">
-          <h2 id="home-reels-title"><Icon name="i-play" small /> Reels: marşlar ve özetler</h2>
-          <Link className="link" href="/reels">Tümü<Icon name="i-chevron" small /></Link>
-        </div>
-        <div className="reel-strip">
-          {REELS.slice(0, 6).map(video => (
-            <Link key={video.id} className="reel-mini" href={`/reels?v=${video.id}`} aria-label={`${video.title} videosunu aç`}>
-              <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
-              <span className="reel-mini-play" aria-hidden="true"><Icon name="i-play" /></span>
-            </Link>
-          ))}
-        </div>
-      </section>
 
       <section aria-labelledby="home-mgmt-title">
         <div className="section-h">

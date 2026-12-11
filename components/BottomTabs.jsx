@@ -8,7 +8,6 @@ const TABS = [
   ["/", "Ana Sayfa", "i-home", false],
   ["/kesfet", "Keşfet", "i-search", false],
   ["/kadro", "Kadro", "i-shield", true],
-  ["/reels", "Reels", "i-play", false],
   ["/duvar-kagitlari", "Duvar Kağıtları", "i-image", false],
   ["/ayarlar", "Ayarlar", "i-settings", false]
 ];

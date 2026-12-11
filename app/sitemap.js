@@ -18,7 +18,6 @@ export default function sitemap() {
   const staticRoutes = [
     { url: `${SITE_URL}/`, lastModified: latest, changeFrequency: "hourly", priority: 1, images: [image] },
     { url: `${SITE_URL}/kesfet`, lastModified: latest, changeFrequency: "hourly", priority: 0.9, images: [image] },
-    { url: `${SITE_URL}/reels`, lastModified: latest, changeFrequency: "hourly", priority: 0.85, images: [image] },
     { url: `${SITE_URL}/kadro`, lastModified: latest, changeFrequency: "weekly", priority: 0.9, images: [image] },
     ...["hakkimizda", "iletisim", "gizlilik-politikasi", "kullanim-sartlari"].map(path => ({
       url: `${SITE_URL}/${path}`,

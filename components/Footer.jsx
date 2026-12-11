@@ -12,7 +12,6 @@ const EXPLORE_LINKS = [
   { href: "/kategori/gundem", label: "Gündem", icon: "i-star" },
   { href: "/kategori/u19", label: "U19", icon: "i-bolt" },
   { href: "/kadro", label: "Kadro & Yönetim", icon: "i-shield" },
-  { href: "/reels", label: "Reels", icon: "i-play" },
   { href: "/ayarlar", label: "Ayarlar", icon: "i-settings" },
   { href: "/duvar-kagitlari", label: "Duvar Kağıtları", icon: "i-image" }
 ];
@@ -24,7 +23,7 @@ const CORPORATE_LINKS = [
   { href: "/kullanim-sartlari", label: "Kullanım Şartları", icon: "i-type" }
 ];
 
-const HIDDEN_ROUTES = new Set(["/kayitli", "/ayarlar", "/reels"]);
+const HIDDEN_ROUTES = new Set(["/kayitli", "/ayarlar"]);
 
 export default function Footer() {
   const pathname = usePathname();

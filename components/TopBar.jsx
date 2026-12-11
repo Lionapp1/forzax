@@ -5,12 +5,11 @@ import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 import ArticleBack from "./ArticleBack";
 
-const NAV = [["/", "Ana Sayfa"], ["/kesfet", "Keşfet"], ["/kadro", "Kadro"], ["/reels", "Reels"], ["/kategori/transfer", "Transfer"], ["/kategori/u19", "U19"], ["/ayarlar", "Ayarlar"]];
+const NAV = [["/", "Ana Sayfa"], ["/kesfet", "Keşfet"], ["/kadro", "Kadro"], ["/kategori/transfer", "Transfer"], ["/kategori/u19", "U19"], ["/ayarlar", "Ayarlar"]];
 const PAGE_TITLES = {
   "/kesfet": "Keşfet",
   "/kadro": "Kadro & Yönetim",
   "/ayarlar": "Ayarlar",
-  "/reels": "Reels",
   "/duvar-kagitlari": "Duvar Kağıtları"
 };
 
@@ -24,8 +23,6 @@ export default function TopBar() {
   const pageTitle = PAGE_TITLES[rawPath] || "";
   const showSearch = !isArticle && !rawPath.startsWith("/arama");
   const active = isArticle ? "/" : rawPath;
-
-  if (rawPath === "/reels") return null;
 
   return (
     <header className={"topbar" + (isArticle ? " topbar-article" : "")}>
