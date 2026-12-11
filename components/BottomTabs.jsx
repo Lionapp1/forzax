@@ -29,8 +29,10 @@ export default function BottomTabs() {
           className={(active === href ? "on" : "") + (center ? " tab-center" : "")}
           href={href}
           prefetch
+          aria-label={label}
+          title={label}
         >
-          <Icon name={icon} /> {label}
+          <Icon name={icon} />
         </Link>
       ))}
     </nav>

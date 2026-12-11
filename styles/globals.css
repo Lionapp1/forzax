@@ -921,3 +921,20 @@ html:has(.reels-feed){background:#000}
 .reel-broken b{font-size:18px}
 .reel-broken small{color:rgba(255,255,255,.75);font-size:13px;max-width:280px}
 .reel-broken button{margin-top:8px;font:inherit;font-size:14px;font-weight:700;color:#fff;background:var(--brand);border:0;border-radius:999px;padding:11px 20px;cursor:pointer}
+
+/* ---------- Alt menu: sadece ikon, yeni yukseklik ---------- */
+:root{--tabs-h:84px}
+.tabs{height:60px;padding-top:0;padding-bottom:0;align-items:center}
+.tabs a{justify-content:center;padding-top:0}
+.tabs a .ic{width:26px;height:26px}
+.tabs a.on .ic{width:58px;height:32px;padding:4px 16px}
+.tabs a.tab-center .ic{width:54px;height:54px;padding:15px;transform:translateY(-15px)}
+.tabs a.tab-center.on .ic{width:54px;height:54px;padding:15px}
+.tabs a.tab-center:active .ic{transform:translateY(-15px) scale(.94)}
+@media (orientation:landscape) and (max-height:520px){
+  :root{--tabs-h:72px}
+  .tabs{height:52px}
+  .tabs a.tab-center .ic{width:46px;height:46px;padding:12px;transform:translateY(-10px)}
+  .tabs a.tab-center.on .ic{width:46px;height:46px;padding:12px}
+  .tabs a.tab-center:active .ic{transform:translateY(-10px) scale(.94)}
+}
