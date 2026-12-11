@@ -5,11 +5,10 @@ import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 import ArticleBack from "./ArticleBack";
 
-const NAV = [["/", "Ana sayfa"], ["/kesfet", "Keşfet"], ["/kategori/transfer", "Transfer"], ["/kategori/mac", "Maç"], ["/kategori/gundem", "Gündem"], ["/kategori/u19", "U19"]];
+const NAV = [["/", "Ana sayfa"], ["/kahramanlar", "Kahramanlar"], ["/reels", "Reels"], ["/kahramanlar#emblemler", "Emblemler"]];
 const PAGE_TITLES = {
   "/ayarlar": "Okuma ayarları",
-  "/arama": "Ara",
-  "/kesfet": "Keşfet",
+  "/kahramanlar": "Kahramanlar",
   "/reels": "Reels"
 };
 
@@ -21,7 +20,7 @@ export default function TopBar() {
   try { articleId = decodeURIComponent(rawArticleId); } catch (_) { articleId = rawArticleId; }
   const isArticle = Boolean(articleId);
   const pageTitle = PAGE_TITLES[rawPath] || "";
-  const showSearch = !isArticle && rawPath !== "/arama";
+  const showSearch = !isArticle && !rawPath.startsWith("/kahraman");
   const showSettings = !isArticle && rawPath !== "/ayarlar";
   const active = isArticle ? "/" : rawPath;
 
@@ -48,7 +47,7 @@ export default function TopBar() {
         )}
         <div className="grow" />
         {showSearch && (
-          <Link className="iconbtn top-only" href="/arama" aria-label="Haber ara">
+          <Link className="iconbtn top-only" href="/kahramanlar" aria-label="Kahraman ara">
             <Icon name="i-search" />
           </Link>
         )}

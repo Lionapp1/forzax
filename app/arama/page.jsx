@@ -1,14 +1,7 @@
-import { ALL, toClientArticle } from "../../lib/news";
-import { REELS } from "../../lib/reels";
-import SearchClient from "../../components/SearchClient";
+import { permanentRedirect } from "next/navigation";
 
-export const metadata = {
-  title: "Haber ara",
-  description: "Galatasaray haberlerinde başlık, özet ve metinlerde arama yapın.",
-  robots: { index: false, follow: true }
-};
-
-export default async function SearchPage({ searchParams }) {
+export default async function SearchRedirectPage({ searchParams }) {
   const { q } = await searchParams;
-  return <SearchClient initialQ={typeof q === "string" ? q : ""} all={ALL.map(toClientArticle)} reels={REELS} />;
+  const query = typeof q === "string" && q.trim() ? `?q=${encodeURIComponent(q.trim())}` : "";
+  permanentRedirect(`/kahramanlar${query}`);
 }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 
-const TABS = [["/", "Ana sayfa", "i-home"], ["/kesfet", "Keşfet", "i-grid"], ["/reels", "Reels", "i-play"], ["/ayarlar", "Ayarlar", "i-settings"]];
+const TABS = [["/", "Ana sayfa", "i-home"], ["/kahramanlar", "Kahramanlar", "i-star"], ["/reels", "Reels", "i-play"], ["/ayarlar", "Ayarlar", "i-settings"]];
 
 export default function BottomTabs() {
   const path = usePathname() || "/";
@@ -12,7 +12,9 @@ export default function BottomTabs() {
     ? "/"
     : path === "/kayitli"
       ? "/ayarlar"
-      : path;
+      : path.startsWith("/kahraman")
+        ? "/kahramanlar"
+        : path;
   return (
     <nav className="tabs" aria-label="Alt menü">
       {TABS.map(([href, label, icon]) => (

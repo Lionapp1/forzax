@@ -1,4 +1,5 @@
 import { CATS } from "../lib/articles";
+import { HEROES } from "../lib/heroes";
 import { ALL } from "../lib/news";
 import { SITE_URL } from "../lib/site";
 
@@ -19,6 +20,7 @@ export default function sitemap() {
     { url: `${SITE_URL}/`, lastModified: latest, changeFrequency: "hourly", priority: 1, images: [image] },
     { url: `${SITE_URL}/kesfet`, lastModified: latest, changeFrequency: "hourly", priority: 0.9, images: [image] },
     { url: `${SITE_URL}/reels`, lastModified: latest, changeFrequency: "hourly", priority: 0.85, images: [image] },
+    { url: `${SITE_URL}/kahramanlar`, lastModified: latest, changeFrequency: "weekly", priority: 0.9, images: [image] },
     ...["hakkimizda", "iletisim", "gizlilik-politikasi", "kullanim-sartlari"].map(path => ({
       url: `${SITE_URL}/${path}`,
       lastModified: now,
@@ -51,5 +53,13 @@ export default function sitemap() {
     images: [image]
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...articleRoutes];
+  const heroRoutes = HEROES.map(hero => ({
+    url: `${SITE_URL}/kahraman/${hero.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.75,
+    images: [image]
+  }));
+
+  return [...staticRoutes, ...categoryRoutes, ...heroRoutes, ...articleRoutes];
 }

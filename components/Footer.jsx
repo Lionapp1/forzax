@@ -6,13 +6,14 @@ import Icon from "./Icon";
 import SocialLinks from "./SocialLinks";
 
 const EXPLORE_LINKS = [
-  { href: "/", label: "Ana sayfa", icon: "i-home" },
-  { href: "/kesfet", label: "Keşfet", icon: "i-grid" },
-  { href: "/reels", label: "Reels", icon: "i-play" },
-  { href: "/kategori/transfer", label: "Transfer", icon: "i-swaps" },
-  { href: "/kategori/mac", label: "Maç", icon: "i-ball" },
-  { href: "/kategori/gundem", label: "Gündem", icon: "i-news" },
-  { href: "/kategori/u19", label: "U19", icon: "i-star" }
+  { href: "/kahramanlar", label: "Tüm Kahramanlar", icon: "i-star" },
+  { href: "/kahramanlar?role=marksman", label: "Nişancı", icon: "i-bolt" },
+  { href: "/kahramanlar?role=mage", label: "Büyücü", icon: "i-star" },
+  { href: "/kahramanlar?role=assassin", label: "Suikastçı", icon: "i-swaps" },
+  { href: "/kahramanlar?role=fighter", label: "Savaşçı", icon: "i-ball" },
+  { href: "/kahramanlar?role=tank", label: "Tank", icon: "i-shield" },
+  { href: "/kahramanlar?role=support", label: "Destek", icon: "i-heart" },
+  { href: "/reels", label: "Reels", icon: "i-play" }
 ];
 
 const CORPORATE_LINKS = [
@@ -37,12 +38,12 @@ export default function Footer() {
             Forza<span className="brand-x">X</span>
           </Link>
           <p>
-            Galatasaray A takımı ve U19 futbol haberlerini reklamsız, sade ve okuması kolay bir arayüzle sunar.
+            Mobile Legends kahraman rehberleri: yetenekler, emblemler ve counterlar tek yerde.
             Haberler, kaynak bağlantılarıyla birlikte yayımlanır.
           </p>
         </div>
         <nav className="foot-col" aria-label="Alt bilgi keşfet bağlantıları">
-          <h3><Icon name="i-grid" small /> Keşfet</h3>
+          <h3><Icon name="i-grid" small /> Kahramanlar</h3>
           {EXPLORE_LINKS.map(link => (
             <Link key={link.href} href={link.href}><Icon name={link.icon} small /> {link.label}</Link>
           ))}
