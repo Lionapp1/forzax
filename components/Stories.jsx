@@ -28,11 +28,28 @@ export default function Stories({ articles }) {
   const [storyIndex, setStoryIndex] = useState(0);
   const [slideIndex, setSlideIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [seen, setSeen] = useState([]);
+  const [seenLoaded, setSeenLoaded] = useState(false);
+
+  useEffect(() => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem("forzax.storiesSeen") || "[]");
+      if (Array.isArray(parsed)) setSeen(parsed);
+    } catch (_) {}
+    setSeenLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!seenLoaded) return;
+    try { localStorage.setItem("forzax.storiesSeen", JSON.stringify(seen)); } catch (_) {}
+  }, [seen, seenLoaded]);
 
   const story = stories[storyIndex];
   const slide = story?.slides[slideIndex];
 
   const openStory = index => {
+    const id = stories[index]?.id;
+    if (id) setSeen(prev => prev.indexOf(id) >= 0 ? prev : [...prev, id]);
     setStoryIndex(index);
     setSlideIndex(0);
     setPaused(false);
@@ -78,7 +95,7 @@ export default function Stories({ articles }) {
     <>
       <div className="stories-row" aria-label="Hikayeler">
         {stories.map((item, index) => (
-          <button key={item.id} type="button" className="story-item" onClick={() => openStory(index)} aria-label={`${item.label} hikayelerini aç`}>
+          <button key={item.id} type="button" className={"story-item" + (seen.indexOf(item.id) >= 0 ? " seen" : "")} onClick={() => openStory(index)} aria-label={`${item.label} hikayelerini aç`}>
             <span className="story-ring"><Icon name={item.icon} /></span>
             <span>{item.label}</span>
           </button>
@@ -87,7 +104,7 @@ export default function Stories({ articles }) {
 
       {open && story && slide && (
         <div className="story-viewer" role="dialog" aria-modal="true" aria-label={`${story.label} hikayesi`} onClick={event => { if (event.target === event.currentTarget) close(); }}>
-          <div className="story-slidebox">
+          <div className={"story-slidebox" + (paused ? " paused" : "")}>
             <div className={"story-slide " + (slide.renk || "")}
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
