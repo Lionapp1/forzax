@@ -72,6 +72,13 @@ export default function VideoReels({ videos }) {
     }
   };
 
+  const goNext = () => {
+    const feed = feedRef.current;
+    if (!feed || !feed.clientHeight) return;
+    const nextIndex = (active + 1) % videos.length;
+    feed.scrollTo({ top: nextIndex * feed.clientHeight, behavior: "smooth" });
+  };
+
   return (
     <div className="reels-feed" ref={feedRef} onScroll={onScroll} aria-label="Reels videoları">
       {videos.map((video, index) => {
@@ -86,8 +93,8 @@ export default function VideoReels({ videos }) {
                   src={video.src}
                   poster={video.poster}
                   muted={!soundOn}
-                  loop
                   playsInline
+                  onEnded={() => { if (isActive) goNext(); }}
                   preload={isActive ? "auto" : "metadata"}
                   onPlay={() => { if (isActive) setPlaying(true); }}
                   onPause={() => { if (isActive) setPlaying(false); }}
