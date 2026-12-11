@@ -157,8 +157,19 @@ input,textarea,.art-body{-webkit-user-select:text;user-select:text}
 @keyframes reelOverlayFade{0%,70%{opacity:1}100%{opacity:.55}}
 @media (max-width:767px){
   .page:has(.reels-feed){padding-top:0;padding-bottom:calc(var(--tabs-h) + env(safe-area-inset-bottom))}
-  .reels-feed{width:calc(100% + 32px);margin-left:-16px;margin-top:0;height:calc(100dvh - var(--topbar-h) - env(safe-area-inset-top) - var(--tabs-h) - env(safe-area-inset-bottom));border:0;border-radius:0}
+  .reels-feed{width:100%;margin:env(safe-area-inset-top) 0 0;height:calc(100dvh - env(safe-area-inset-top) - var(--tabs-h) - env(safe-area-inset-bottom));border:0;border-radius:0}
 }
+.page:has(.reels-feed){padding-top:0;padding-bottom:calc(var(--tabs-h) + env(safe-area-inset-bottom))}
+.page:has(.reels-feed)~.tabs{display:grid}
+.reels-feed{height:calc(100dvh - env(safe-area-inset-top) - var(--tabs-h) - env(safe-area-inset-bottom));margin-top:env(safe-area-inset-top)}
+@media (min-width:768px){.reels-feed{height:calc(100dvh - env(safe-area-inset-top) - var(--tabs-h) - env(safe-area-inset-bottom));max-width:480px;margin-inline:auto;margin-top:env(safe-area-inset-top);border-radius:22px}}
+.reel-tap{position:absolute;inset:0;z-index:3;width:100%;height:100%;border:0;background:transparent;cursor:pointer}
+.reel-sound-indicator{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:4;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);color:#fff;pointer-events:none}
+.reel-sound-indicator .ic{width:20px;height:20px}
+.reel-progress{position:absolute;left:0;right:0;bottom:0;z-index:4;height:3px;background:rgba(255,255,255,.25)}
+.reel-progress span{display:block;height:100%;background:var(--brand);transform:scaleX(0);transform-origin:left center}
+.reel-slide.active .reel-progress span{animation:reelProgress linear both}
+@keyframes reelProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 /* ---------- cards ---------- */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s}

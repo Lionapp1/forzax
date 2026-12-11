@@ -25,6 +25,8 @@ export default function TopBar() {
   const showSettings = !isArticle && rawPath !== "/ayarlar";
   const active = isArticle ? "/" : rawPath;
 
+  if (rawPath === "/reels") return null;
+
   return (
     <header className={"topbar" + (isArticle ? " topbar-article" : "")}>
       <div className="topbar-in">

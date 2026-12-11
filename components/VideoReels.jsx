@@ -40,37 +40,36 @@ export default function VideoReels({ videos }) {
     <div className="reels-feed" ref={feedRef} onScroll={onScroll} aria-label="Reels videoları">
       {videos.map((video, index) => {
         const nearActive = Math.abs(index - active) <= 1;
+        const isActive = index === active;
         return (
-          <section className={"reel-slide" + (index === active ? " active" : "")} key={video.id} aria-label={video.title}>
+          <section className={"reel-slide" + (isActive ? " active" : "")} key={video.id} aria-label={video.title}>
             <div className="reel-video-wrap">
               {nearActive ? (
                 <iframe
                   ref={el => { frameRefs.current[index] = el; }}
                   title={video.title}
-                  src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=${index === active ? 1 : 0}&mute=1&enablejsapi=1&loop=1&playlist=${video.id}&controls=0&playsinline=1&rel=0&modestbranding=1`}
+                  src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=${isActive ? 1 : 0}&mute=1&enablejsapi=1&loop=1&playlist=${video.id}&controls=0&playsinline=1&rel=0&modestbranding=1`}
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                   allowFullScreen
-                  loading={index === active ? "eager" : "lazy"}
+                  loading={isActive ? "eager" : "lazy"}
                 />
               ) : (
                 <div className="reel-poster" aria-hidden="true">
                   <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" />
-                  <span className="reel-play"><Icon name="i-play" /></span>
                 </div>
               )}
             </div>
-            <div className="reel-overlay">
-              <div className="reel-info">
-                <span className="tag">{video.tag}</span>
-                <h2>{video.title}</h2>
-              </div>
-              {index === active && (
-                <button type="button" className="reel-sound" onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn ? "Sessize al" : "Sesi aç"}>
-                  <Icon name={soundOn ? "i-volume" : "i-volume-off"} />
-                </button>
-              )}
+            {isActive && (
+              <button type="button" className="reel-tap" onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn ? "Videoyu sessize al" : "Videoyu sesli oynat"} />
+            )}
+            {isActive && (
+              <span className="reel-sound-indicator" aria-hidden="true">
+                <Icon name={soundOn ? "i-volume" : "i-volume-off"} />
+              </span>
+            )}
+            <div className="reel-progress" aria-hidden="true">
+              <span style={{ animationDuration: `${video.durationSec || 60}s` }} />
             </div>
-            {index === 0 && <div className="reel-hint" aria-hidden="true">Kaydırmak için yukarı kaydır</div>}
           </section>
         );
       })}
