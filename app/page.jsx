@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ART } from "../lib/articles";
-import { ALL, LIVE, LIVE_AT } from "../lib/news";
+import { ALL, LIVE, LIVE_AT, toStoryArticle } from "../lib/news";
 import Icon from "../components/Icon";
 import Ticker from "../components/Ticker";
 import LiveSection from "../components/LiveSection";
@@ -9,6 +9,7 @@ import NewsRow from "../components/NewsRow";
 import SidePanel from "../components/SidePanel";
 import { FixturesPanel, TeamStatusPanel } from "../components/TeamPanels";
 import LiveScores from "../components/LiveScores";
+import Stories from "../components/Stories";
 import { Tag, Meta, Cover } from "../components/ArticleBits";
 import { RSS_ALTERNATE, SITE_DESCRIPTION } from "../lib/site";
 
@@ -102,6 +103,7 @@ export default function HomePage() {
   return (
     <>
       <Ticker items={tickItems} />
+      <Stories articles={ALL.map(toStoryArticle)} />
       <LiveScores fallbackMatches={fallbackMatches} />
       <div className="home-top-panels">
         <TeamStatusPanel />

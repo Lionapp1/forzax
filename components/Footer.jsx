@@ -8,6 +8,7 @@ import SocialLinks from "./SocialLinks";
 const EXPLORE_LINKS = [
   { href: "/", label: "Ana sayfa", icon: "i-home" },
   { href: "/kesfet", label: "Keşfet", icon: "i-grid" },
+  { href: "/reels", label: "Reels", icon: "i-play" },
   { href: "/kategori/transfer", label: "Transfer", icon: "i-swaps" },
   { href: "/kategori/mac", label: "Maç", icon: "i-ball" },
   { href: "/kategori/gundem", label: "Gündem", icon: "i-news" },

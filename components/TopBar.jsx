@@ -9,7 +9,8 @@ const NAV = [["/", "Ana sayfa"], ["/kesfet", "Keşfet"], ["/kategori/transfer", 
 const PAGE_TITLES = {
   "/ayarlar": "Okuma ayarları",
   "/arama": "Ara",
-  "/kesfet": "Keşfet"
+  "/kesfet": "Keşfet",
+  "/reels": "Reels"
 };
 
 export default function TopBar() {
