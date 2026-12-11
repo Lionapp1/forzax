@@ -1,16 +1,11 @@
-import Link from "next/link";
+import { Fragment } from "react";
 import { ART } from "../lib/articles";
-import { ALL, LIVE, LIVE_AT, toStoryArticle } from "../lib/news";
-import Icon from "../components/Icon";
+import { ALL, LIVE, toStoryArticle } from "../lib/news";
 import Ticker from "../components/Ticker";
-import LiveSection from "../components/LiveSection";
-import ArticleCard from "../components/ArticleCard";
-import NewsRow from "../components/NewsRow";
-import SidePanel from "../components/SidePanel";
 import { FixturesPanel, TeamStatusPanel } from "../components/TeamPanels";
 import LiveScores from "../components/LiveScores";
 import Stories from "../components/Stories";
-import { Tag, Meta, Cover } from "../components/ArticleBits";
+import PostCard from "../components/PostCard";
 import { RSS_ALTERNATE, SITE_DESCRIPTION } from "../lib/site";
 
 export const metadata = {
@@ -70,28 +65,7 @@ function toFallbackMatch(article) {
 }
 
 export default function HomePage() {
-  const lead = ART[0];
-  const son = [ART[1], ART[2], ART[4]];
   const tickItems = LIVE.length ? LIVE.slice(0, 3) : [ART[0], ART[1], ART[4]];
-  const sec = (k, title) => (
-    <>
-      <div className="section-h">
-        <h2>{title}</h2>
-        <Link className="link" href={"/kategori/" + k}>Tümünü gör<Icon name="i-chevron" small /></Link>
-      </div>
-      <div className="cards3">{ART.filter(a => a.cat === k).map(a => <ArticleCard key={a.id} a={a} />)}</div>
-    </>
-  );
-  const sonHtml = LIVE.length ? null : (
-    <>
-      <div className="section-h">
-        <h2>Son dakika</h2>
-        <Link className="link" href="/kesfet">Tümünü gör<Icon name="i-chevron" small /></Link>
-      </div>
-      <div className="card listcard">{son.map(a => <NewsRow key={a.id} a={a} />)}</div>
-    </>
-  );
-
   const fallbackMatches = ALL
     .filter(article => article.score && /^\d+\s*-\s*\d+$/.test(String(article.score.n).trim()))
     .filter(article => Date.now() - new Date(article.date).getTime() <= 7 * 24 * 60 * 60 * 1000)
@@ -99,32 +73,25 @@ export default function HomePage() {
     .slice(0, 1)
     .map(toFallbackMatch)
     .filter(Boolean);
+  const feed = [...ALL].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 8);
 
   return (
     <>
-      <Ticker items={tickItems} />
       <Stories articles={ALL.map(toStoryArticle)} />
+      <Ticker items={tickItems} />
       <LiveScores fallbackMatches={fallbackMatches} />
-      <div className="home-top-panels">
-        <TeamStatusPanel />
-        <FixturesPanel />
-      </div>
-      <LiveSection items={LIVE} at={LIVE_AT} n={6} />
-      <div className="section-h"><h2>Manşet</h2></div>
-      <Link className="card lead" href={"/haber/" + lead.id}>
-        <Cover a={lead} />
-        <div className="body">
-          <Tag a={lead} /><h1>{lead.title}</h1><p>{lead.dek}</p><Meta a={lead} />
-        </div>
-      </Link>
-      <div className="grid">
-        <div>
-          {sonHtml}
-          {sec("mac", "Maç")}
-          {sec("transfer", "Transfer")}
-          {sec("gundem", "Gündem")}
-        </div>
-        <SidePanel />
+      <div className="social-feed">
+        {feed.map((article, index) => (
+          <Fragment key={article.id}>
+            {index === 3 && (
+              <div className="home-top-panels feed-panels">
+                <TeamStatusPanel />
+                <FixturesPanel />
+              </div>
+            )}
+            <PostCard article={article} first={index === 0} />
+          </Fragment>
+        ))}
       </div>
     </>
   );
