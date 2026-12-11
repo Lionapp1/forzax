@@ -6,6 +6,17 @@ import Icon from "./Icon";
 const YT_ORIGIN = "https://www.youtube-nocookie.com";
 
 export default function VideoReels({ videos }) {
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) return;
+    const prev = meta.content;
+    meta.content = "#000000";
+    return () => {
+      const darkNow = document.documentElement.dataset.theme === "dark";
+      meta.content = darkNow ? "#171114" : "#faf5ec";
+      if (prev && prev !== "#000000") meta.content = prev === "#171114" || prev === "#faf5ec" ? prev : meta.content;
+    };
+  }, []);
   const [active, setActive] = useState(0);
   const [soundOn, setSoundOn] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -245,13 +256,6 @@ export default function VideoReels({ videos }) {
     } catch (_) {}
   };
 
-  const fmt = sec => {
-    if (!Number.isFinite(sec) || sec < 0) sec = 0;
-    const m = Math.floor(sec / 60);
-    const s2 = Math.floor(sec % 60);
-    return `${m}:${String(s2).padStart(2, "0")}`;
-  };
-
   const seek = event => {
     const value = Number(event.target.value) / 1000;
     const total = duration || videos[active]?.durationSec || 0;
@@ -295,7 +299,7 @@ export default function VideoReels({ videos }) {
                 <iframe
                   ref={el => { frameRefs.current[index] = el; }}
                   title={video.title}
-                  src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&mute=1&enablejsapi=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&fs=0&disablekb=1&vq=hd1080`}
+                  src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&mute=1&enablejsapi=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&fs=0&disablekb=1&vq=hd1080&showinfo=0`}
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                   allowFullScreen
                   loading="eager"
@@ -339,7 +343,6 @@ export default function VideoReels({ videos }) {
                   </button>
                 </div>
                 <div className="reel-progress">
-                  <span className="reel-times">{fmt(currentTime)} / {fmt(duration || videos[active]?.durationSec || 0)}</span>
                   <input
                     type="range"
                     min="0"

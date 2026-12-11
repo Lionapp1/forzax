@@ -904,3 +904,9 @@ mark{background:var(--gold-soft);color:var(--text);border-radius:3px;padding:0 2
 .tabs a.on .ic{transform:none}
 .club-hero-text b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .club-hero-text small{font-size:11px}
+
+/* ---------- Reels: ust alan ve tasma bolgeleri siyah (videoyla butunlesir) ---------- */
+body:has(.reels-feed){background:#000}
+html:has(.reels-feed){background:#000}
+.reel-progress{padding:0 0 calc(env(safe-area-inset-bottom) * 0)}
+.reel-progress input::-webkit-slider-thumb{width:13px;height:13px}
