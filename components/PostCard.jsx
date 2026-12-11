@@ -42,17 +42,25 @@ export default function PostCard({ article, first = false }) {
     try { localStorage.setItem(LIKES_KEY, JSON.stringify(likes)); } catch (_) {}
   }, [likes, likesLoaded]);
 
+  useEffect(() => () => {
+    if (clickTimer.current) clearTimeout(clickTimer.current);
+    if (burstTimer.current) clearTimeout(burstTimer.current);
+  }, []);
+
   useEffect(() => {
     if (!detailOpen) return;
-    const previousOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    const scrollY = window.scrollY;
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     const onKey = event => { if (event.key === "Escape") closeDetail(); };
     document.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.body.style.overflow = previousBodyOverflow;
       document.removeEventListener("keydown", onKey);
-      if (clickTimer.current) clearTimeout(clickTimer.current);
-      if (burstTimer.current) clearTimeout(burstTimer.current);
+      window.scrollTo(0, scrollY);
     };
   }, [detailOpen]);
 
@@ -84,13 +92,18 @@ export default function PostCard({ article, first = false }) {
   };
 
   const startDrag = event => {
+    if (event.target.closest?.("button, a, input, textarea, select")) return;
+    if (event.currentTarget.scrollTop > 0) return;
     dragStartY.current = event.clientY;
-    setDragging(true);
     event.currentTarget.setPointerCapture?.(event.pointerId);
   };
   const moveDrag = event => {
     if (dragStartY.current == null) return;
-    setDragY(Math.max(0, event.clientY - dragStartY.current));
+    const nextY = event.clientY - dragStartY.current;
+    if (nextY > 6) {
+      setDragging(true);
+      setDragY(nextY);
+    }
   };
   const endDrag = () => {
     if (dragStartY.current == null) return;
@@ -98,7 +111,7 @@ export default function PostCard({ article, first = false }) {
     dragStartY.current = null;
     setDragging(false);
     setDragY(0);
-    if (shouldClose) setDetailOpen(false);
+    if (shouldClose) closeDetail();
   };
 
   const detailDate = Number.isNaN(new Date(article.date).getTime())
@@ -155,24 +168,13 @@ export default function PostCard({ article, first = false }) {
             aria-modal="true"
             aria-label={article.title}
             style={{ transform: dragY ? `translateY(${dragY}px)` : undefined, transition: dragging ? "none" : undefined }}
+            onPointerDown={startDrag}
+            onPointerMove={moveDrag}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
           >
-            <div
-              className="post-detail-grab"
-              role="button"
-              tabIndex={0}
-              aria-label="Aşağı çekerek kapat"
-              onPointerDown={startDrag}
-              onPointerMove={moveDrag}
-              onPointerUp={endDrag}
-              onPointerCancel={endDrag}
-              onKeyDown={event => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  closeDetail();
-                }
-              }}
-            >
-              <span aria-hidden="true" />
+            <div className="post-detail-grab" aria-hidden="true">
+              <span />
             </div>
             <header className="post-head post-detail-head">
               <span className="post-avatar" aria-hidden="true">FX</span>
