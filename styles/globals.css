@@ -1119,3 +1119,7 @@ a{-webkit-touch-callout:none}
   .nav a{transition:color .15s}
   .nav a:hover{color:var(--brand)}
 }
+
+/* ---------- Acilis: zemin rengi ilk boyamadan itibaren temayla ayni ---------- */
+html{background:var(--bg)}
+body{background:var(--bg)}

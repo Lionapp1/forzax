@@ -107,10 +107,13 @@ const structuredData = {
   ]
 };
 
+const THEME_INIT = `(function(){try{var s=JSON.parse(localStorage.getItem('forzax.set')||'{}');var t=s.theme||'system';var dark=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.style.background=dark?'#171114':'#faf5ec';var metas=document.querySelectorAll('meta[name="theme-color"]');metas.forEach(function(m){m.remove();});var meta=document.createElement('meta');meta.name='theme-color';meta.content=dark?'#171114':'#faf5ec';document.head.appendChild(meta);}catch(e){}})();`;
+
 export default function RootLayout({ children }) {
   return (
     <html lang="tr" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
         <Providers>
           <link rel="preconnect" href="https://hlkiurt3.rocketcdn.com" />
           <link rel="preconnect" href="https://i.ytimg.com" />
