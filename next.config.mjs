@@ -1,7 +1,8 @@
 /** @type {import('next').NextConfig} */
+// Web/PWA normal (SSR) calisir; statik export yalnizca APK derlemesinde (CAPACITOR_EXPORT=1) acilir.
+const exportForApk = process.env.CAPACITOR_EXPORT === "1";
 const nextConfig = {
-  output: "export",
-  trailingSlash: true,
+  ...(exportForApk ? { output: "export", trailingSlash: true } : {}),
   poweredByHeader: false,
   reactStrictMode: true,
   async headers() {

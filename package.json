@@ -9,7 +9,9 @@
     "dev": "next dev -H 127.0.0.1",
     "build": "next build",
     "start": "next start -H 127.0.0.1",
-    "news": "node scripts/fetch-news.js"
+    "news": "node scripts/fetch-news.js",
+    "build:apk": "CAPACITOR_EXPORT=1 next build",
+    "apk": "npm run build:apk && npx cap sync android"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
