@@ -30,6 +30,18 @@ export default function VideoReels({ videos }) {
     scrubbingRef.current = false;
   }, [active, videos]);
 
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("v");
+    if (!id) return;
+    const index = videos.findIndex(video => video.id === id);
+    if (index <= 0) return;
+    setActive(index);
+    requestAnimationFrame(() => {
+      const feed = feedRef.current;
+      if (feed) feed.scrollTop = index * feed.clientHeight;
+    });
+  }, [videos]);
+
   const sendTo = (index, func, args = []) => {
     const win = frameRefs.current[index]?.contentWindow;
     if (!win) return;
