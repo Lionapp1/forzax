@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { CATS } from "../lib/articles";
 import { ALL } from "../lib/news";
 import { SITE_URL } from "../lib/site";

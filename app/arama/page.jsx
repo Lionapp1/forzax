@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { ALL, toClientArticle } from "../../lib/news";
 import SearchClient from "../../components/SearchClient";
 
@@ -7,7 +8,10 @@ export const metadata = {
   robots: { index: false, follow: true }
 };
 
-export default async function SearchPage({ searchParams }) {
-  const { q } = await searchParams;
-  return <SearchClient initialQ={typeof q === "string" ? q : ""} all={ALL.map(toClientArticle)} />;
+export default function SearchPage() {
+  return (
+    <Suspense fallback={null}>
+      <SearchClient all={ALL.map(toClientArticle)} />
+    </Suspense>
+  );
 }

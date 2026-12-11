@@ -7,6 +7,14 @@ import NewsRow from "./NewsRow";
 
 export default function SearchClient({ initialQ, all }) {
   const [q, setQ] = useState(initialQ || "");
+  useEffect(() => {
+    if (initialQ) return;
+    try {
+      const fromUrl = new URLSearchParams(window.location.search).get("q");
+      if (fromUrl) setQ(fromUrl);
+    } catch (_) {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const L = q.trim().toLocaleLowerCase("tr");
   const popular = ["Osimhen", "Okan Buruk", "Barış Alper", "Transfer", "U19", "Süper Lig", "Şampiyonlar Ligi"];
   const list = L ? all.filter(a => (a.title + " " + a.dek + " " + (a.body || []).join(" ")).toLocaleLowerCase("tr").includes(L)) : [];

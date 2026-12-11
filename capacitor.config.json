@@ -1,0 +1,7 @@
+{
+  "appId": "com.forzax.galatasaray",
+  "appName": "ForzaX",
+  "webDir": "out",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false }
+}
