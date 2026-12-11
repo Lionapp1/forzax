@@ -129,8 +129,31 @@ export default function VideoReels({ videos }) {
     if (total > 0) sendTo(active, "seekTo", [value * total, true]);
   };
 
+  const scrollToSlide = index => {
+    const feed = feedRef.current;
+    if (!feed || !feed.clientHeight) return;
+    const clamped = Math.min(videos.length - 1, Math.max(0, index));
+    feed.scrollTo({ top: clamped * feed.clientHeight, behavior: "smooth" });
+  };
+
+  const onFeedKeyDown = event => {
+    if (event.key === "ArrowDown" || event.key === "PageDown") {
+      event.preventDefault();
+      scrollToSlide(active + 1);
+    } else if (event.key === "ArrowUp" || event.key === "PageUp") {
+      event.preventDefault();
+      scrollToSlide(active - 1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      scrollToSlide(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      scrollToSlide(videos.length - 1);
+    }
+  };
+
   return (
-    <div className="reels-feed" ref={feedRef} onScroll={onScroll} aria-label="Reels videoları">
+    <div className="reels-feed" ref={feedRef} onScroll={onScroll} onKeyDown={onFeedKeyDown} tabIndex={0} aria-label="Reels videoları">
       {videos.map((video, index) => {
         const nearActive = Math.abs(index - active) <= 1;
         const isActive = index === active;
@@ -158,6 +181,9 @@ export default function VideoReels({ videos }) {
                   <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" />
                   {isActive && hasInfo && (
                     <span className="reel-center-icon"><Icon name="i-play" /></span>
+                  )}
+                  {isActive && !hasInfo && (
+                    <span className="reel-spinner" aria-hidden="true" />
                   )}
                 </div>
               )}
