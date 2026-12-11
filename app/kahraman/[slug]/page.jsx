@@ -44,6 +44,7 @@ export default async function HeroDetailPage({ params }) {
     <>
       <Link className="btn hero-back" href="/kahramanlar">‹ Tüm kahramanlar</Link>
       <section className="hero-detail-head" style={{ background: hero.gradient }}>
+        {hero.image && <img className="hero-detail-img" src={hero.image} alt="" />}
         <span className="tag">{roleLabel(hero.role)}</span>
         <h1>{hero.name}</h1>
         <p>{hero.title}</p>
@@ -66,6 +67,19 @@ export default async function HeroDetailPage({ params }) {
           <p className="emblem-talent"><b>{emblem.talent}</b> — {emblem.talentDesc}</p>
         </section>
       </div>
+
+      {hero.build && (
+        <section className="panel hero-section" aria-labelledby="hero-build-title">
+          <div className="ph" id="hero-build-title"><Icon name="i-swaps" /> Önerilen build</div>
+          <p className="build-line"><b>Savaş büyüsü:</b> {hero.build.spell || "—"}</p>
+          <p className="build-line"><b>Emblem dizilimi:</b> {hero.build.emblems.join(" · ") || "—"}</p>
+          <div className="counter-chips">
+            {hero.build.items.map(item => (
+              <Link key={item} className="chip" href={`/esyalar?q=${encodeURIComponent(item)}`}>{item}</Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="panel hero-section" aria-labelledby="hero-abilities-title">
         <div className="ph" id="hero-abilities-title"><Icon name="i-bolt" /> Yetenekler</div>

@@ -13,7 +13,8 @@ const EXPLORE_LINKS = [
   { href: "/kahramanlar?role=fighter", label: "Savaşçı", icon: "i-ball" },
   { href: "/kahramanlar?role=tank", label: "Tank", icon: "i-shield" },
   { href: "/kahramanlar?role=support", label: "Destek", icon: "i-heart" },
-  { href: "/reels", label: "Reels", icon: "i-play" }
+  { href: "/reels", label: "Reels", icon: "i-play" },
+  { href: "/esyalar", label: "Eşyalar", icon: "i-grid" }
 ];
 
 const CORPORATE_LINKS = [

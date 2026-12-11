@@ -21,6 +21,7 @@ export default function sitemap() {
     { url: `${SITE_URL}/kesfet`, lastModified: latest, changeFrequency: "hourly", priority: 0.9, images: [image] },
     { url: `${SITE_URL}/reels`, lastModified: latest, changeFrequency: "hourly", priority: 0.85, images: [image] },
     { url: `${SITE_URL}/kahramanlar`, lastModified: latest, changeFrequency: "weekly", priority: 0.9, images: [image] },
+    { url: `${SITE_URL}/esyalar`, lastModified: latest, changeFrequency: "weekly", priority: 0.8, images: [image] },
     ...["hakkimizda", "iletisim", "gizlilik-politikasi", "kullanim-sartlari"].map(path => ({
       url: `${SITE_URL}/${path}`,
       lastModified: now,

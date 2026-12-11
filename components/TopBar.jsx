@@ -9,6 +9,7 @@ const NAV = [["/", "Ana sayfa"], ["/kahramanlar", "Kahramanlar"], ["/reels", "Re
 const PAGE_TITLES = {
   "/ayarlar": "Okuma ayarları",
   "/kahramanlar": "Kahramanlar",
+  "/esyalar": "Eşyalar",
   "/reels": "Reels"
 };
 
