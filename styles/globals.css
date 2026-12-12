@@ -1326,3 +1326,9 @@ body{background:var(--bg)}
 .pull-bar-inner{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .15s}
 .pull-bar .pull-ring{width:20px;height:20px}
 .pull-bar .pull-label{font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--text-2)}
+
+/* ---------- Yenileme gostergesi: aslan pencesi ---------- */
+.pull-claw{position:fixed;top:calc(var(--topbar-h) + env(safe-area-inset-top) + 6px);left:50%;z-index:120;width:56px;height:56px;border-radius:50%;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-lg);display:grid;place-items:center;pointer-events:none;will-change:transform,opacity}
+.pull-claw svg{width:32px;height:32px}
+.pull-claw path{fill:none;stroke:var(--brand);stroke-width:3.4;stroke-linecap:round}
+.pull-claw svg.spin{animation:pullSpin .8s linear infinite}

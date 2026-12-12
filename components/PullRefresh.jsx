@@ -3,9 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
-const MAX_H = 44;
-const READY_H = 30;
-const CIRC = 2 * Math.PI * 11;
+const THRESHOLD = 72;
 
 export default function PullRefresh() {
   const router = useRouter();
@@ -30,15 +28,15 @@ export default function PullRefresh() {
       if (window.scrollY > 0) { startY.current = null; setPull(0); return; }
       const d = e.touches[0].clientY - startY.current;
       deltaRef.current = d;
-      if (d > 0) setPull(Math.min(d * 0.45, MAX_H));
+      if (d > 0) setPull(Math.min(d * 0.55, THRESHOLD + 18));
     };
     const onEnd = () => {
       const d = deltaRef.current;
       startY.current = null;
       deltaRef.current = 0;
-      if (d * 0.45 >= READY_H && !busy) {
+      if (d * 0.55 >= THRESHOLD * 0.75 && !busy) {
         setBusy(true);
-        setPull(MAX_H);
+        setPull(THRESHOLD);
         router.refresh();
         setTimeout(() => { setBusy(false); setPull(0); }, 900);
       } else {
@@ -58,32 +56,26 @@ export default function PullRefresh() {
     };
   }, [busy, router, enabled]);
 
-  if (!enabled) return null;
-  const progress = Math.min(1, pull / READY_H);
-  const ready = progress >= 1;
-  const height = busy ? MAX_H : pull;
-  const showText = pull > 10 || busy;
+  if (!enabled || (!pull && !busy)) return null;
+  const progress = Math.min(1, pull / THRESHOLD);
+  const y = busy ? 16 : pull * 0.38;
+  const scale = busy ? 1 : 0.82 + progress * 0.18;
 
   return (
     <div
-      className={"pull-bar" + (busy || pull === 0 ? " settling" : "")}
-      style={{ height }}
+      className="pull-claw"
+      style={{ transform: `translate(-50%, ${y}px) scale(${scale})`, opacity: busy ? 1 : Math.min(1, pull / 26) }}
       aria-hidden="true"
     >
-      <span className="pull-line" style={{ width: `${progress * 100}%` }} />
-      <div className="pull-bar-inner" style={{ opacity: showText ? 1 : 0 }}>
-        <svg className="pull-ring" viewBox="0 0 28 28">
-          <circle className="pull-ring-bg" cx="14" cy="14" r="11" />
-          <circle
-            className={"pull-ring-fg" + (busy ? " spin" : "")}
-            cx="14"
-            cy="14"
-            r="11"
-            strokeDasharray={CIRC}
-            strokeDashoffset={busy ? CIRC * 0.3 : CIRC * (1 - progress)}
-          />
-        </svg>
-      </div>
+      <svg
+        viewBox="0 0 36 36"
+        className={busy ? "spin" : ""}
+        style={busy ? undefined : { transform: `rotate(${progress * 270}deg)` }}
+      >
+        <path d="M11 5 C16 13 16 23 11 31" />
+        <path d="M18 3.5 C23 13 23 23 18 32.5" />
+        <path d="M25 5 C30 13 30 23 25 31" />
+      </svg>
     </div>
   );
 }
