@@ -83,7 +83,6 @@ export default function PullRefresh() {
             strokeDashoffset={busy ? CIRC * 0.3 : CIRC * (1 - progress)}
           />
         </svg>
-        <span className="pull-label">{busy ? "Yenileniyor" : ready ? "Bırak" : "Yenilemek için çek"}</span>
       </div>
     </div>
   );
