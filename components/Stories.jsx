@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Icon from "./Icon";
 import { CATS } from "../lib/articles";
 
@@ -17,6 +18,7 @@ const GROUPS = [
 ];
 
 export default function Stories({ articles }) {
+  const router = useRouter();
   const stories = useMemo(() => {
     const sorted = [...articles].sort((a, b) => new Date(b.date) - new Date(a.date));
     return GROUPS
@@ -101,7 +103,8 @@ export default function Stories({ articles }) {
     if (!open || paused) return;
     const timer = setTimeout(next, 5000);
     return () => clearTimeout(timer);
-  });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, paused, slideIndex, storyIndex]);
 
   if (!stories.length) return null;
 
@@ -124,6 +127,16 @@ export default function Stories({ articles }) {
               onMouseLeave={() => setPaused(false)}
               onFocus={() => setPaused(true)}
               onBlur={() => setPaused(false)}
+              onTouchStart={() => setPaused(true)}
+              onTouchEnd={() => setPaused(false)}
+              onClick={event => {
+                if (event.target.closest("button, a")) return;
+                const rect = event.currentTarget.getBoundingClientRect();
+                const ratio = (event.clientX - rect.left) / rect.width;
+                if (ratio < 0.3) prev();
+                else if (ratio > 0.7) next();
+                else { const id = slide.id; close(); router.push(`/haber/${id}`); }
+              }}
             >
               <div className="story-progress" aria-hidden="true">
                 {story.slides.map((item, index) => (

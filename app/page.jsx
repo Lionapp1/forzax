@@ -28,7 +28,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Stories articles={ALL.map(toStoryArticle)} />
+      <Stories articles={allArticles.map(toStoryArticle)} />
       {matchToday && <MatchdayBanner match={matchToday} href={matchHref ? `/haber/${matchHref}` : "/fikstur"} bgUrl={stadiumImage(1400)} />}
 
       <div className="social-feed">
