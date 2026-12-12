@@ -187,8 +187,8 @@ async function fetchFeed(feed) {
   }
 
   // Supabase bagliysa haberler oraya yazilir; news.json yazilmaz (bosa deploy yok).
-  const SB_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/+$/, "");
-  const SB_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+  const SB_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim().replace(/\s+/g, "").replace(/\/+$/, "");
+  const SB_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim().replace(/\s+/g, "");
   if (SB_URL && SB_KEY) {
     const rows = items.map(a => ({
       id: a.id, cat: a.cat, badge: a.badge || "", badge_cls: a.badgeCls || "", renk: a.renk || "",
