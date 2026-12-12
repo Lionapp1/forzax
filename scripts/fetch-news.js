@@ -394,19 +394,31 @@ async function syncLeagueData() {
 
 
 /* ---------- Tam metin zenginlestirme: RSS ozeti yerine haberin tam govdesi ---------- */
+const JUNK_PARA =
+  /çerez|cookie|tüm hakları saklıdır|copyright|reklam|devamını? (için )?(okumak|izlemek)?\s*için\s*tıklayın|haberin devamı için|detaylar için tıklayın|tıklayınız|tıklayın\b|fotoğraf\s*:|kaynak\s*:|bizi takip edin|abone ol|ilginizi çekebilir|benzer haberler|sosyal medyada|paylaş\s*:/i;
+
 function extractParagraphs(html) {
   const out = [];
   for (const m of String(html || "").matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)) {
     const text = stripHtml(m[1]).replace(/\s+/g, " ").trim();
     if (text.length < 40) continue;
-    if (/çerez|cookie|tüm hakları saklıdır|copyright|reklam/i.test(text)) continue;
+    if (JUNK_PARA.test(text)) continue;
     if (out.length && out[out.length - 1] === text) continue;
     out.push(text);
   }
   return out;
 }
 
+function cleanDek(text) {
+  return String(text || "")
+    .replace(/(devamı için tıklayınız|haberin devamı için tıklayın|detaylar için tıklayın|devamını okumak için tıklayın|devamı için tıklayın)[.\s…]*$/i, "")
+    .replace(/\s*…\s*$/, ".")
+    .replace(/\s*\.{3}\s*$/, ".")
+    .trim();
+}
+
 async function enrichItem(item) {
+  item = { ...item, dek: cleanDek(item.dek) };
   if (!item.url) return item;
   try {
     const res = await fetch(item.url, {
