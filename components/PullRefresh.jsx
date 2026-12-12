@@ -57,7 +57,7 @@ export default function PullRefresh() {
   }, [busy, router, enabled]);
 
   if (!enabled || (!pull && !busy)) return null;
-  const progress = Math.min(1, pull / THRESHOLD);
+  const progress = Math.min(1, pull / 44);
   const y = busy ? 10 : pull * 0.16;
   const scale = busy ? 1 : 0.86 + progress * 0.12;
 
