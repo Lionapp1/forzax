@@ -5,7 +5,6 @@ import Link from "next/link";
 import Icon from "./Icon";
 import { useApp } from "./Providers";
 import { getProfile, setProfile } from "../lib/profile";
-import { VAPID_PUBLIC_KEY, urlBase64ToUint8Array, saveSubscription, deleteSubscription } from "../lib/push";
 
 function Switch({ checked, onChange, label }) {
   return (
@@ -29,14 +28,10 @@ function SectionTitle({ icon, children }) {
 export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
   const app = useApp();
   const [favHero, setFavHero] = useState("");
-  const [perm, setPerm] = useState("default");
 
   useEffect(() => {
     const p = getProfile();
     setFavHero(p.favHero || "");
-    if (!("Notification" in window)) { setPerm("unsupported"); return; }
-    setPerm(Notification.permission);
-    if (Notification.permission === "denied" && app.notify) app.setNotify(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -46,57 +41,6 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
     setProfile({ favHero: slug });
     app.toast(slug ? "Favori futbolcu güncellendi" : "Favori futbolcu kaldırıldı");
   }
-
-  async function toggleNotify(next) {
-    if (!next) {
-      app.setNotify(false);
-      try {
-        const reg = await navigator.serviceWorker.ready;
-        const sub = await reg.pushManager.getSubscription();
-        if (sub) {
-          await deleteSubscription(sub.endpoint);
-          await sub.unsubscribe();
-        }
-      } catch (_) {}
-      app.toast("Bildirimler kapatıldı");
-      return;
-    }
-    if (!("Notification" in window) || !("pushManager" in window)) {
-      app.toast("Bu cihaz bildirimleri desteklemiyor");
-      return;
-    }
-    let permission = Notification.permission;
-    if (permission === "default") {
-      permission = await Notification.requestPermission();
-      setPerm(permission);
-    }
-    if (permission === "denied") {
-      app.toast("Tarayıcı bildirimi engelliyor — cihaz ayarlarından açabilirsin");
-      return;
-    }
-    if (permission !== "granted") return;
-    try {
-      const reg = await navigator.serviceWorker.ready;
-      let sub = await reg.pushManager.getSubscription();
-      if (!sub) {
-        sub = await reg.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
-        });
-      }
-      await saveSubscription(sub);
-    } catch (_) {
-      // Abonelik kurulamasa da yerel bildirimler acik kalir
-    }
-    app.setNotify(true);
-    app.toast("Bildirimler açıldı");
-  }
-
-  const permText =
-    perm === "granted" ? "İzin verildi — yeni haberlerde bildirim alırsın"
-    : perm === "denied" ? "Tarayıcıda engelli — cihaz ayarlarından açabilirsin"
-    : perm === "unsupported" ? "Bu cihaz bildirimleri desteklemiyor"
-    : "Açarsan tarayıcı izin isteyecek";
 
   function resetAll() {
     try {
@@ -109,6 +53,7 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
     ["/kesfet", "Gündem (Keşfet)", "i-news", "Maç, transfer, U19 ve gündem"],
     ["/kadro", "Kadro & Yönetim", "i-shield", "Oyuncular, Okan Buruk ve başkan"],
     ["/fikstur", "Fikstür & Puan Durumu", "i-cal", "Maçlar, sonuçlar ve lig tablosu"],
+    ["/bildirimler", "Bildirimler", "i-bell", "Yeni haber bildirimleri"],
     ["/kayitli", "Kaydedilenler", "i-bookmark", `${app.bookmarks.length} kayıt`],
     ["/hakkimizda", "Hakkımızda", "i-star", "ForzaX nedir?"],
     ["/gizlilik-politikasi", "Gizlilik ve KVKK", "i-shield", "Verilerin bu cihazda kalır"]
@@ -181,15 +126,6 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
             <Icon name="i-chevron" />
           </Link>
         )}
-      </section>
-
-      <section className="panel settings-card" aria-labelledby="notif-title">
-        <SectionTitle icon="i-bolt">Bildirimler</SectionTitle>
-        <div className="setting-row" style={{ borderTop: 0, paddingTop: 4 }}>
-          <span><b><Icon name="i-bolt" small />Yeni haber bildirimi</b><small>{permText}</small></span>
-          <Link className="link" href="/bildirimler">Sayfa<Icon name="i-chevron" small /></Link>
-          <Switch checked={app.notify} onChange={toggleNotify} label="Bildirimler" />
-        </div>
       </section>
 
       <section className="panel settings-card" aria-labelledby="data-title">

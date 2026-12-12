@@ -8,7 +8,7 @@ import { VAPID_PUBLIC_KEY, urlBase64ToUint8Array, saveSubscription, deleteSubscr
 import { getNotifState, subscribeNotifs, markRead, markAllRead, clearAll } from "../lib/notifications";
 import { useRouter } from "next/navigation";
 
-export default function NotificationsClient({ latest }) {
+export default function NotificationsClient() {
   const app = useApp();
   const router = useRouter();
   const [inbox, setInbox] = useState([]);
@@ -81,22 +81,6 @@ export default function NotificationsClient({ latest }) {
     app.toast("Bildirimler açıldı");
   }
 
-  async function sendTest() {
-    try {
-      const reg = await navigator.serviceWorker.ready;
-      await reg.showNotification("ForzaX — Test bildirimi", {
-        body: "Bildirimler çalışıyor. Yeni haberler burada belirecek.",
-        icon: "/icon-192.png",
-        badge: "/icon-192.png",
-        tag: "forzax-test",
-        data: { url: "/" }
-      });
-      app.toast("Test bildirimi gönderildi");
-    } catch (_) {
-      app.toast("Bildirim gösterilemedi");
-    }
-  }
-
   const statusText = !supported
     ? "Bu cihaz bildirimleri desteklemiyor"
     : perm === "denied"
@@ -128,9 +112,6 @@ export default function NotificationsClient({ latest }) {
             <span />
           </button>
         </div>
-        {subscribed && (
-          <button type="button" className="danger-btn" onClick={sendTest}>Test bildirimi gönder</button>
-        )}
       </section>
 
       <section aria-labelledby="inbox-title">
@@ -166,32 +147,6 @@ export default function NotificationsClient({ latest }) {
         )}
       </section>
 
-      <section className="panel notif-card" aria-labelledby="notif-how-title">
-        <div className="ph" id="notif-how-title"><Icon name="i-bolt" small /> Nasıl çalışır?</div>
-        <ol className="notif-steps">
-          <li>Akışı her 5 dakikada bir kontrol ederiz; yeni haber düşerse telefonuna bildirim gelir.</li>
-          <li>Bildirime dokununca haber doğrudan açılır.</li>
-          <li>İstediğin an buradan kapatabilirsin; izin tarayıcı ayarlarından da geri alınabilir.</li>
-        </ol>
-      </section>
-
-      <section aria-labelledby="notif-latest-title">
-        <div className="section-h">
-          <h2 id="notif-latest-title"><Icon name="i-news" small /> Son Bildirim Haberleri</h2>
-        </div>
-        <div className="notif-list">
-          {latest.map(a => (
-            <Link key={a.id} href={`/haber/${a.id}`} className="notif-row">
-              <span className="notif-row-main">
-                <b>{a.title}</b>
-                <small>{a.source || "ForzaX"} · {a.dateText}</small>
-              </span>
-              <Icon name="i-chevron" />
-            </Link>
-          ))}
-        </div>
-        <p className="note">Yeni haber bildirimi bu listedeki gibi, haberin başlığıyla telefonuna düşer.</p>
-      </section>
     </div>
   );
 }
