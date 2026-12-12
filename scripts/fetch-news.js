@@ -384,10 +384,10 @@ async function syncLeagueData() {
     await upsert("standings", standings.map(r => ({ ...r, updated_at: nowIso })));
     await upsert("scorers", scorers.map(r => ({ ...r, updated_at: nowIso })));
     await upsert("fixtures", fixtures.map(r => ({ ...r, updated_at: nowIso })));
-    console.log(`Lig verisi Supabase'de: ${standings.length} takim, ${scorers.length} golcu, ${fixtures.length} mac, ${transfers.length} transfer.`);
+    console.log(`Lig verisi Supabase'de: ${standings.length} takim, ${scorers.length} golcu, ${fixtures.length} mac.`);
   } else {
     const outPath = path.join(__dirname, "..", "public", "standings.json");
-    fs.writeFileSync(outPath, JSON.stringify({ updatedAt: new Date().toISOString(), standings, scorers, fixtures, transfers }, null, 2) + "\n");
+    fs.writeFileSync(outPath, JSON.stringify({ updatedAt: new Date().toISOString(), standings, scorers, fixtures }, null, 2) + "\n");
     console.log(`Lig verisi standings.json'a yazildi: ${standings.length} takim, ${scorers.length} golcu, ${fixtures.length} mac.`);
   }
 }
