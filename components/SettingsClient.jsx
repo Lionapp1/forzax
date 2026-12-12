@@ -5,6 +5,7 @@ import Link from "next/link";
 import Icon from "./Icon";
 import { useApp } from "./Providers";
 import { getProfile, setProfile } from "../lib/profile";
+import { VAPID_PUBLIC_KEY, urlBase64ToUint8Array, saveSubscription, deleteSubscription } from "../lib/push";
 
 function Switch({ checked, onChange, label }) {
   return (
@@ -49,10 +50,18 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
   async function toggleNotify(next) {
     if (!next) {
       app.setNotify(false);
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        const sub = await reg.pushManager.getSubscription();
+        if (sub) {
+          await deleteSubscription(sub.endpoint);
+          await sub.unsubscribe();
+        }
+      } catch (_) {}
       app.toast("Bildirimler kapatıldı");
       return;
     }
-    if (!("Notification" in window)) {
+    if (!("Notification" in window) || !("pushManager" in window)) {
       app.toast("Bu cihaz bildirimleri desteklemiyor");
       return;
     }
@@ -66,19 +75,21 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
       return;
     }
     if (permission !== "granted") return;
-    app.setNotify(true);
-    app.toast("Bildirimler açıldı");
     try {
       const reg = await navigator.serviceWorker.ready;
-      await reg.showNotification("ForzaX", {
-        body: "Bildirimler aktif. Yeni haberler burada belirecek.",
-        icon: "/icon-192.png",
-        badge: "/icon-192.png",
-        tag: "forzax-test"
-      });
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        sub = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+        });
+      }
+      await saveSubscription(sub);
     } catch (_) {
-      try { new Notification("ForzaX — Bildirimler aktif"); } catch (_) {}
+      // Abonelik kurulamasa da yerel bildirimler acik kalir
     }
+    app.setNotify(true);
+    app.toast("Bildirimler açıldı");
   }
 
   const permText =

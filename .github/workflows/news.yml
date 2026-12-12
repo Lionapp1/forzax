@@ -18,10 +18,14 @@ jobs:
         with:
           node-version: 20
 
+      - name: Bağımlılıkları kur
+        run: npm ci --omit=dev
+
       - name: RSS beslemelerinden haber çek
         env:
           SUPABASE_URL: ${{ secrets.SUPABASEURL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASEKEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPIDKEY }}
         run: node scripts/fetch-news.js
 
       - name: Değişiklik varsa işle (Vercel otomatik dağıtır)

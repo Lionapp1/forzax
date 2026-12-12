@@ -13,6 +13,11 @@ export default function NewsUpdateChecker({ currentAt }) {
 
   const tryLocalNotification = useCallback(async () => {
     if (notifiedRef.current || !("Notification" in window) || Notification.permission !== "granted") return;
+    try {
+      const reg0 = await navigator.serviceWorker.ready;
+      const existing = await reg0.pushManager.getSubscription();
+      if (existing) { notifiedRef.current = true; return; }
+    } catch (_) {}
     notifiedRef.current = true;
     const options = {
       body: "Gündem güncellendi. Okumak için uygulamaya dönün.",

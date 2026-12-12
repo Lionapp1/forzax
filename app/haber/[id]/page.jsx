@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CATS } from "../../../lib/articles";
 import { ALL, getArticleById } from "../../../lib/news";
-import { getTransfers, matchTransfers, transferStatus } from "../../../lib/transfers";
 
 export const revalidate = 60;
 import Icon from "../../../components/Icon";
@@ -154,9 +153,6 @@ export default async function ArticlePage({ params }) {
     </Fragment>
   ));
 
-  const transfers = await getTransfers();
-  const matchedTransfers = matchTransfers(`${a.title} ${a.dek || ""}`, transfers);
-
   const formatDate = value => {
     const date = new Date(value);
     return Number.isNaN(date.getTime())
@@ -225,21 +221,6 @@ export default async function ArticlePage({ params }) {
           <div className="tm">{a.score.a}</div>
           <div className="num">{a.score.n}<small>{a.score.lig}</small></div>
           <div className="tm">{a.score.b}</div>
-        </div>
-      )}
-      {matchedTransfers.length > 0 && (
-        <div className="transfer-box detail" aria-label="Transfer bilgisi">
-          <div className="ph"><Icon name="i-swaps" small /> Transfer bilgisi <Link className="link" href="/transferler" style={{ marginLeft: "auto" }}>Tümü<Icon name="i-chevron" small /></Link></div>
-          {matchedTransfers.map(t => (
-            <div className="transfer-row" key={t.id}>
-              <span className="transfer-arrow" aria-hidden="true"><Icon name="i-swaps" small /></span>
-              <span className="transfer-main">
-                <b>{t.player}</b>
-                <small>{t.kind === "in" || t.kind === "loan_in" ? `${t.club} → Galatasaray` : `Galatasaray → ${t.club}`}{t.date_text ? ` · ${t.date_text}` : ""}</small>
-              </span>
-              <span className="transfer-status">{transferStatus(t)}</span>
-            </div>
-          ))}
         </div>
       )}
       <ArticleBody>{body}</ArticleBody>

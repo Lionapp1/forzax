@@ -31,16 +31,17 @@ const OUT = path.join(__dirname, "..", "public", "news.json");
 /* Yalnızca A takımı ve U19 futbol haberleri: diğer branşlar ve kulüp/idari haberler dışlanır. */
 const OTHER_SPORT = /basketbol|voleybol|hentbol|sutopu|su-sporlari|atletizm|e-?spor|tenis|golf|formula|motosiklet|kad[ıi]n[- ]?futbol|kadin-futbol|kad[ıi]nlar|kadinlar/i;
 const NOISE = /divan kurulu|genel kurul|kongre|vefat|başsağlığı|bilet|sponsor|toplantı|camiadan|taraft[aı]r[ıi]n dikkatine|dikkatine|canlı izle|ücretsiz hd|all football|bahis/i;
-const GS = /galatasaray|\bgs\b|osimhen|ziyech|okan buruk|barış alper|torreira|muslera|sörloth|demiroviç|vlahoviç|ugochukwu|gabriel sara|deniz gül|uğurcan|sallai/i;
+const GS = /galatasaray|\bgs\b|osimhen|ziyech|okan buruk|barış alper|torreira|muslera|sörloth|demiroviç|vlahoviç|ugochukwu|gabriel sara|deniz gül|uğurcan|sallai|leão|leao|sané|sane|batrakov|nhaga|güner|guner|yunus akgün|abdülkerim|kaan ayhan|singo|jakobs|lemina|günay/i;
+const BLOCKED = /doğubayazıt|notbir|dogubayazit/i;
 const YOUTH = /u19|u-19|futbol altyap[ıi]s[ıi]|galatasaray akademisi|gs akademisi|a tak[ıi]m[ıi]/i;
 const FOOTBALL = /futbol|maç|gol|kadro|teknik direktör|süper lig|şampiyonlar ligi|türkiye kupas[ıi]|süper kupa|transfer|bonservis|forvet|kaleci|defans|orta saha/i;
 
 function isWanted(a, feed) {
   const source = a.title + " " + a.dek + " " + a.url;
-  if (OTHER_SPORT.test(source) || NOISE.test(source)) return false;
+  if (OTHER_SPORT.test(source) || NOISE.test(source) || BLOCKED.test(feed.source + " " + a.url)) return false;
   if (feed.official) return /\/haber\/futbol\//i.test(a.url) && !/kadin-futbol/i.test(a.url);
-  const headlineOrSlug = a.title + " " + a.url;
-  return GS.test(headlineOrSlug) && (FOOTBALL.test(source) || YOUTH.test(source));
+  // Resmi olmayan kaynaklarda takim/oyuncu adi BASLIKTA gecmeli (clickbait/agregator eleme)
+  return GS.test(a.title) && (FOOTBALL.test(source) || YOUTH.test(source));
 }
 
 /* Kategori sınıflandırması (önce transfer, sonra maç, kalanı gündem). */
@@ -365,7 +366,6 @@ async function syncLeagueData() {
   const standings = parseStandings(sl);
   const scorers = parseScorers(sl);
   const fixtures = parseGsFixtures(gs);
-  const transfers = parseTransfers(gs);
   if (standings.length < 10) throw new Error("Puan durumu ayristirilamadi");
 
   const SB_URL2 = (process.env.SUPABASE_URL || "").trim().replace(/\s+/g, "").replace(/\/+$/, "");
@@ -384,16 +384,10 @@ async function syncLeagueData() {
     await upsert("standings", standings.map(r => ({ ...r, updated_at: nowIso })));
     await upsert("scorers", scorers.map(r => ({ ...r, updated_at: nowIso })));
     await upsert("fixtures", fixtures.map(r => ({ ...r, updated_at: nowIso })));
-    try {
-      await upsert("transfers", transfers.map(r => ({ ...r, updated_at: nowIso })));
-    } catch (e) {
-      console.warn("Transferler atlandi (schema-3 calistirildi mi?): " + e.message);
-    }
     console.log(`Lig verisi Supabase'de: ${standings.length} takim, ${scorers.length} golcu, ${fixtures.length} mac, ${transfers.length} transfer.`);
   } else {
     const outPath = path.join(__dirname, "..", "public", "standings.json");
     fs.writeFileSync(outPath, JSON.stringify({ updatedAt: new Date().toISOString(), standings, scorers, fixtures, transfers }, null, 2) + "\n");
-    fs.writeFileSync(path.join(__dirname, "..", "public", "transfers.json"), JSON.stringify({ updatedAt: new Date().toISOString(), transfers }, null, 2) + "\n");
     console.log(`Lig verisi standings.json'a yazildi: ${standings.length} takim, ${scorers.length} golcu, ${fixtures.length} mac.`);
   }
 }
@@ -446,6 +440,49 @@ async function mapLimit(list, fn, limit) {
 const bodyChars = a => (a.body || []).join(" ").length;
 const fullScore = a => bodyChars(a) + (a.source === "Galatasaray.org" ? 400 : 0);
 
+
+const VAPID_PUBLIC = "BK3eDuCNFSiON2itahj-1Gif2LmAgxiQB3bfi91AdS89RhxvIfppTSF1hybumO14UM33K_hPp_TvE_K-41O5Hzk";
+
+async function sendPushNotifications(items) {
+  const SB_URL3 = (process.env.SUPABASE_URL || "").trim().replace(/\s+/g, "").replace(/\/+$/, "");
+  const SB_KEY3 = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim().replace(/\s+/g, "");
+  const VAPID_PRIV = (process.env.VAPID_PRIVATE_KEY || "").trim().replace(/\s+/g, "");
+  if (!SB_URL3 || !SB_KEY3 || !VAPID_PRIV) return;
+  let webpush;
+  try { webpush = require("web-push"); } catch (_) { console.warn("web-push kurulu degil, push atlandi."); return; }
+  webpush.setVapidDetails("https://github.com/Lionapp1/forzax", VAPID_PUBLIC, VAPID_PRIV);
+  const res = await fetch(`${SB_URL3}/rest/v1/subscriptions?select=endpoint,p256dh,auth`, {
+    headers: { apikey: SB_KEY3, Authorization: `Bearer ${SB_KEY3}` }
+  });
+  if (!res.ok) return;
+  const subs = await res.json();
+  if (!Array.isArray(subs) || !subs.length) { console.log("Push abonesi yok."); return; }
+  const first = items[0];
+  const payload = JSON.stringify({
+    title: "ForzaX — Yeni haberler var",
+    body: first ? first.title : "Gündem güncellendi.",
+    url: first ? `/haber/${first.id}` : "/",
+    tag: "forzax-news"
+  });
+  let sent = 0;
+  const dead = [];
+  for (const s of subs) {
+    try {
+      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 86400 });
+      sent++;
+    } catch (e) {
+      if (e.statusCode === 404 || e.statusCode === 410) dead.push(s.endpoint);
+    }
+  }
+  for (const ep of dead) {
+    await fetch(`${SB_URL3}/rest/v1/subscriptions?endpoint=eq.${encodeURIComponent(ep)}`, {
+      method: "DELETE",
+      headers: { apikey: SB_KEY3, Authorization: `Bearer ${SB_KEY3}` }
+    }).catch(() => {});
+  }
+  console.log(`Push gonderildi: ${sent} aboneye${dead.length ? `, ${dead.length} olu abone silindi` : ""}.`);
+}
+
 (async () => {
   console.log("ForzaX haber çekimi – " + new Date().toISOString());
   const settled = await Promise.allSettled(FEEDS.map(fetchFeed));
@@ -489,7 +526,12 @@ const fullScore = a => bodyChars(a) + (a.source === "Galatasaray.org" ? 400 : 0)
     kept.push(item);
   }
   kept.sort((a, b) => fullScore(b) - fullScore(a));
-  const fullOnly = kept.filter(a => a.source === "Galatasaray.org" || bodyChars(a) >= 240);
+  const fullOnly = kept.filter(a => {
+    if (a.source === "Galatasaray.org") return true;
+    if (bodyChars(a) < 240) return false;
+    if (/\?\s*$/.test(a.title) && bodyChars(a) < 500) return false;
+    return true;
+  });
   const chosen = (fullOnly.length >= 6 ? fullOnly : kept).slice(0, MAX_ITEMS);
   console.log(`Tam metin: ${fullOnly.length}/${kept.length} haber tam, ${chosen.length} secildi.`);
   const items = chosen;
@@ -534,6 +576,7 @@ const fullScore = a => bodyChars(a) + (a.source === "Galatasaray.org" ? 400 : 0)
       });
     } catch (_) {}
     console.log(`Supabase'e yazildi: ${rows.length} haber (news.json atlandi, deploy yok).`);
+    try { await sendPushNotifications(items); } catch (e) { console.warn("Push atlandi: " + e.message); }
     return;
   }
 

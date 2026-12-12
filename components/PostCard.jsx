@@ -6,11 +6,10 @@ import { Cover, Tag } from "./ArticleBits";
 import TimeAgo from "./TimeAgo";
 import PostActions from "./PostActions";
 import Icon from "./Icon";
-import { transferStatus } from "../lib/transfers";
 
 const LIKES_KEY = "forzax.postLikes";
 
-export default function PostCard({ article, first = false, transferInfo = [] }) {
+export default function PostCard({ article, first = false }) {
   const Heading = first ? "h1" : "h2";
   const [likes, setLikes] = useState([]);
   const [likesLoaded, setLikesLoaded] = useState(false);
@@ -55,20 +54,6 @@ export default function PostCard({ article, first = false, transferInfo = [] }) 
           <Link href={href}>{article.title}</Link>
         </Heading>
         {article.dek && <p className="post-dek">{article.dek}</p>}
-        {transferInfo.length > 0 && (
-          <div className="transfer-box" aria-label="Transfer bilgisi">
-            {transferInfo.map(t => (
-              <div className="transfer-row" key={t.id}>
-                <span className="transfer-arrow" aria-hidden="true"><Icon name="i-swaps" small /></span>
-                <span className="transfer-main">
-                  <b>{t.player}</b>
-                  <small>{t.kind === "in" || t.kind === "loan_in" ? `${t.club} → Galatasaray` : `Galatasaray → ${t.club}`}</small>
-                </span>
-                <span className="transfer-status">{transferStatus(t)}</span>
-              </div>
-            ))}
-          </div>
-        )}
         <Link className="post-readmore" href={href}>
           Haberi oku <Icon name="i-chevron" small />
         </Link>

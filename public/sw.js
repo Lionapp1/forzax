@@ -1,7 +1,7 @@
 /* ForzaX service worker: temel sayfaları önbelleğe alır, çevrimdışı okumayı destekler.
    Sayfa gezinmeleri her zaman önce ağdan gelir; önbellek yalnızca çevrimdışı yedeğidir.
    Yeni sürüm çıktığında eski önbellekler activate adımında silinir ve sayfa yenilenir. */
-const CACHE = "forzax-pwa-v48";
+const CACHE = "forzax-pwa-v49";
 const CORE = [
   "/",
   "/manifest.webmanifest",
@@ -90,6 +90,38 @@ self.addEventListener("fetch", event => {
         .catch(() => cached);
 
       return cached || network;
+    })
+  );
+});
+
+/* Web Push: yeni haber bildirimi */
+self.addEventListener("push", event => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (_) {}
+  const title = data.title || "ForzaX — Yeni haberler var";
+  const options = {
+    body: data.body || "Gündem güncellendi.",
+    icon: "/icon-192.png",
+    badge: "/icon-192.png",
+    tag: data.tag || "forzax-news",
+    data: { url: data.url || "/" }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || "/";
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
+      for (const client of list) {
+        if ("focus" in client) {
+          client.focus();
+          if ("navigate" in client) client.navigate(url).catch(() => {});
+          return undefined;
+        }
+      }
+      return clients.openWindow(url);
     })
   );
 });
