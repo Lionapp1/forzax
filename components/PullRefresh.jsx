@@ -28,7 +28,7 @@ export default function PullRefresh() {
       if (window.scrollY > 0) { startY.current = null; setPull(0); return; }
       const d = e.touches[0].clientY - startY.current;
       deltaRef.current = d;
-      if (d > 0) setPull(Math.min(d * 0.55, THRESHOLD + 18));
+      if (d > 0) setPull(Math.min(d * 0.45, THRESHOLD + 12));
     };
     const onEnd = () => {
       const d = deltaRef.current;
@@ -58,8 +58,8 @@ export default function PullRefresh() {
 
   if (!enabled || (!pull && !busy)) return null;
   const progress = Math.min(1, pull / THRESHOLD);
-  const y = busy ? 16 : pull * 0.38;
-  const scale = busy ? 1 : 0.82 + progress * 0.18;
+  const y = busy ? 10 : pull * 0.16;
+  const scale = busy ? 1 : 0.86 + progress * 0.12;
 
   return (
     <div
