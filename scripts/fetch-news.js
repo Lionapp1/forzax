@@ -15,11 +15,15 @@ const FEEDS = [
   { url: "https://www.hurriyet.com.tr/rss/spor", source: "Hürriyet" },
   { url: "https://www.haberturk.com/rss", source: "Habertürk" },
   { url: "https://www.irthaber.com/rss", source: "İrthaber" },
+  { url: "https://www.aspor.com.tr/rss/anasayfa.xml", source: "A Spor" },
+  { url: "https://www.sabah.com.tr/rss/anasayfa.xml", source: "Sabah" },
+  { url: "https://news.google.com/rss/search?q=%22Galatasaray%20transfer%22&hl=tr&gl=TR&ceid=TR:tr", source: "Google Haberler Transfer", stripSuffix: true, limit: 6 },
+  { url: "https://news.google.com/rss/search?q=Osimhen%20Galatasaray&hl=tr&gl=TR&ceid=TR:tr", source: "Google Haberler Osimhen", stripSuffix: true, limit: 6 },
   { url: "https://www.odatv.com/rss", source: "Odatv" },
   { url: "https://www.milliyet.com.tr/rss/spor.xml", source: "Milliyet" }
 ];
 
-const MAX_ITEMS = 24;
+const MAX_ITEMS = 30;
 const MAX_AGE_DAYS = 21;
 const UA = "Mozilla/5.0 (compatible; ForzaXNewsBot/1.0; +https://github.com/Lionapp1/forzax)";
 const OUT = path.join(__dirname, "..", "public", "news.json");
