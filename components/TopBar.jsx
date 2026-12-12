@@ -16,7 +16,7 @@ const PAGE_TITLES = {
   "/bildirimler": "Bildirimler"
 };
 
-export default function TopBar() {
+export default function TopBar({ initialNotifs = null }) {
   const rawPath = usePathname() || "/";
 
   const rawArticleId = rawPath.startsWith("/haber/") ? rawPath.split("/")[2] || "" : "";
@@ -35,6 +35,9 @@ export default function TopBar() {
   const interactedRef = useRef(false);
 
   useEffect(() => {
+    if (initialNotifs) {
+      try { mergeArticles(initialNotifs); } catch (_) {}
+    }
     const sync = () => setBadge(unreadCount());
     sync();
     const unsub = subscribeNotifs(sync);

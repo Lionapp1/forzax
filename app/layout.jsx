@@ -11,7 +11,7 @@ import Toast from "../components/Toast";
 import PwaRegister from "../components/PwaRegister";
 import NewsUpdateChecker from "../components/NewsUpdateChecker";
 import PullRefresh from "../components/PullRefresh";
-import { LIVE_AT } from "../lib/news";
+import { LIVE_AT, getLatestStubs } from "../lib/news";
 import { OG_IMAGE, RSS_ALTERNATE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SITE_VERIFICATION, SOCIAL_LINKS } from "../lib/site";
 
 export const metadata = {
@@ -110,7 +110,8 @@ const structuredData = {
 
 const THEME_INIT = `(function(){try{var s=JSON.parse(localStorage.getItem('forzax.set')||'{}');var t=s.theme||'system';var dark=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.style.background=dark?'#171114':'#faf5ec';var metas=document.querySelectorAll('meta[name="theme-color"]');metas.forEach(function(m){m.remove();});var meta=document.createElement('meta');meta.name='theme-color';meta.content=dark?'#171114':'#faf5ec';document.head.appendChild(meta);}catch(e){}})();`;
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const initialNotifs = await getLatestStubs(15).catch(() => null);
   return (
     <html lang="tr" suppressHydrationWarning>
       <body>
@@ -122,7 +123,7 @@ export default function RootLayout({ children }) {
           <link rel="preconnect" href="https://upload.wikimedia.org" />
           <IconSprites />
           <ReadingProgress />
-          <TopBar />
+          <TopBar initialNotifs={initialNotifs} />
           <main id="main" className="wrap page" tabIndex={-1}>
             <RouteView>{children}</RouteView>
           </main>
