@@ -105,32 +105,6 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
 
   return (
     <div className="settings-wrap">
-      <section className="panel settings-card" aria-labelledby="fav-title">
-        <SectionTitle icon="i-heart">Favori Futbolcum</SectionTitle>
-        <label className="profile-label" htmlFor="fav-player">Favori futbolcum</label>
-        <select
-          id="fav-player"
-          className="profile-select"
-          value={favHero}
-          onChange={e => saveFav(e.target.value)}
-        >
-          <option value="">Henüz seçilmedi</option>
-          {playersLite.map(h => <option key={h.slug} value={h.slug}>{h.name} — {h.pos}</option>)}
-        </select>
-        {fav && (
-          <Link className="fav-card" href="/kadro">
-            <span className="fav-img">
-              {fav.photo ? <img src={fav.photo} alt="" loading="lazy" /> : fav.name.charAt(0)}
-            </span>
-            <span className="fav-text">
-              <b>{fav.name}</b>
-              <small>{fav.pos} · {fav.nat}</small>
-            </span>
-            <Icon name="i-chevron" />
-          </Link>
-        )}
-      </section>
-
       <section className="panel settings-card" aria-labelledby="appearance-title">
         <SectionTitle icon="i-sun">Görünüm</SectionTitle>
 
@@ -170,6 +144,32 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
           />
         </div>
         <p className="sample-text" style={{ fontSize: app.fs }}>Örnek metin: Galatasaray, RAMS Park'ta taraftarıyla buluşuyor.</p>
+      </section>
+
+      <section className="panel settings-card" aria-labelledby="fav-title">
+        <SectionTitle icon="i-heart">Favori Futbolcum</SectionTitle>
+        <label className="profile-label" htmlFor="fav-player">Favori futbolcum</label>
+        <select
+          id="fav-player"
+          className="profile-select"
+          value={favHero}
+          onChange={e => saveFav(e.target.value)}
+        >
+          <option value="">Henüz seçilmedi</option>
+          {playersLite.map(h => <option key={h.slug} value={h.slug}>{h.name} — {h.pos}</option>)}
+        </select>
+        {fav && (
+          <Link className="fav-card" href="/kadro">
+            <span className="fav-img">
+              {fav.photo ? <img src={fav.photo} alt="" loading="lazy" /> : fav.name.charAt(0)}
+            </span>
+            <span className="fav-text">
+              <b>{fav.name}</b>
+              <small>{fav.pos} · {fav.nat}</small>
+            </span>
+            <Icon name="i-chevron" />
+          </Link>
+        )}
       </section>
 
       <section className="panel settings-card" aria-labelledby="notif-title">
