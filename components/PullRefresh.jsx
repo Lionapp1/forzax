@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
 const THRESHOLD = 72;
-const CIRC = 2 * Math.PI * 15;
+const CIRC = 2 * Math.PI * 11;
 
 export default function PullRefresh() {
   const router = useRouter();
@@ -60,26 +60,24 @@ export default function PullRefresh() {
   if (!enabled || (!pull && !busy)) return null;
   const progress = Math.min(1, pull / THRESHOLD);
   const ready = progress >= 0.75;
+  const height = busy ? 56 : Math.max(0, pull * 0.72);
+
   return (
-    <div className="pull-wrap" aria-hidden="true" style={{ opacity: pull > 6 || busy ? 1 : 0 }}>
-      <div
-        className="pull-ind"
-        style={{ transform: `translate(-50%, ${pull - 58}px) scale(${busy ? 1 : 0.86 + progress * 0.18})` }}
-      >
-        <svg className="pull-ring" viewBox="0 0 36 36">
-          <circle className="pull-ring-bg" cx="18" cy="18" r="15" />
+    <div className="pull-bar" style={{ height }} aria-hidden="true">
+      <div className="pull-bar-inner">
+        <svg className="pull-ring" viewBox="0 0 28 28">
+          <circle className="pull-ring-bg" cx="14" cy="14" r="11" />
           <circle
             className={"pull-ring-fg" + (busy ? " spin" : "")}
-            cx="18"
-            cy="18"
-            r="15"
+            cx="14"
+            cy="14"
+            r="11"
             strokeDasharray={CIRC}
-            strokeDashoffset={busy ? CIRC * 0.25 : CIRC * (1 - progress)}
+            strokeDashoffset={busy ? CIRC * 0.3 : CIRC * (1 - progress)}
           />
         </svg>
-        <span className="pull-arrow" style={{ transform: `rotate(${ready ? 180 : 0}deg)` }}>↓</span>
+        <span className="pull-label">{busy ? "Yenileniyor" : ready ? "Bırak, yenile" : "Yenilemek için çek"}</span>
       </div>
-      <span className="pull-label">{busy ? "Yenileniyor" : ready ? "Bırak, yenile" : "Yenilemek için çek"}</span>
     </div>
   );
 }

@@ -21,6 +21,7 @@ export default function Stories({ articles }) {
   const router = useRouter();
   const touchXRef = useRef(null);
   const swipeAtRef = useRef(0);
+  const suppressPopRef = useRef(false);
   const stories = useMemo(() => {
     const sorted = [...articles].sort((a, b) => new Date(b.date) - new Date(a.date));
     return GROUPS
@@ -95,8 +96,9 @@ export default function Stories({ articles }) {
     return () => {
       window.removeEventListener("popstate", onPop);
       try {
-        if (window.history.state && window.history.state.storyViewer) window.history.back();
+        if (!suppressPopRef.current && window.history.state && window.history.state.storyViewer) window.history.back();
       } catch (_) {}
+      suppressPopRef.current = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
@@ -142,6 +144,7 @@ export default function Stories({ articles }) {
                 if (event.target.closest("button, a")) return;
                 if (Date.now() - swipeAtRef.current < 450) return;
                 const id = slide.id;
+                suppressPopRef.current = true;
                 close();
                 router.push(`/haber/${id}`);
               }}            >
@@ -161,7 +164,7 @@ export default function Stories({ articles }) {
                 <p>{slide.dek}</p>
                 <div className="story-foot">
                   <span>{slide.source ? `${slide.source} · ` : ""}{CATS[slide.cat]?.ad || ""}</span>
-                  <Link className="btn solid" href={"/haber/" + slide.id} onClick={close}>Haberi aç</Link>
+                  <Link className="btn solid" href={"/haber/" + slide.id} onClick={() => { suppressPopRef.current = true; close(); }}>Haberi aç</Link>
                 </div>
               </div>
               <button type="button" className="story-nav prev" onClick={prev} aria-label="Önceki hikaye">‹</button>

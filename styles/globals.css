@@ -1309,3 +1309,12 @@ body{background:var(--bg)}
 @media (max-width:767px){
   .story-nav{width:44px;height:44px;top:42%;opacity:.9}
 }
+
+/* ---------- Pull-to-refresh: ust bara bagli bant ---------- */
+.pull-bar{position:fixed;top:calc(var(--topbar-h) + env(safe-area-inset-top));left:0;right:0;z-index:120;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:0 10px 24px rgba(60,30,10,.10);overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:0}
+.pull-bar-inner{display:flex;align-items:center;gap:10px;padding:10px 0 12px}
+.pull-ring{width:26px;height:26px;transform:rotate(-90deg);flex:none}
+.pull-ring-bg{fill:none;stroke:var(--border);stroke-width:3}
+.pull-ring-fg{fill:none;stroke:var(--brand);stroke-width:3;stroke-linecap:round}
+.pull-ring-fg.spin{animation:pullSpin .7s linear infinite}
+.pull-bar .pull-label{background:none;border:0;box-shadow:none;padding:0;font-size:13px;font-weight:700;color:var(--text-2)}
