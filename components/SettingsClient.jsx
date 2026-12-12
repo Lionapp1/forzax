@@ -187,6 +187,7 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
         <SectionTitle icon="i-bolt">Bildirimler</SectionTitle>
         <div className="setting-row" style={{ borderTop: 0, paddingTop: 4 }}>
           <span><b><Icon name="i-bolt" small />Yeni haber bildirimi</b><small>{permText}</small></span>
+          <Link className="link" href="/bildirimler">Sayfa<Icon name="i-chevron" small /></Link>
           <Switch checked={app.notify} onChange={toggleNotify} label="Bildirimler" />
         </div>
       </section>

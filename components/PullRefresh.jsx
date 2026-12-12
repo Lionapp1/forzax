@@ -1,20 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 const THRESHOLD = 72;
 const CIRC = 2 * Math.PI * 15;
 
 export default function PullRefresh() {
   const router = useRouter();
+  const pathname = usePathname();
+  const enabled = pathname === "/" || pathname === "/kesfet";
   const [pull, setPull] = useState(0);
   const [busy, setBusy] = useState(false);
   const startY = useRef(null);
   const deltaRef = useRef(0);
 
   useEffect(() => {
-    if (!("ontouchstart" in window)) return;
+    if (!enabled || !("ontouchstart" in window)) return;
 
     const onStart = e => {
       if (window.scrollY > 0) return;
@@ -53,9 +55,9 @@ export default function PullRefresh() {
       document.removeEventListener("touchend", onEnd);
       document.removeEventListener("touchcancel", onEnd);
     };
-  }, [busy, router]);
+  }, [busy, router, enabled]);
 
-  if (!pull && !busy) return null;
+  if (!enabled || (!pull && !busy)) return null;
   const progress = Math.min(1, pull / THRESHOLD);
   const ready = progress >= 0.75;
   return (

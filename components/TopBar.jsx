@@ -10,7 +10,8 @@ const PAGE_TITLES = {
   "/kesfet": "Keşfet",
   "/kadro": "Kadro & Yönetim",
   "/ayarlar": "Ayarlar",
-  "/fikstur": "Fikstür & Puan Durumu"
+  "/fikstur": "Fikstür & Puan Durumu",
+  "/bildirimler": "Bildirimler"
 };
 
 export default function TopBar() {
@@ -24,7 +25,7 @@ export default function TopBar() {
   const parentHref =
     rawPath.startsWith("/kategori") || rawPath.startsWith("/kayitli") || rawPath.startsWith("/arama")
       ? "/kesfet"
-      : ["/hakkimizda", "/iletisim", "/gizlilik-politikasi", "/kullanim-sartlari"].includes(rawPath)
+      : ["/hakkimizda", "/iletisim", "/gizlilik-politikasi", "/kullanim-sartlari", "/bildirimler"].includes(rawPath)
         ? "/ayarlar"
         : "";
   const showSearch = !isArticle && !rawPath.startsWith("/arama");
