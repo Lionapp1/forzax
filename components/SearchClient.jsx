@@ -15,9 +15,33 @@ export default function SearchClient({ initialQ, all }) {
     } catch (_) {}
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  const [liveAll, setLiveAll] = useState(all);
+  useEffect(() => {
+    const url = (process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.next_public_supabase_url || "").trim().replace(/\s+/g, "").replace(/\/+$/, "");
+    const anon = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.next_public_supabase_anon_key || "").trim().replace(/\s+/g, "");
+    if (!url || !anon) return;
+    fetch(`${url}/rest/v1/articles?select=*&order=date.desc&limit=80`, {
+      headers: { apikey: anon, Authorization: `Bearer ${anon}` }
+    })
+      .then(r => (r.ok ? r.json() : null))
+      .then(rows => {
+        if (!Array.isArray(rows)) return;
+        const byId = new Map(all.map(a => [a.id, a]));
+        for (const r of rows) {
+          byId.set(r.id, {
+            id: r.id, cat: r.cat, badge: r.badge || "", badgeCls: r.badge_cls || "", renk: r.renk || "",
+            title: r.title, dek: r.dek || "", body: r.body || [], sources: r.sources || [],
+            date: r.date, source: r.source || "", live: Boolean(r.live)
+          });
+        }
+        setLiveAll([...byId.values()]);
+      })
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const L = q.trim().toLocaleLowerCase("tr");
   const popular = ["Osimhen", "Okan Buruk", "Barış Alper", "Transfer", "U19", "Süper Lig", "Şampiyonlar Ligi"];
-  const list = L ? all.filter(a => (a.title + " " + a.dek + " " + (a.body || []).join(" ")).toLocaleLowerCase("tr").includes(L)) : [];
+  const list = L ? liveAll.filter(a => (a.title + " " + a.dek + " " + (a.body || []).join(" ")).toLocaleLowerCase("tr").includes(L)) : [];
 
   useEffect(() => {
     const timer = setTimeout(() => {

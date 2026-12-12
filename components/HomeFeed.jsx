@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import PostCard from "./PostCard";
 import Icon from "./Icon";
@@ -8,6 +9,18 @@ import Icon from "./Icon";
 const PAGE = 6;
 
 export default function HomeFeed({ initial, rest }) {
+  const router = useRouter();
+  const lastRefreshRef = useRef(Date.now());
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState !== "visible") return;
+      if (Date.now() - lastRefreshRef.current < 30000) return;
+      lastRefreshRef.current = Date.now();
+      router.refresh();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [router]);
   const [items, setItems] = useState(initial);
   const [cursor, setCursor] = useState(PAGE);
   const sentinelRef = useRef(null);

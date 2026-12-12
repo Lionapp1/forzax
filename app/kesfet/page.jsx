@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CATS } from "../../lib/articles";
-import { ALL } from "../../lib/news";
+import { getAllArticles } from "../../lib/news";
+import { getFixtures } from "../../lib/standings";
 import { PLAYERS } from "../../lib/team";
 import { STANDINGS } from "../../lib/standings";
 import Icon from "../../components/Icon";
@@ -18,8 +19,10 @@ export const metadata = {
   }
 };
 
-export default function ExplorePage() {
-  const all = [...ALL].sort((a, b) => new Date(b.date) - new Date(a.date));
+export default async function ExplorePage() {
+  const [allLive, fx] = await Promise.all([getAllArticles(), getFixtures()]);
+  const all = [...allLive].sort((a, b) => new Date(b.date) - new Date(a.date));
+  const nextMatch = [...fx.upcoming, ...fx.results].sort((a, b) => (a.kickoff || "").localeCompare(b.kickoff || "")).find(m => !m.played) || fx.upcoming[0] || null;
   const top = all[0];
   const stars = PLAYERS.filter(p => [45, 53, 10, 20, 34, 1].includes(p.no));
 
@@ -40,6 +43,15 @@ export default function ExplorePage() {
             <b>{top.title}</b>
             <small>{top.dek}</small>
           </span>
+        </Link>
+      )}
+
+      {nextMatch && (
+        <Link className="next-match-strip" href="/fikstur">
+          <span className="tag">Sıradaki Maç</span>
+          <b>{nextMatch.who}</b>
+          <small>{nextMatch.note}</small>
+          <Icon name="i-chevron" />
         </Link>
       )}
 

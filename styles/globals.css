@@ -1233,3 +1233,19 @@ body{background:var(--bg)}
 .pull-ind{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;z-index:120;width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-lg);display:grid;place-items:center;pointer-events:none;transition:opacity .15s}
 .pull-spin{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--border-2);border-top-color:var(--brand)}
 .pull-spin.fast{animation:reelSpin .65s linear infinite}
+
+/* ---------- Pull-to-refresh: halka gostergesi ---------- */
+.pull-wrap{position:fixed;top:calc(env(safe-area-inset-top) + 6px);left:0;right:0;z-index:120;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;transition:opacity .15s}
+.pull-ind{position:relative;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-lg);display:grid;place-items:center;left:50%}
+.pull-ring{position:absolute;inset:3px;width:36px;height:36px;transform:rotate(-90deg)}
+.pull-ring-bg{fill:none;stroke:var(--border);stroke-width:3}
+.pull-ring-fg{fill:none;stroke:var(--brand);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .1s linear}
+.pull-ring-fg.spin{animation:pullSpin .7s linear infinite}
+@keyframes pullSpin{to{transform:rotate(360deg)}}
+.pull-arrow{font-size:16px;font-weight:900;color:var(--brand);line-height:1;transition:transform .18s}
+.pull-label{font-size:12px;font-weight:700;color:var(--text-2);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px 12px;box-shadow:var(--shadow)}
+.next-match-strip{display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,#a81d25,#7d0d14);color:#fff;border-radius:16px;padding:13px 16px;margin-bottom:18px;box-shadow:var(--shadow)}
+.next-match-strip .tag{background:rgba(255,255,255,.18);color:#fff;flex:none}
+.next-match-strip b{font-size:15.5px}
+.next-match-strip small{color:rgba(255,255,255,.85);font-size:12.5px;display:block}
+.next-match-strip .ic{margin-left:auto;flex:none}
