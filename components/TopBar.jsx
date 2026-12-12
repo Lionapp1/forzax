@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 import ArticleBack from "./ArticleBack";
 
-const NAV = [["/", "Ana Sayfa"], ["/kesfet", "Keşfet"], ["/kadro", "Kadro"], ["/kategori/transfer", "Transfer"], ["/kategori/u19", "U19"], ["/ayarlar", "Ayarlar"]];
+const NAV = [["/", "Ana Sayfa", "i-home"], ["/kesfet", "Keşfet", "i-search"], ["/kadro", "Kadro", "i-shield"], ["/kategori/transfer", "Transfer", "i-swaps"], ["/kategori/u19", "U19", "i-star"], ["/ayarlar", "Ayarlar", "i-settings"]];
 const PAGE_TITLES = {
   "/kesfet": "Keşfet",
   "/kadro": "Kadro & Yönetim",
@@ -51,8 +51,8 @@ export default function TopBar() {
         )}
         {!isArticle && (
           <nav className="nav" aria-label="Ana menü">
-            {NAV.map(([href, label]) => (
-              <Link key={href} className={active === href ? "on" : ""} href={href}>{label}</Link>
+            {NAV.map(([href, label, icon]) => (
+              <Link key={href} className={active === href ? "on" : ""} href={href}><Icon name={icon} small />{label}</Link>
             ))}
           </nav>
         )}

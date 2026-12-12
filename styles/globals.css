@@ -1249,3 +1249,14 @@ body{background:var(--bg)}
 .next-match-strip b{font-size:15.5px}
 .next-match-strip small{color:rgba(255,255,255,.85);font-size:12.5px;display:block}
 .next-match-strip .ic{margin-left:auto;flex:none}
+
+/* ---------- Ikon + dokunma alanlari cilasi ---------- */
+.nav a{display:inline-flex;align-items:center;gap:7px}
+.nav a .ic{width:16px;height:16px}
+.chip{min-height:44px}
+.segmented button{min-height:42px;padding-top:10px;padding-bottom:10px}
+.setting-row b{display:inline-flex;align-items:center;gap:8px}
+.setting-row b .ic{width:17px;height:17px;color:var(--brand)}
+@media (pointer:coarse){
+  input,select,textarea{font-size:16px !important}
+}

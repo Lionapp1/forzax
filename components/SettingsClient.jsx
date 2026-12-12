@@ -120,7 +120,7 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
         <SectionTitle icon="i-sun">Görünüm</SectionTitle>
 
         <div className="setting-row" style={{ borderTop: 0, paddingTop: 4 }}>
-          <span><b>Tema</b><small>Açık, koyu veya sistem ayarını takip et</small></span>
+          <span><b><Icon name="i-moon" small />Tema</b><small>Açık, koyu veya sistem ayarını takip et</small></span>
           <div className="segmented" role="group" aria-label="Tema">
             {[["system", "Sistem"], ["light", "Açık"], ["dark", "Koyu"]].map(([value, label]) => (
               <button
@@ -137,12 +137,12 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
         </div>
 
         <div className="setting-row">
-          <span><b>Yazı tipi</b><small>Haber okuma alanında editoryal yazı tipi</small></span>
+          <span><b><Icon name="i-type" small />Yazı tipi</b><small>Haber okuma alanında editoryal yazı tipi</small></span>
           <Switch checked={app.serif} onChange={app.setSerif} label="Editoryal yazı tipi" />
         </div>
 
         <div className="setting-row">
-          <span><b>Yazı boyutu</b><small>{app.fs} piksel</small></span>
+          <span><b><Icon name="i-a" small />Yazı boyutu</b><small>{app.fs} piksel</small></span>
           <input
             className="setting-range"
             type="range"
@@ -186,7 +186,7 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
       <section className="panel settings-card" aria-labelledby="notif-title">
         <SectionTitle icon="i-bolt">Bildirimler</SectionTitle>
         <div className="setting-row" style={{ borderTop: 0, paddingTop: 4 }}>
-          <span><b>Yeni haber bildirimi</b><small>{permText}</small></span>
+          <span><b><Icon name="i-bolt" small />Yeni haber bildirimi</b><small>{permText}</small></span>
           <Switch checked={app.notify} onChange={toggleNotify} label="Bildirimler" />
         </div>
       </section>
@@ -194,11 +194,11 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
       <section className="panel settings-card" aria-labelledby="data-title">
         <SectionTitle icon="i-bookmark">Verilerim</SectionTitle>
         <div className="setting-row" style={{ borderTop: 0, paddingTop: 4 }}>
-          <span><b>Kaydedilenler</b><small>{app.bookmarks.length} içerik bu cihazda saklanıyor</small></span>
+          <span><b><Icon name="i-bookmark" small />Kaydedilenler</b><small>{app.bookmarks.length} içerik bu cihazda saklanıyor</small></span>
           <Link className="link" href="/kayitli">Gör<Icon name="i-chevron" small /></Link>
         </div>
         <div className="setting-row danger">
-          <span><b>Verilerimi sıfırla</b><small>Beğeniler, kayıtlar ve profil bu cihazdan tamamen silinir</small></span>
+          <span><b><Icon name="i-x" small />Verilerimi sıfırla</b><small>Beğeniler, kayıtlar ve profil bu cihazdan tamamen silinir</small></span>
           <button type="button" className="danger-btn" onClick={resetAll}>Sıfırla</button>
         </div>
       </section>
