@@ -178,11 +178,6 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
           <span><b>Yeni haber bildirimi</b><small>{permText}</small></span>
           <Switch checked={app.notify} onChange={toggleNotify} label="Bildirimler" />
         </div>
-        {perm === "granted" && (
-          <button type="button" className="danger-btn" style={{ alignSelf: "flex-start" }} onClick={() => toggleNotify(true)}>
-            Test bildirimi gönder
-          </button>
-        )}
       </section>
 
       <section className="panel settings-card" aria-labelledby="data-title">

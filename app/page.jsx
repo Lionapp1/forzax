@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ALL, toStoryArticle } from "../lib/news";
 import Stories from "../components/Stories";
 import MatchdayBanner from "../components/MatchdayBanner";
-import { MATCHDAYS } from "../lib/standings";
+import { MATCHDAYS, stadiumImage } from "../lib/standings";
 import PostCard from "../components/PostCard";
 import Icon from "../components/Icon";
 import { RSS_ALTERNATE } from "../lib/site";
@@ -29,7 +29,7 @@ export default function HomePage() {
   return (
     <>
       <Stories articles={ALL.map(toStoryArticle)} />
-      {matchToday && <MatchdayBanner match={matchToday} href={matchHref ? `/haber/${matchHref}` : "/fikstur"} />}
+      {matchToday && <MatchdayBanner match={matchToday} href={matchHref ? `/haber/${matchHref}` : "/fikstur"} bgUrl={stadiumImage(1400)} />}
 
       <div className="social-feed">
         {feed.map((article, index) => (

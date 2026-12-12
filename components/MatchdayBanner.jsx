@@ -21,32 +21,47 @@ function useCountdown(targetIso) {
   };
 }
 
-export default function MatchdayBanner({ match, href }) {
+export default function MatchdayBanner({ match, href, bgUrl }) {
   const left = useCountdown(match.kickoff);
+  const [home, away] = match.title.split(" – ");
 
   return (
-    <section className="matchday-banner" aria-labelledby="matchday-title">
+    <section
+      className="matchday-banner"
+      aria-labelledby="matchday-title"
+      style={bgUrl ? { backgroundImage: `url("${bgUrl}")` } : undefined}
+    >
       <span className="matchday-shine" aria-hidden="true" />
-      <span className="tag">Maç Günü</span>
-      <h2 id="matchday-title">BUGÜN GÜNLERDEN GALATASARAY!</h2>
-      <p className="matchday-match">
-        <b>{match.title}</b>
-        <small>{match.comp} · {match.timeText} · {match.place}</small>
-      </p>
-      {left ? (
-        <div className="matchday-count" aria-label="Maça kalan süre">
-          <span><b>{left.saat}</b><small>saat</small></span>
-          <span><b>{left.dk}</b><small>dk</small></span>
-          <span><b>{left.sn}</b><small>sn</small></span>
+      <div className="matchday-top">
+        <span className="matchday-tag">Maç Günü</span>
+        <span className="matchday-comp">{match.comp}</span>
+      </div>
+      <div className="matchday-main">
+        <p className="matchday-over">Bugün Günlerden</p>
+        <h2 id="matchday-title" className="matchday-big">GALATASARAY!</h2>
+        <p className="matchday-teams">
+          <b>{home}</b>
+          <span className="matchday-vs">VS</span>
+          <b>{away}</b>
+        </p>
+        <p className="matchday-meta">
+          <Icon name="i-clock" small /> {match.timeText} · {match.place}
+        </p>
+        {left ? (
+          <div className="matchday-count" aria-label="Maça kalan süre">
+            <span><b>{left.saat}</b><small>saat</small></span>
+            <span><b>{left.dk}</b><small>dk</small></span>
+            <span><b>{left.sn}</b><small>sn</small></span>
+          </div>
+        ) : (
+          <p className="matchday-now">Maç saati geldi — konsantrasyon tam, hedef üç puan!</p>
+        )}
+        <div className="matchday-actions">
+          <Link className="btn solid light" href={href}>
+            <Icon name="i-ball" small /> Maça Doğru
+          </Link>
+          <Link className="btn ghost-light" href="/fikstur">Fikstür & Puan Durumu</Link>
         </div>
-      ) : (
-        <p className="matchday-now">Maç saati geldi — konsantrasyon tam, hedef üç puan!</p>
-      )}
-      <div className="matchday-actions">
-        <Link className="btn solid light" href={href}>
-          <Icon name="i-ball" small /> Maça Doğru
-        </Link>
-        <Link className="btn ghost-light" href="/fikstur">Fikstür & Puan Durumu</Link>
       </div>
     </section>
   );
