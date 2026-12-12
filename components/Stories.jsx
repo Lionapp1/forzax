@@ -19,6 +19,8 @@ const GROUPS = [
 
 export default function Stories({ articles }) {
   const router = useRouter();
+  const touchXRef = useRef(null);
+  const swipeAtRef = useRef(0);
   const stories = useMemo(() => {
     const sorted = [...articles].sort((a, b) => new Date(b.date) - new Date(a.date));
     return GROUPS
@@ -127,17 +129,22 @@ export default function Stories({ articles }) {
               onMouseLeave={() => setPaused(false)}
               onFocus={() => setPaused(true)}
               onBlur={() => setPaused(false)}
-              onTouchStart={() => setPaused(true)}
-              onTouchEnd={() => setPaused(false)}
+              onTouchStart={e => { setPaused(true); touchXRef.current = e.touches[0].clientX; }}
+              onTouchEnd={e => {
+                setPaused(false);
+                if (touchXRef.current === null) return;
+                const dx = e.changedTouches[0].clientX - touchXRef.current;
+                touchXRef.current = null;
+                if (dx < -60) { swipeAtRef.current = Date.now(); next(); }
+                else if (dx > 60) { swipeAtRef.current = Date.now(); prev(); }
+              }}
               onClick={event => {
                 if (event.target.closest("button, a")) return;
-                const rect = event.currentTarget.getBoundingClientRect();
-                const ratio = (event.clientX - rect.left) / rect.width;
-                if (ratio < 0.3) prev();
-                else if (ratio > 0.7) next();
-                else { const id = slide.id; close(); router.push(`/haber/${id}`); }
-              }}
-            >
+                if (Date.now() - swipeAtRef.current < 450) return;
+                const id = slide.id;
+                close();
+                router.push(`/haber/${id}`);
+              }}            >
               <div className="story-progress" aria-hidden="true">
                 {story.slides.map((item, index) => (
                   <span key={item.id} className={index < slideIndex ? "done" : index === slideIndex ? "active" : ""} />

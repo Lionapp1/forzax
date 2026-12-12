@@ -1300,3 +1300,12 @@ body{background:var(--bg)}
 .inbox-row .ic{color:var(--text-3);flex:none}
 .inbox-intro{margin:-4px 0 14px}
 .count-pill{display:inline-block;background:var(--brand);color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:2px 9px;margin-left:9px;vertical-align:3px;letter-spacing:.2px}
+
+/* ---------- Hikaye gezinti: kucuk cam daire dugmeler, her yere bas = habere git ---------- */
+.story-slide{cursor:pointer}
+.story-nav{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.38);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);font-size:22px;top:44%;z-index:6;opacity:.9}
+.story-nav.prev{left:10px}
+.story-nav.next{right:10px}
+@media (max-width:767px){
+  .story-nav{width:44px;height:44px;top:42%;opacity:.9}
+}
