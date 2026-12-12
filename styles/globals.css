@@ -1152,3 +1152,21 @@ body{background:var(--bg)}
 @media (max-width:767px){
   .story-nav{top:34%;height:32%;width:24%;opacity:.55}
 }
+
+/* ---------- Mac gunu modu ---------- */
+.matchday-banner{position:relative;overflow:hidden;background:linear-gradient(125deg,#7d0d14,var(--brand) 45%,#c9961f 130%);color:#fff;border-radius:22px;padding:22px 18px 18px;margin-bottom:18px;box-shadow:var(--shadow-lg)}
+.matchday-banner .tag{background:rgba(255,255,255,.18);color:#fff}
+.matchday-shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%);background-size:250% 100%;animation:matchdayShine 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes matchdayShine{0%{background-position:120% 0}100%{background-position:-120% 0}}
+.matchday-banner h2{margin:10px 0 6px;font-size:26px;line-height:1.15;letter-spacing:.2px;position:relative}
+.matchday-match{display:flex;flex-direction:column;gap:2px;margin-bottom:14px;position:relative}
+.matchday-match b{font-size:17px}
+.matchday-match small{opacity:.9;font-size:13px}
+.matchday-count{display:flex;gap:8px;margin-bottom:16px;position:relative}
+.matchday-count span{min-width:64px;display:flex;flex-direction:column;align-items:center;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 6px}
+.matchday-count b{font-size:21px;font-variant-numeric:tabular-nums;line-height:1.1}
+.matchday-count small{font-size:11px;opacity:.85}
+.matchday-now{font-weight:800;font-size:16px;margin:0 0 16px;position:relative}
+.matchday-actions{display:flex;flex-wrap:wrap;gap:10px;position:relative}
+.btn.solid.light{background:#fff;color:var(--brand)}
+.btn.ghost-light{border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;display:inline-flex;align-items:center}

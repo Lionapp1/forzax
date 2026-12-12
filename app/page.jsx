@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ALL, toStoryArticle } from "../lib/news";
 import Stories from "../components/Stories";
+import MatchdayBanner from "../components/MatchdayBanner";
+import { MATCHDAYS } from "../lib/standings";
 import PostCard from "../components/PostCard";
 import Icon from "../components/Icon";
 import { RSS_ALTERNATE } from "../lib/site";
@@ -17,11 +19,17 @@ export const metadata = {
 };
 
 export default function HomePage() {
+  const todayTr = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
+  const matchToday = MATCHDAYS.find(m => m.date === todayTr) || null;
+  const matchHref = matchToday
+    ? ALL.find(a => new RegExp(matchToday.title.split(" ")[0], "i").test(a.title))?.id
+    : null;
   const feed = [...ALL].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 6);
 
   return (
     <>
       <Stories articles={ALL.map(toStoryArticle)} />
+      {matchToday && <MatchdayBanner match={matchToday} href={matchHref ? `/haber/${matchHref}` : "/fikstur"} />}
 
       <div className="social-feed">
         {feed.map((article, index) => (
