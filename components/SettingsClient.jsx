@@ -129,13 +129,7 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
   }
 
   const menuLinks = [
-    ["/kesfet", "Gündem (Keşfet)", "i-news", "Maç, transfer, U19 ve gündem"],
-    ["/kadro", "Kadro & Yönetim", "i-shield", "Oyuncular, Okan Buruk ve başkan"],
-    ["/fikstur", "Fikstür & Puan Durumu", "i-cal", "Maçlar, sonuçlar ve lig tablosu"],
-    ["/bildirimler", "Bildirimler", "i-bell", "Yeni haber bildirimleri"],
-    ["/kayitli", "Kaydedilenler", "i-bookmark", `${app.bookmarks.length} kayıt`],
-    ["/hakkimizda", "Hakkımızda", "i-star", "ForzaX nedir?"],
-    ["/gizlilik-politikasi", "Gizlilik ve KVKK", "i-shield", "Verilerin bu cihazda kalır"]
+    ["/gizlilik-politikasi", "Gizlilik ve KVKK", "i-eye", "Verilerin bu cihazda kalır"]
   ];
 
   return (
@@ -227,7 +221,7 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
         </div>
       </section>
 
-      <nav className="panel profile-menu settings-card" aria-label="Uygulama bağlantıları">
+      <nav className="panel profile-menu settings-card" aria-label="Yasal bilgiler bağlantıları">
         <SectionTitle icon="i-shield">Yasal Bilgiler</SectionTitle>
         {menuLinks.map(([href, label, icon, note]) => (
           <Link key={href} href={href} className="profile-menu-row">
