@@ -24,7 +24,7 @@ export default function NotificationsClient() {
     <div className="notif-wrap">
       <section aria-labelledby="inbox-title">
         <div className="section-h">
-          <h2 id="inbox-title"><Icon name="i-bell" small /> Bildirimlerin</h2>
+          <h2 id="inbox-title"><Icon name="i-bell" small /> Bildirimlerin{unread > 0 && <span className="count-pill">{unread} yeni</span>}</h2>
           {inbox.length > 0 && (
             <span className="inbox-actions">
               {unread > 0 && <button type="button" className="link" onClick={() => markAllRead()}>Tümünü okundu işaretle</button>}
@@ -32,7 +32,7 @@ export default function NotificationsClient() {
             </span>
           )}
         </div>
-        <p className="note inbox-intro">Yeni haberler düştükçe burada listelenecek{unread > 0 ? ` — ${unread} okunmamış bildirimin var` : ""}.</p>
+        <p className="note inbox-intro">{unread > 0 ? `${unread} okunmamış bildirimin var. Dokunarak habere gidebilirsin.` : "Yeni haberler düştükçe burada listelenecek."}</p>
         {inbox.length ? (
           <div className="notif-list">
             {inbox.map(item => (

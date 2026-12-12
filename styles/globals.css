@@ -1299,3 +1299,4 @@ body{background:var(--bg)}
 .unread-dot{width:10px;height:10px;border-radius:50%;background:var(--brand);flex:none}
 .inbox-row .ic{color:var(--text-3);flex:none}
 .inbox-intro{margin:-4px 0 14px}
+.count-pill{display:inline-block;background:var(--brand);color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:2px 9px;margin-left:9px;vertical-align:3px;letter-spacing:.2px}
