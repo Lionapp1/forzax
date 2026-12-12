@@ -406,13 +406,92 @@ function makeWeeklyAnalysis(league) {
   };
 }
 
+
+const SCORER_DISPLAY = {
+  orban: "Gift Orban",
+  vlahovic: "Dušan Vlahović",
+  salah: "Mohamed Salah",
+  osimhen: "Victor Osimhen",
+  benedyczak: "Adrian Benedyczak",
+  shomurodov: "Eldor Shomurodov",
+  greenwood: "Mason Greenwood",
+  muriqi: "Vedat Muriqi",
+  muric: "Vedat Muriqi",
+  ramirez: "Jesús Ramírez",
+  juan: "Juan"
+};
+
+function scorerFold(s) {
+  return String(s || "")
+    .toLocaleLowerCase("tr")
+    .replaceAll("ı", "i").replaceAll("ş", "s").replaceAll("ğ", "g")
+    .replaceAll("ü", "u").replaceAll("ö", "o").replaceAll("ç", "c")
+    .replaceAll("â", "a").replaceAll("ã", "a").replaceAll("õ", "o")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function normalizeScorerName(raw) {
+  const cleaned = String(raw || "").replace(/\s+/g, " ").trim();
+  const words = cleaned.split(" ").filter(Boolean);
+  for (const w of words) {
+    const f = scorerFold(w);
+    if (SCORER_DISPLAY[f]) return SCORER_DISPLAY[f];
+  }
+  const titled = words.map(w => w.charAt(0).toLocaleUpperCase("tr") + w.slice(1).toLocaleLowerCase("tr"));
+  return titled.length >= 3 ? `${titled[0]} ${titled[titled.length - 1]}` : titled.join(" ");
+}
+
+function normalizeClub(raw) {
+  const c = String(raw || "").toUpperCase("tr");
+  const has = (...keys) => keys.some(k => c.includes(k));
+  if (has("AMED")) return "Amedspor";
+  if (has("BEŞİKTAŞ", "BEKTA")) return "Beşiktaş";
+  if (has("TRABZON")) return "Trabzonspor";
+  if (has("GALATASARAY")) return "Galatasaray";
+  if (has("FENERBAH")) return "Fenerbahçe";
+  if (has("KASIMPA")) return "Kasımpaşa";
+  if (has("BAŞAKŞEHİR", "BAKŞEHİR")) return "Başakşehir";
+  if (has("GÖZTEPE")) return "Göztepe";
+  if (has("ÇORUM", "CORUM")) return "Çorum FK";
+  if (has("RİZES", "RIZE")) return "Rizespor";
+  if (has("KOCAELİ", "KOCAELI")) return "Kocaelispor";
+  if (has("SAMSUN")) return "Samsunspor";
+  if (has("ALANYA")) return "Alanyaspor";
+  if (has("GAZİANTEP", "GAZIANTEP")) return "Gaziantep FK";
+  if (has("GENÇLER", "GENCLER")) return "Gençlerbirliği";
+  if (has("KONYA")) return "Konyaspor";
+  if (has("ERZURUM")) return "Erzurumspor";
+  if (has("EYÜP")) return "Eyüpspor";
+  return String(raw || "").replace(/\s+/g, " ").trim();
+}
+
+async function fetchTffScorers() {
+  const url = "https://www.tff.org/Default.aspx?pageID=821";
+  const res = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(25000) });
+  if (!res.ok) throw new Error("TFF HTTP " + res.status);
+  const html = new TextDecoder("windows-1254").decode(await res.arrayBuffer());
+  const out = [];
+  for (const m of html.matchAll(/lblOyuncu[^>]*>([^<]+)<\/a>[\s\S]*?lblKulup[^>]*>([^<]+)<\/a>[\s\S]*?lblGolSayisi">([^<]+)<\/span>/g)) {
+    const goals = Number(String(m[3]).trim());
+    if (!Number.isFinite(goals)) continue;
+    out.push({ name: normalizeScorerName(m[1]), team: normalizeClub(m[2]), goals });
+    if (out.length >= 15) break;
+  }
+  return out;
+}
+
 async function syncLeagueData() {
   const [sl, gs] = await Promise.all([
     fetchWikiText("2026–27 Süper Lig"),
     fetchWikiText("2026–27 Galatasaray S.K. season")
   ]);
   const standings = parseStandings(sl);
-  const scorers = parseScorers(sl);
+  let scorers = [];
+  try {
+    const tffScorers = await fetchTffScorers();
+    if (tffScorers.length >= 5) scorers = tffScorers;
+  } catch (_) {}
+  if (!scorers.length) scorers = parseScorers(sl);
   const fixtures = parseGsFixtures(gs);
   if (standings.length < 10) throw new Error("Puan durumu ayristirilamadi");
 
