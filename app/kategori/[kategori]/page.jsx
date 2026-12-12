@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { ART, CATS } from "../../../lib/articles";
-import { LIVE } from "../../../lib/news";
+import { getAllArticles } from "../../../lib/news";
+
+export const revalidate = 60;
 import { PageHeader, Chips } from "../../../components/ArticleBits";
 import Icon from "../../../components/Icon";
 import NewsRow from "../../../components/NewsRow";
@@ -54,8 +56,9 @@ export default async function CategoryPage({ params }) {
   const c = CATS[kategori];
   if (!c) notFound();
 
-  const list = ART.filter(a => a.cat === kategori);
-  const live = LIVE.filter(a => a.cat === kategori);
+  const all = await getAllArticles();
+  const list = all.filter(a => a.cat === kategori && !a.live && ART.some(x => x.id === a.id));
+  const live = all.filter(a => a.cat === kategori && a.live);
 
   return (
     <>

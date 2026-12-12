@@ -2,7 +2,9 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CATS } from "../../../lib/articles";
-import { ALL, articleById } from "../../../lib/news";
+import { ALL, getArticleById } from "../../../lib/news";
+
+export const revalidate = 60;
 import Icon from "../../../components/Icon";
 import { Tag, Cover } from "../../../components/ArticleBits";
 import Thumb from "../../../components/Thumb";
@@ -16,7 +18,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  const a = articleById(id);
+  const a = await getArticleById(id);
   if (!a) {
     return {
       title: "Haber bulunamadı",
@@ -59,7 +61,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ArticlePage({ params }) {
   const { id } = await params;
-  const a = articleById(id);
+  const a = await getArticleById(id);
   if (!a) notFound();
 
   function topicOf(article) {

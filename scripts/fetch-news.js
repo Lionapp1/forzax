@@ -186,6 +186,38 @@ async function fetchFeed(feed) {
     return;
   }
 
+  // Supabase bagliysa haberler oraya yazilir; news.json yazilmaz (bosa deploy yok).
+  const SB_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/+$/, "");
+  const SB_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+  if (SB_URL && SB_KEY) {
+    const rows = items.map(a => ({
+      id: a.id, cat: a.cat, badge: a.badge || "", badge_cls: a.badgeCls || "", renk: a.renk || "",
+      title: a.title, dek: a.dek || "", date: a.date, body: a.body || [], sources: a.sources || [],
+      source: a.source || "", url: a.url || "", live: Boolean(a.live), updated_at: new Date().toISOString()
+    }));
+    const res = await fetch(`${SB_URL}/rest/v1/articles`, {
+      method: "POST",
+      headers: {
+        apikey: SB_KEY,
+        Authorization: `Bearer ${SB_KEY}`,
+        "Content-Type": "application/json",
+        Prefer: "resolution=merge-duplicates,return=minimal"
+      },
+      body: JSON.stringify(rows)
+    });
+    if (!res.ok) throw new Error("Supabase yazma hatasi: " + res.status + " " + (await res.text()).slice(0, 300));
+    // 45 gunden eski haberleri arsivden temizle (en iyi caba)
+    try {
+      const cutoff = new Date(Date.now() - 45 * 864e5).toISOString();
+      await fetch(`${SB_URL}/rest/v1/articles?date=lt.${encodeURIComponent(cutoff)}`, {
+        method: "DELETE",
+        headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
+      });
+    } catch (_) {}
+    console.log(`Supabase'e yazildi: ${rows.length} haber (news.json atlandi, deploy yok).`);
+    return;
+  }
+
   if (fs.existsSync(OUT)) {
     try {
       const prev = JSON.parse(fs.readFileSync(OUT, "utf8"));

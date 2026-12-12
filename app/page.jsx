@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ALL, toStoryArticle } from "../lib/news";
+import { ALL, toStoryArticle, getAllArticles } from "../lib/news";
 import Stories from "../components/Stories";
 import MatchdayBanner from "../components/MatchdayBanner";
 import { MATCHDAYS, stadiumImage } from "../lib/standings";
@@ -18,13 +18,14 @@ export const metadata = {
   }
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const allArticles = await getAllArticles();
   const todayTr = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
   const matchToday = MATCHDAYS.find(m => m.date === todayTr) || null;
   const matchHref = matchToday
     ? ALL.find(a => new RegExp(matchToday.title.split(" ")[0], "i").test(a.title))?.id
     : null;
-  const feed = [...ALL].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 6);
+  const feed = [...allArticles].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 6);
 
   return (
     <>
