@@ -318,6 +318,54 @@ async function syncLeagueData() {
   }
 }
 
+
+/* ---------- Tam metin zenginlestirme: RSS ozeti yerine haberin tam govdesi ---------- */
+function extractParagraphs(html) {
+  const out = [];
+  for (const m of String(html || "").matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)) {
+    const text = stripHtml(m[1]).replace(/\s+/g, " ").trim();
+    if (text.length < 40) continue;
+    if (/çerez|cookie|tüm hakları saklıdır|copyright|reklam/i.test(text)) continue;
+    if (out.length && out[out.length - 1] === text) continue;
+    out.push(text);
+  }
+  return out;
+}
+
+async function enrichItem(item) {
+  if (!item.url) return item;
+  try {
+    const res = await fetch(item.url, {
+      headers: { "User-Agent": UA, Accept: "text/html,*/*" },
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!res.ok) return item;
+    const html = await res.text();
+    const paras = extractParagraphs(html);
+    const total = paras.join(" ").length;
+    if (total < 240) return item;
+    return { ...item, body: paras.slice(0, 14), dek: item.dek || paras[0] };
+  } catch (_) {
+    return item;
+  }
+}
+
+async function mapLimit(list, fn, limit) {
+  const out = new Array(list.length);
+  let next = 0;
+  const workers = Array.from({ length: Math.min(limit, list.length) }, async () => {
+    while (next < list.length) {
+      const i = next++;
+      out[i] = await fn(list[i], i);
+    }
+  });
+  await Promise.all(workers);
+  return out;
+}
+
+const bodyChars = a => (a.body || []).join(" ").length;
+const fullScore = a => bodyChars(a) + (a.source === "Galatasaray.org" ? 400 : 0);
+
 (async () => {
   console.log("ForzaX haber çekimi – " + new Date().toISOString());
   const settled = await Promise.allSettled(FEEDS.map(fetchFeed));
@@ -330,28 +378,41 @@ async function syncLeagueData() {
   const tokenSet = title => new Set(
     String(title || "").toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, " ").split(/\s+/).filter(t => t.length > 2)
   );
+  // Once tam metinleri cek, sonra kumeye gore en dolgunu sec ve yarimlari ele
+  const enrichedAll = await mapLimit(all, enrichItem, 6);
+
   const exactSeen = new Set();
   const kept = [];
-  const sorted = [...all].sort((a, b) => new Date(b.date) - new Date(a.date));
+  const sorted = [...enrichedAll].sort((a, b) => new Date(b.date) - new Date(a.date));
+  const isClusterDup = (prev, item, tokens) => {
+    if (prev.cat !== item.cat) return false;
+    if (Math.abs(new Date(prev.date).getTime() - new Date(item.date).getTime()) > 2 * 864e5) return false;
+    const prevTokens = tokenSet(prev.title);
+    let intersection = 0;
+    tokens.forEach(token => { if (prevTokens.has(token)) intersection++; });
+    const union = new Set([...tokens, ...prevTokens]).size || 1;
+    return intersection / union >= 0.38;
+  };
   for (const item of sorted) {
     const exactKey = item.title.toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, "");
     if (!exactKey || exactSeen.has(exactKey)) continue;
     const tokens = tokenSet(item.title);
-    const nearDuplicate = kept.some(prev => {
-      if (prev.cat !== item.cat) return false;
-      if (Math.abs(new Date(prev.date).getTime() - new Date(item.date).getTime()) > 2 * 864e5) return false;
-      const prevTokens = tokenSet(prev.title);
-      let intersection = 0;
-      tokens.forEach(token => { if (prevTokens.has(token)) intersection++; });
-      const union = new Set([...tokens, ...prevTokens]).size || 1;
-      return intersection / union >= 0.38;
-    });
-    if (nearDuplicate) continue;
+    const dupIdx = kept.findIndex(prev => isClusterDup(prev, item, tokens));
+    if (dupIdx >= 0) {
+      if (fullScore(item) > fullScore(kept[dupIdx])) {
+        kept[dupIdx] = item;
+        exactSeen.add(exactKey);
+      }
+      continue;
+    }
     exactSeen.add(exactKey);
     kept.push(item);
-    if (kept.length >= MAX_ITEMS) break;
   }
-  const items = kept;
+  kept.sort((a, b) => fullScore(b) - fullScore(a));
+  const fullOnly = kept.filter(a => a.source === "Galatasaray.org" || bodyChars(a) >= 240);
+  const chosen = (fullOnly.length >= 6 ? fullOnly : kept).slice(0, MAX_ITEMS);
+  console.log(`Tam metin: ${fullOnly.length}/${kept.length} haber tam, ${chosen.length} secildi.`);
+  const items = chosen;
 
   try {
     await syncLeagueData();
