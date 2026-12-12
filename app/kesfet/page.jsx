@@ -58,6 +58,10 @@ export default function ExplorePage() {
           <span className="ico"><Icon name="i-cal" /></span>
           <b>Fikstür & Puan Durumu</b>
         </Link>
+        <Link className="exitem" href="/transferler">
+          <span className="ico"><Icon name="i-swaps" /></span>
+          <b>Transferler</b>
+        </Link>
       </div>
 
       <section aria-labelledby="explore-stars-title">

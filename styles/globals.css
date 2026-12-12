@@ -1205,3 +1205,16 @@ body{background:var(--bg)}
 .transfer-main b{font-size:15px}
 .transfer-main small{font-size:12.5px;color:var(--text-2)}
 .transfer-status{flex:none;font-size:12px;font-weight:800;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:5px 11px;text-align:center}
+
+/* ---------- Transferler sayfasi ---------- */
+.tr-summary{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tr-summary span{flex:1 1 120px;display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 6px;box-shadow:var(--shadow)}
+.tr-summary b{font-size:19px;color:var(--brand)}
+.tr-summary small{font-size:11.5px;color:var(--text-2);text-align:center}
+.tr-list{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.tr-row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.tr-no{flex:none;width:44px;text-align:center;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:7px 2px;font-size:13px}
+.tr-main{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.tr-main b{font-size:15.5px}
+.tr-main small{font-size:12.5px;color:var(--text-2)}
+.tr-status{flex:none;font-size:12px;font-weight:800;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:6px 12px;text-align:center;max-width:46%}

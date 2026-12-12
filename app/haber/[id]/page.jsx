@@ -229,7 +229,7 @@ export default async function ArticlePage({ params }) {
       )}
       {matchedTransfers.length > 0 && (
         <div className="transfer-box detail" aria-label="Transfer bilgisi">
-          <div className="ph"><Icon name="i-swaps" small /> Transfer bilgisi</div>
+          <div className="ph"><Icon name="i-swaps" small /> Transfer bilgisi <Link className="link" href="/transferler" style={{ marginLeft: "auto" }}>Tümü<Icon name="i-chevron" small /></Link></div>
           {matchedTransfers.map(t => (
             <div className="transfer-row" key={t.id}>
               <span className="transfer-arrow" aria-hidden="true"><Icon name="i-swaps" small /></span>
