@@ -1298,3 +1298,4 @@ body{background:var(--bg)}
 .inbox-row.unread .notif-row-main b{color:var(--brand)}
 .unread-dot{width:10px;height:10px;border-radius:50%;background:var(--brand);flex:none}
 .inbox-row .ic{color:var(--text-3);flex:none}
+.inbox-intro{margin:-4px 0 14px}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Icon from "./Icon";
 import { useApp } from "./Providers";
 import { getProfile, setProfile } from "../lib/profile";
+import { VAPID_PUBLIC_KEY, urlBase64ToUint8Array, saveSubscription, deleteSubscription } from "../lib/push";
 
 function Switch({ checked, onChange, label }) {
   return (
@@ -29,10 +30,32 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
   const app = useApp();
   const [favHero, setFavHero] = useState("");
   const [notifStatus, setNotifStatus] = useState("Kontrol ediliyor");
+  const [subscribed, setSubscribed] = useState(false);
 
   useEffect(() => {
     const p = getProfile();
     setFavHero(p.favHero || "");
+    let cancelled = false;
+    (async () => {
+      try {
+        if (!("Notification" in window) || !("pushManager" in window)) {
+          if (!cancelled) setNotifStatus("Bu cihaz desteklemiyor");
+          return;
+        }
+        const reg = await navigator.serviceWorker.ready;
+        const sub = await reg.pushManager.getSubscription();
+        if (cancelled) return;
+        setSubscribed(Boolean(sub));
+        setNotifStatus(sub && Notification.permission === "granted"
+          ? "Aktif — yeni haberlerde bildirim alırsın"
+          : Notification.permission === "denied"
+            ? "Tarayıcıda engelli — cihaz ayarlarından açabilirsin"
+            : "Kapalı — açmak için anahtarı kullan");
+      } catch (_) {
+        if (!cancelled) setNotifStatus("Kapalı — açmak için anahtarı kullan");
+      }
+    })();
+    return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -41,6 +64,61 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
     setFavHero(slug);
     setProfile({ favHero: slug });
     app.toast(slug ? "Favori futbolcu güncellendi" : "Favori futbolcu kaldırıldı");
+  }
+
+  async function toggleNotify(next) {
+    if (!next) {
+      app.setNotify(false);
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        const sub = await reg.pushManager.getSubscription();
+        if (sub) {
+          await deleteSubscription(sub.endpoint);
+          await sub.unsubscribe();
+        }
+      } catch (_) {}
+      setSubscribed(false);
+      setNotifStatus("Kapalı — açmak için anahtarı kullan");
+      app.toast("Bildirimler kapatıldı");
+      return;
+    }
+    if (!("Notification" in window) || !("pushManager" in window)) {
+      app.toast("Bu cihaz bildirimleri desteklemiyor");
+      return;
+    }
+    let permission = Notification.permission;
+    if (permission === "default") {
+      permission = await Notification.requestPermission();
+    }
+    if (permission === "denied") {
+      setNotifStatus("Tarayıcıda engelli — cihaz ayarlarından açabilirsin");
+      app.toast("Tarayıcı bildirimi engelliyor — cihaz ayarlarından açabilirsin");
+      return;
+    }
+    if (permission !== "granted") return;
+    try {
+      let reg = await Promise.race([
+        navigator.serviceWorker.ready,
+        new Promise((_, reject) => setTimeout(() => reject(new Error("sw-timeout")), 4000))
+      ]).catch(async () => {
+        await navigator.serviceWorker.register("/sw.js").catch(() => {});
+        return navigator.serviceWorker.ready;
+      });
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        sub = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+        });
+      }
+      await saveSubscription(sub);
+      setSubscribed(true);
+      setNotifStatus("Aktif — yeni haberlerde bildirim alırsın");
+    } catch (_) {
+      setSubscribed(false);
+    }
+    app.setNotify(true);
+    app.toast("Bildirimler açıldı");
   }
 
   function resetAll() {
@@ -132,8 +210,9 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
       <section className="panel settings-card" aria-labelledby="notif-title">
         <SectionTitle icon="i-bolt">Bildirimler</SectionTitle>
         <div className="setting-row" style={{ borderTop: 0, paddingTop: 4 }}>
-          <span><b><Icon name="i-bell" small />Bildirim durumu</b><small>{notifStatus}</small></span>
+          <span><b><Icon name="i-bell" small />Yeni haber bildirimi</b><small>{notifStatus}</small></span>
           <Link className="link" href="/bildirimler">Sayfa<Icon name="i-chevron" small /></Link>
+          <Switch checked={app.notify && subscribed} onChange={toggleNotify} label="Bildirimler" />
         </div>
       </section>
 
