@@ -154,6 +154,7 @@ async function fetchFeed(feed) {
 /* ---------- Lig verisi: puan durumu, gol kralligi, GS maclari (Wikipedia) ---------- */
 const wikiClean = s =>
   (s || "")
+    .replace(/^\s*align=(?:"[^"]*"|[^\s|]+)\s*\|?\s*/, "")
     .replace(/\[\[[^\]|]+\|([^\]]+)\]\]/g, "$1")
     .replace(/\[\[([^\]]+)\]\]/g, "$1")
     .replace(/\{\{[^}]*\}\}/g, "")
@@ -276,6 +277,78 @@ function parseGsFixtures(wt) {
   return fixtures;
 }
 
+
+function parseTransfers(wt) {
+  const slug = t => t.toLocaleLowerCase("tr").replace(/[^a-zçğıöşü0-9]+/gi, "-").replace(/^-|-$/g, "");
+  const kindOf = h => {
+    const t = h.toLocaleLowerCase("tr");
+    if (/transfers? in|transferler/.test(t) && !/out/.test(t)) return "in";
+    if (/loans? in/.test(t)) return "loan_in";
+    if (/loans? out/.test(t)) return "loan_out";
+    if (/transfers? out/.test(t)) return "out";
+    return "";
+  };
+  const out = [];
+  const seen = new Set();
+  let kind = "";
+  const lines = wt.split("\n");
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    const hm = line.match(/^(=+)([^=]+)\1\s*$/);
+    if (hm) {
+      const k = kindOf(hm[2]);
+      kind = hm[1].length <= 3 ? k : kind;
+      i++;
+      continue;
+    }
+    if (kind && line.trim() === "|-") {
+      const chunk = [];
+      i++;
+      while (i < lines.length && lines[i].trim() !== "|-" && !/^=+[^=]+=+$/.test(lines[i])) {
+        chunk.push(lines[i]);
+        i++;
+      }
+      const cells = chunk.join("\n").split("\n|").map(c => c.trim()).filter(Boolean);
+      const pIdx = cells.findIndex(c => c.includes("[[") && !/style=|Tooltip|abbr/.test(c));
+      if (pIdx >= 0) {
+        const player = wikiClean(cells[pIdx]);
+        const club = wikiClean(cells[pIdx + 1] || "");
+        const fee = wikiClean(cells[pIdx + 2] || "");
+        if (player && club && !/^(Date|Player|From|To|Fee)$/i.test(player)) {
+          const id = `${kind}-${slug(player)}`;
+          if (!seen.has(id)) {
+            seen.add(id);
+            const dateCell = chunk.join(" ");
+            const dm = dateCell.match(/(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})/);
+            const MONTHS_TR = { January: "Oca", February: "Şub", March: "Mar", April: "Nis", May: "May", June: "Haz", July: "Tem", August: "Ağu", September: "Eyl", October: "Eki", November: "Kas", December: "Ara" };
+            const noCell = chunk.find(c => /align=center\|\d+/.test(c)) || "";
+            out.push({
+              id,
+              player,
+              club,
+              kind,
+              fee,
+              date_text: dm ? `${Number(dm[1])} ${MONTHS_TR[dm[2]]} ${dm[3]}` : "",
+              no: (noCell.match(/(\d+)\s*$/) || [])[1] || ""
+            });
+          }
+        }
+      }
+      continue;
+    }
+    i++;
+  }
+  const EXTRA = [
+    { id: "in-renato-nhaga", player: "Renato Nhaga", club: "Casa Pia", kind: "in", fee: "€6.500.000", date_text: "3 Şub 2026", no: "74" },
+    { id: "in-can-armando-güner", player: "Can Armando Güner", club: "Borussia Mönchengladbach", kind: "in", fee: "€350.000", date_text: "5 Şub 2026", no: "29" }
+  ];
+  for (const e of EXTRA) {
+    if (!seen.has(e.id)) { out.push(e); seen.add(e.id); }
+  }
+  return out;
+}
+
 async function fetchWikiText(title) {
   const url = `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(title)}&prop=wikitext&format=json&formatversion=2`;
   const res = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(30000) });
@@ -292,6 +365,7 @@ async function syncLeagueData() {
   const standings = parseStandings(sl);
   const scorers = parseScorers(sl);
   const fixtures = parseGsFixtures(gs);
+  const transfers = parseTransfers(gs);
   if (standings.length < 10) throw new Error("Puan durumu ayristirilamadi");
 
   const SB_URL2 = (process.env.SUPABASE_URL || "").trim().replace(/\s+/g, "").replace(/\/+$/, "");
@@ -310,10 +384,16 @@ async function syncLeagueData() {
     await upsert("standings", standings.map(r => ({ ...r, updated_at: nowIso })));
     await upsert("scorers", scorers.map(r => ({ ...r, updated_at: nowIso })));
     await upsert("fixtures", fixtures.map(r => ({ ...r, updated_at: nowIso })));
-    console.log(`Lig verisi Supabase'de: ${standings.length} takim, ${scorers.length} golcu, ${fixtures.length} mac.`);
+    try {
+      await upsert("transfers", transfers.map(r => ({ ...r, updated_at: nowIso })));
+    } catch (e) {
+      console.warn("Transferler atlandi (schema-3 calistirildi mi?): " + e.message);
+    }
+    console.log(`Lig verisi Supabase'de: ${standings.length} takim, ${scorers.length} golcu, ${fixtures.length} mac, ${transfers.length} transfer.`);
   } else {
     const outPath = path.join(__dirname, "..", "public", "standings.json");
-    fs.writeFileSync(outPath, JSON.stringify({ updatedAt: new Date().toISOString(), standings, scorers, fixtures }, null, 2) + "\n");
+    fs.writeFileSync(outPath, JSON.stringify({ updatedAt: new Date().toISOString(), standings, scorers, fixtures, transfers }, null, 2) + "\n");
+    fs.writeFileSync(path.join(__dirname, "..", "public", "transfers.json"), JSON.stringify({ updatedAt: new Date().toISOString(), transfers }, null, 2) + "\n");
     console.log(`Lig verisi standings.json'a yazildi: ${standings.length} takim, ${scorers.length} golcu, ${fixtures.length} mac.`);
   }
 }
