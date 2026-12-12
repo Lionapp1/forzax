@@ -228,7 +228,7 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
       </section>
 
       <nav className="panel profile-menu settings-card" aria-label="Uygulama bağlantıları">
-        <SectionTitle icon="i-grid">Uygulama</SectionTitle>
+        <SectionTitle icon="i-shield">Yasal Bilgiler</SectionTitle>
         {menuLinks.map(([href, label, icon, note]) => (
           <Link key={href} href={href} className="profile-menu-row">
             <Icon name={icon} /> <span><b>{label}</b><small>{note}</small></span> <Icon name="i-chevron" />
@@ -236,7 +236,6 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
         ))}
       </nav>
 
-      <p className="settings-version">ForzaX · Galatasaray Haberleri — taraftar uygulaması</p>
     </div>
   );
 }

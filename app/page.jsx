@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ALL, toStoryArticle, getAllArticles } from "../lib/news";
+import { ALL, toStoryArticle, getAllArticles, newsTime } from "../lib/news";
 import Stories from "../components/Stories";
 import MatchdayBanner from "../components/MatchdayBanner";
 import { getMatchToday, stadiumImage } from "../lib/standings";
@@ -24,7 +24,7 @@ export default async function HomePage() {
   const matchHref = matchToday
     ? ALL.find(a => new RegExp(matchToday.title.split(" ")[0], "i").test(a.title))?.id
     : null;
-  const sorted = [...allArticles].sort((a, b) => new Date(b.date) - new Date(a.date));
+  const sorted = [...allArticles].sort((a, b) => newsTime(b) - newsTime(a));
   const feed = sorted.slice(0, 6);
   const rest = sorted.slice(6).map(toStoryArticle);
 

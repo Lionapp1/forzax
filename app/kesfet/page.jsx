@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CATS } from "../../lib/articles";
-import { getAllArticles } from "../../lib/news";
+import { getAllArticles, newsTime } from "../../lib/news";
 import { getFixtures } from "../../lib/standings";
 import { PLAYERS } from "../../lib/team";
 import { STANDINGS } from "../../lib/standings";
@@ -21,7 +21,7 @@ export const metadata = {
 
 export default async function ExplorePage() {
   const [allLive, fx] = await Promise.all([getAllArticles(), getFixtures()]);
-  const all = [...allLive].sort((a, b) => new Date(b.date) - new Date(a.date));
+  const all = [...allLive].sort((a, b) => newsTime(b) - newsTime(a));
   const nextMatch = [...fx.upcoming, ...fx.results].sort((a, b) => (a.kickoff || "").localeCompare(b.kickoff || "")).find(m => !m.played) || fx.upcoming[0] || null;
   const top = all[0];
   const stars = PLAYERS.filter(p => [45, 53, 10, 20, 34, 1].includes(p.no));

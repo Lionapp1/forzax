@@ -41,7 +41,14 @@ export default function SearchClient({ initialQ, all }) {
   }, []);
   const L = q.trim().toLocaleLowerCase("tr");
   const popular = ["Osimhen", "Okan Buruk", "Barış Alper", "Transfer", "U19", "Süper Lig", "Şampiyonlar Ligi"];
-  const list = L ? liveAll.filter(a => (a.title + " " + a.dek + " " + (a.body || []).join(" ")).toLocaleLowerCase("tr").includes(L)) : [];
+  const timeOf = a => {
+    const raw = String(a?.date || "");
+    const t = new Date(raw).getTime();
+    if (Number.isFinite(t) && /(Z|[+-]\d{2}:?\d{2})$/i.test(raw)) return t;
+    const fixed = new Date(raw + (raw.includes("T") ? "+03:00" : "T00:00:00+03:00")).getTime();
+    return Number.isFinite(fixed) ? fixed : (Number.isFinite(t) ? t : 0);
+  };
+  const list = L ? liveAll.filter(a => (a.title + " " + a.dek + " " + (a.body || []).join(" ")).toLocaleLowerCase("tr").includes(L)).sort((a, b) => timeOf(b) - timeOf(a)) : [];
 
   useEffect(() => {
     const timer = setTimeout(() => {
