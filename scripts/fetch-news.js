@@ -395,15 +395,29 @@ async function syncLeagueData() {
 
 /* ---------- Tam metin zenginlestirme: RSS ozeti yerine haberin tam govdesi ---------- */
 const JUNK_PARA =
-  /çerez|cookie|tüm hakları saklıdır|copyright|reklam|devamını? (için )?(okumak|izlemek)?\s*için\s*tıklayın|haberin devamı için|detaylar için tıklayın|tıklayınız|tıklayın\b|fotoğraf\s*:|kaynak\s*:|bizi takip edin|abone ol|ilginizi çekebilir|benzer haberler|sosyal medyada|paylaş\s*:/i;
+  /çerez|cookie|tüm hakları saklıdır|copyright|reklam|devamını? (için )?(okumak|izlemek)?\s*için\s*tıklayın|haberin devamı için|detaylar için tıklayın|tıklayınız|tıklayın\b|fotoğraf\s*:|kaynak\s*:|bizi takip edin|abone ol|ilginizi çekebilir|benzer haberler|sosyal medyada|paylaş\s*:|güncelleme tarihi|font boyutu|yazıyı büyüt|nsosyal|mobil uygulamalarımız|tv rehberi|google'da tercih edilen kaynak|magazinden siyasete|köşe yazıları, magazin|ctrl\s*k\b/i;
+
+function stripCapsLead(text) {
+  const words = text.split(" ");
+  let i = 0;
+  while (i < words.length && i < 8) {
+    const w = words[i].replace(/:$/, "");
+    const letters = w.replace(/[^A-ZÇĞİÖŞÜa-zçğıöşü]/g, "");
+    if (/^\d+$/.test(w) || (letters.length >= 2 && /[A-ZÇĞİÖŞÜ]/.test(w) && w.toLocaleUpperCase("tr") === w)) i++;
+    else break;
+  }
+  if (i >= 2 && i < words.length && /^[A-ZÇĞİÖŞÜ]/.test(words[i])) return words.slice(i).join(" ");
+  return text;
+}
 
 function extractParagraphs(html) {
   const out = [];
   for (const m of String(html || "").matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)) {
-    const text = stripHtml(m[1]).replace(/\s+/g, " ").trim();
+    let text = stripHtml(m[1]).replace(/\s+/g, " ").trim();
+    text = stripCapsLead(text);
     if (text.length < 40) continue;
     if (JUNK_PARA.test(text)) continue;
-    if (out.length && out[out.length - 1] === text) continue;
+    if (out.includes(text)) continue;
     out.push(text);
   }
   return out;
@@ -526,7 +540,17 @@ async function sendPushNotifications(items) {
     const exactKey = item.title.toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, "");
     if (!exactKey || exactSeen.has(exactKey)) continue;
     const tokens = tokenSet(item.title);
-    const dupIdx = kept.findIndex(prev => isClusterDup(prev, item, tokens));
+    const bodyTokens = body => new Set(stripHtml((body || []).join(" ")).toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, " ").split(/\s+/).filter(t => t.length > 3));
+    const itemBodyTokens = bodyTokens(item.body);
+    const isBodyDup = prev => {
+      if (prev.cat !== item.cat) return false;
+      const a = bodyTokens(prev.body);
+      if (!a.size || !itemBodyTokens.size) return false;
+      let inter = 0;
+      itemBodyTokens.forEach(t => { if (a.has(t)) inter++; });
+      return inter / new Set([...a, ...itemBodyTokens]).size >= 0.55;
+    };
+    const dupIdx = kept.findIndex(prev => isClusterDup(prev, item, tokens) || isBodyDup(prev));
     if (dupIdx >= 0) {
       if (fullScore(item) > fullScore(kept[dupIdx])) {
         kept[dupIdx] = item;
