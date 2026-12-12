@@ -1228,3 +1228,8 @@ body{background:var(--bg)}
 /* ---------- Sonsuz akis yukleniyor gostergesi ---------- */
 .feed-sentinel{display:flex;justify-content:center;padding:20px 0 8px;min-height:44px}
 .feed-sentinel .reel-spinner{position:static;margin:0;border-color:var(--border-2);border-top-color:var(--brand)}
+
+/* ---------- Pull-to-refresh gostergesi ---------- */
+.pull-ind{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;z-index:120;width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-lg);display:grid;place-items:center;pointer-events:none;transition:opacity .15s}
+.pull-spin{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--border-2);border-top-color:var(--brand)}
+.pull-spin.fast{animation:reelSpin .65s linear infinite}
