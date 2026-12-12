@@ -22,6 +22,10 @@ export default function Providers({ children }) {
 
   useEffect(() => {
     try {
+      // Kaldirilan ozelliklerin eski verileri (sohbet/reels gibi) bir kez temizlenir
+      ["forzax.chat", "forzax.reelLikes"].forEach(k => localStorage.removeItem(k));
+    } catch (_) {}
+    try {
       const s = JSON.parse(localStorage.getItem("forzax.set") || "{}");
       if (["system", "light", "dark"].includes(s.theme)) setTheme(s.theme);
       if (typeof s.serif === "boolean") setSerif(s.serif);

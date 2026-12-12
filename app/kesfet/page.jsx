@@ -47,10 +47,13 @@ export default async function ExplorePage() {
       )}
 
       {nextMatch && (
-        <Link className="next-match-strip" href="/fikstur">
+        <Link className="next-match-row" href="/fikstur" aria-label={`Sıradaki maç: ${nextMatch.who}`}>
+          <span className="fdate"><b>{nextMatch.gun}</b><small>{nextMatch.ay}</small></span>
+          <span className="next-match-main">
+            <b>{nextMatch.who}</b>
+            <small>{nextMatch.note}</small>
+          </span>
           <span className="tag">Sıradaki Maç</span>
-          <b>{nextMatch.who}</b>
-          <small>{nextMatch.note}</small>
           <Icon name="i-chevron" />
         </Link>
       )}
