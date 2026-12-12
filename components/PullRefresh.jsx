@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
-const THRESHOLD = 72;
+const MAX_H = 44;
+const READY_H = 30;
 const CIRC = 2 * Math.PI * 11;
 
 export default function PullRefresh() {
@@ -29,15 +30,15 @@ export default function PullRefresh() {
       if (window.scrollY > 0) { startY.current = null; setPull(0); return; }
       const d = e.touches[0].clientY - startY.current;
       deltaRef.current = d;
-      if (d > 0) setPull(Math.min(d * 0.55, THRESHOLD + 18));
+      if (d > 0) setPull(Math.min(d * 0.45, MAX_H));
     };
     const onEnd = () => {
       const d = deltaRef.current;
       startY.current = null;
       deltaRef.current = 0;
-      if (d * 0.55 >= THRESHOLD * 0.75 && !busy) {
+      if (d * 0.45 >= READY_H && !busy) {
         setBusy(true);
-        setPull(THRESHOLD);
+        setPull(MAX_H);
         router.refresh();
         setTimeout(() => { setBusy(false); setPull(0); }, 900);
       } else {
@@ -57,14 +58,20 @@ export default function PullRefresh() {
     };
   }, [busy, router, enabled]);
 
-  if (!enabled || (!pull && !busy)) return null;
-  const progress = Math.min(1, pull / THRESHOLD);
-  const ready = progress >= 0.75;
-  const height = busy ? 56 : Math.max(0, pull * 0.72);
+  if (!enabled) return null;
+  const progress = Math.min(1, pull / READY_H);
+  const ready = progress >= 1;
+  const height = busy ? MAX_H : pull;
+  const showText = pull > 10 || busy;
 
   return (
-    <div className="pull-bar" style={{ height }} aria-hidden="true">
-      <div className="pull-bar-inner">
+    <div
+      className={"pull-bar" + (busy || pull === 0 ? " settling" : "")}
+      style={{ height }}
+      aria-hidden="true"
+    >
+      <span className="pull-line" style={{ width: `${progress * 100}%` }} />
+      <div className="pull-bar-inner" style={{ opacity: showText ? 1 : 0 }}>
         <svg className="pull-ring" viewBox="0 0 28 28">
           <circle className="pull-ring-bg" cx="14" cy="14" r="11" />
           <circle
@@ -76,7 +83,7 @@ export default function PullRefresh() {
             strokeDashoffset={busy ? CIRC * 0.3 : CIRC * (1 - progress)}
           />
         </svg>
-        <span className="pull-label">{busy ? "Yenileniyor" : ready ? "Bırak, yenile" : "Yenilemek için çek"}</span>
+        <span className="pull-label">{busy ? "Yenileniyor" : ready ? "Bırak" : "Yenilemek için çek"}</span>
       </div>
     </div>
   );

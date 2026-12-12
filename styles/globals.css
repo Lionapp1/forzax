@@ -1318,3 +1318,11 @@ body{background:var(--bg)}
 .pull-ring-fg{fill:none;stroke:var(--brand);stroke-width:3;stroke-linecap:round}
 .pull-ring-fg.spin{animation:pullSpin .7s linear infinite}
 .pull-bar .pull-label{background:none;border:0;box-shadow:none;padding:0;font-size:13px;font-weight:700;color:var(--text-2)}
+
+/* ---------- Pull-to-refresh v2: ince bant + ustte ince ilerleme cizgisi ---------- */
+.pull-bar{display:flex;flex-direction:column}
+.pull-bar.settling{transition:height .3s cubic-bezier(.22,1,.36,1)}
+.pull-line{position:absolute;top:0;left:0;height:2px;background:var(--brand);border-radius:0 2px 2px 0;z-index:2}
+.pull-bar-inner{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .15s}
+.pull-bar .pull-ring{width:20px;height:20px}
+.pull-bar .pull-label{font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--text-2)}
