@@ -23,14 +23,21 @@ function useCountdown(targetIso) {
 
 export default function MatchdayBanner({ match, href, bgUrl }) {
   const left = useCountdown(match.kickoff);
+  const [loaded, setLoaded] = useState(false);
   const [home, away] = match.title.split(" – ");
 
   return (
-    <section
-      className="matchday-banner"
-      aria-labelledby="matchday-title"
-      style={bgUrl ? { backgroundImage: `url("${bgUrl}")` } : undefined}
-    >
+    <section className="matchday-banner" aria-labelledby="matchday-title">
+      {bgUrl && (
+        <img
+          className={"matchday-bg" + (loaded ? " loaded" : "")}
+          src={bgUrl}
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          onLoad={() => setLoaded(true)}
+        />
+      )}
       <span className="matchday-shine" aria-hidden="true" />
       <div className="matchday-top">
         <span className="matchday-tag">Maç Günü</span>
@@ -60,7 +67,7 @@ export default function MatchdayBanner({ match, href, bgUrl }) {
           <Link className="btn solid light" href={href}>
             <Icon name="i-ball" small /> Maça Doğru
           </Link>
-          <Link className="btn ghost-light" href="/fikstur">Fikstür & Puan Durumu</Link>
+          <Link className="btn ghost-light" href="/fikstur"><Icon name="i-cal" small /> Fikstür & Puan Durumu</Link>
         </div>
       </div>
     </section>

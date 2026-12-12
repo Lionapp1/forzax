@@ -30,8 +30,9 @@ export default async function HomePage() {
 
   return (
     <>
+      {matchToday && <link rel="preload" as="image" href={stadiumImage()} fetchPriority="high" />}
       <Stories articles={allArticles.map(toStoryArticle)} />
-      {matchToday && <MatchdayBanner match={matchToday} href={matchHref ? `/haber/${matchHref}` : "/fikstur"} bgUrl={stadiumImage(1400)} />}
+      {matchToday && <MatchdayBanner match={matchToday} href={matchHref ? `/haber/${matchHref}` : "/fikstur"} bgUrl={stadiumImage()} />}
 
       <div className="social-feed">
         {feed.map((article, index) => (
