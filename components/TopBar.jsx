@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { mergeArticles, subscribeNotifs, unreadCount } from "../lib/notifications";
 import Icon from "./Icon";
 import ArticleBack from "./ArticleBack";
 
@@ -29,6 +31,53 @@ export default function TopBar() {
         ? "/ayarlar"
         : "";
   const showSearch = !isArticle && !rawPath.startsWith("/arama");
+  const [badge, setBadge] = useState(0);
+  const interactedRef = useRef(false);
+
+  useEffect(() => {
+    const sync = () => setBadge(unreadCount());
+    sync();
+    const unsub = subscribeNotifs(sync);
+    const markInteracted = () => { interactedRef.current = true; };
+    window.addEventListener("pointerdown", markInteracted, { once: true });
+    return () => { unsub(); window.removeEventListener("pointerdown", markInteracted); };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    const url = (process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.next_public_supabase_url || "").trim().replace(/\s+/g, "").replace(/\/+$/, "");
+    const anon = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.next_public_supabase_anon_key || "").trim().replace(/\s+/g, "");
+    if (!url || !anon) return;
+    (async () => {
+      try {
+        const res = await fetch(`${url}/rest/v1/articles?select=id,title,date&order=date.desc&limit=15`, {
+          headers: { apikey: anon, Authorization: `Bearer ${anon}` }
+        });
+        if (!res.ok || cancelled) return;
+        const rows = await res.json();
+        const added = mergeArticles(rows);
+        if (added > 0 && interactedRef.current) {
+          try { navigator.vibrate?.(180); } catch (_) {}
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) {
+              const ctx = new Ctx();
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.value = 880;
+              gain.gain.setValueAtTime(0.06, ctx.currentTime);
+              gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
+              osc.connect(gain).connect(ctx.destination);
+              osc.start();
+              osc.stop(ctx.currentTime + 0.36);
+            }
+          } catch (_) {}
+        }
+      } catch (_) {}
+    })();
+    return () => { cancelled = true; };
+  }, [rawPath]);
   const active = isArticle ? "/" : rawPath;
 
   return (
@@ -58,6 +107,12 @@ export default function TopBar() {
           </nav>
         )}
         <div className="grow" />
+        {!isArticle && (
+          <Link className="iconbtn top-bell" href="/bildirimler" aria-label="Bildirimler">
+            <Icon name="i-bell" />
+            {badge > 0 && <span className="bell-badge" aria-label={`${badge} okunmamış bildirim`}>{badge > 9 ? "9+" : badge}</span>}
+          </Link>
+        )}
         {showSearch && (
           <Link className="iconbtn top-only" href="/arama" aria-label="Haber ara">
             <Icon name="i-search" />
