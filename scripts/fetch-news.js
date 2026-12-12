@@ -358,6 +358,54 @@ async function fetchWikiText(title) {
   return data?.parse?.wikitext || "";
 }
 
+
+function makeWeeklyAnalysis(league) {
+  const { standings, scorers, fixtures } = league;
+  const gs = standings.find(t => t.team === "Galatasaray") || standings[0];
+  if (!gs) return null;
+  const second = standings[1];
+  const gap = second ? gs.pts - second.pts : 0;
+  const lastResults = fixtures.filter(x => x.played).slice(-5);
+  const nextMatch = fixtures.find(x => !x.played);
+  const gsScorer = (scorers || []).find(s => s.team === "Galatasaray");
+  const topScorer = (scorers || [])[0];
+  const now = new Date();
+  const weekKey = (() => {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+    const dayNum = (d.getUTCDay() + 6) % 7;
+    d.setUTCDate(d.getUTCDate() - dayNum + 3);
+    const firstThu = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+    const week = 1 + Math.round(((d - firstThu) / 864e5 - 3 + ((firstThu.getUTCDay() + 6) % 7)) / 7);
+    return `${d.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+  })();
+  const formText = lastResults.map(r => `${r.home} ${r.score} ${r.away}`).join(", ") || "son maçlar";
+  const title = gs.pos === 1
+    ? `Haftanın Analizi: Galatasaray ${gs.pts} puanla zirvede, en yakın rakibe ${gap} puan fark`
+    : `Haftanın Analizi: Galatasaray ${gs.pts} puanla ${gs.pos}. sırada`;
+  const dek = `Ligde ${gs.p} maçta ${gs.w} galibiyet, ${gs.d} beraberlik, ${gs.l} mağlubiyet: Galatasaray ${gs.pts} puanda. İşte haftanın rakamlarla özeti.`;
+  const body = [
+    `Trendyol Süper Lig'de 14. hafta geride kalırken Galatasaray, ${gs.p} maçta ${gs.w} galibiyet, ${gs.d} beraberlik ve ${gs.l} mağlubiyetle ${gs.pts} puan topladı. Averajı ${gs.gd > 0 ? "+" : ""}${gs.gd} olan sarı-kırmızılılar, ${gs.gf} gol atıp kalesinde ${gs.ga} gol gördü. ${second ? `${second.team} ile arasındaki fark ${gap} puan.` : ""}`,
+    `Galatasaray'ın son 5 resmi maçı şöyle: ${formText}. Bu periyotta alınan sonuçlar, takımın hem ligde hem Avrupa'da tempoyu koruduğunu gösteriyor.`,
+    gsScorer ? `Gol krallığı yarışında zirvedeki isim ${topScorer ? `${topScorer.name} (${topScorer.goals} gol)` : "-"} olurken, Galatasaray'ın en golcü ismi ${gsScorer.name} ${gsScorer.goals} gol kaydetti.` : `Gol krallığı yarışında zirvedeki isim ${topScorer ? `${topScorer.name} (${topScorer.goals} gol)` : "-"}.`,
+    nextMatch ? `Sıradaki sınav: ${nextMatch.home} – ${nextMatch.away} (${nextMatch.comp}). Bu karşılaşma, zirve yarışının gidişatını doğrudan etkileyecek.` : `Galatasaray, milli maç arasının ardından lig mesaisine dönecek.`
+  ];
+  return {
+    id: `analiz-hafta-${weekKey}`,
+    cat: "gundem",
+    badge: "Analiz",
+    badgeCls: "dark",
+    renk: "cover-slate",
+    title,
+    dek,
+    date: now.toISOString(),
+    body,
+    sources: [["Wikipedia – 2026/27 Süper Lig", "https://en.wikipedia.org/wiki/2026%E2%80%9327_S%C3%BCper_Lig"]],
+    source: "ForzaX Analiz",
+    url: "",
+    live: true
+  };
+}
+
 async function syncLeagueData() {
   const [sl, gs] = await Promise.all([
     fetchWikiText("2026–27 Süper Lig"),
@@ -385,10 +433,12 @@ async function syncLeagueData() {
     await upsert("scorers", scorers.map(r => ({ ...r, updated_at: nowIso })));
     await upsert("fixtures", fixtures.map(r => ({ ...r, updated_at: nowIso })));
     console.log(`Lig verisi Supabase'de: ${standings.length} takim, ${scorers.length} golcu, ${fixtures.length} mac.`);
+    return { standings, scorers, fixtures };
   } else {
     const outPath = path.join(__dirname, "..", "public", "standings.json");
     fs.writeFileSync(outPath, JSON.stringify({ updatedAt: new Date().toISOString(), standings, scorers, fixtures }, null, 2) + "\n");
     console.log(`Lig verisi standings.json'a yazildi: ${standings.length} takim, ${scorers.length} golcu, ${fixtures.length} mac.`);
+    return { standings, scorers, fixtures };
   }
 }
 
@@ -572,10 +622,19 @@ async function sendPushNotifications(items) {
   console.log(`Tam metin: ${fullOnly.length}/${kept.length} haber tam, ${chosen.length} secildi.`);
   const items = chosen;
 
+  let leagueData = null;
   try {
-    await syncLeagueData();
+    leagueData = await syncLeagueData();
   } catch (e) {
     console.warn("Lig verisi atlandi: " + e.message);
+  }
+  if (leagueData) {
+    try {
+      const auto = makeWeeklyAnalysis(leagueData);
+      if (auto && !items.some(a => a.id === auto.id)) items.unshift(auto);
+    } catch (e) {
+      console.warn("Otomatik analiz uretilemedi: " + e.message);
+    }
   }
 
   if (!items.length) {
