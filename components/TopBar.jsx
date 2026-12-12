@@ -48,7 +48,7 @@ export default function TopBar() {
     const url = (process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.next_public_supabase_url || "").trim().replace(/\s+/g, "").replace(/\/+$/, "");
     const anon = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.next_public_supabase_anon_key || "").trim().replace(/\s+/g, "");
     if (!url || !anon) return;
-    (async () => {
+    const runMerge = async () => {
       try {
         const res = await fetch(`${url}/rest/v1/articles?select=id,title,date&order=date.desc&limit=15`, {
           headers: { apikey: anon, Authorization: `Bearer ${anon}` }
@@ -75,8 +75,10 @@ export default function TopBar() {
           } catch (_) {}
         }
       } catch (_) {}
-    })();
-    return () => { cancelled = true; };
+    };
+    runMerge();
+    const interval = setInterval(() => { if (!cancelled) runMerge(); }, 60000);
+    return () => { cancelled = true; clearInterval(interval); };
   }, [rawPath]);
   const active = isArticle ? "/" : rawPath;
 
@@ -107,7 +109,7 @@ export default function TopBar() {
           </nav>
         )}
         <div className="grow" />
-        {!isArticle && (
+        {!isArticle && rawPath === "/" && (
           <Link className="iconbtn top-bell" href="/bildirimler" aria-label="Bildirimler">
             <Icon name="i-bell" />
             {badge > 0 && <span className="bell-badge" aria-label={`${badge} okunmamış bildirim`}>{badge > 9 ? "9+" : badge}</span>}

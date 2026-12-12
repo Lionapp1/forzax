@@ -28,6 +28,7 @@ function SectionTitle({ icon, children }) {
 export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
   const app = useApp();
   const [favHero, setFavHero] = useState("");
+  const [notifStatus, setNotifStatus] = useState("Kontrol ediliyor");
 
   useEffect(() => {
     const p = getProfile();
@@ -126,6 +127,14 @@ export default function SettingsClient({ playersLite = [], playerCount = 0 }) {
             <Icon name="i-chevron" />
           </Link>
         )}
+      </section>
+
+      <section className="panel settings-card" aria-labelledby="notif-title">
+        <SectionTitle icon="i-bolt">Bildirimler</SectionTitle>
+        <div className="setting-row" style={{ borderTop: 0, paddingTop: 4 }}>
+          <span><b><Icon name="i-bell" small />Bildirim durumu</b><small>{notifStatus}</small></span>
+          <Link className="link" href="/bildirimler">Sayfa<Icon name="i-chevron" small /></Link>
+        </div>
       </section>
 
       <section className="panel settings-card" aria-labelledby="data-title">

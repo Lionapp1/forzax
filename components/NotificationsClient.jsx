@@ -64,7 +64,13 @@ export default function NotificationsClient() {
     }
     if (permission !== "granted") return;
     try {
-      const reg = await navigator.serviceWorker.ready;
+      let reg = await Promise.race([
+        navigator.serviceWorker.ready,
+        new Promise((_, reject) => setTimeout(() => reject(new Error("sw-timeout")), 4000))
+      ]).catch(async () => {
+        await navigator.serviceWorker.register("/sw.js").catch(() => {});
+        return navigator.serviceWorker.ready;
+      });
       let sub = await reg.pushManager.getSubscription();
       if (!sub) {
         sub = await reg.pushManager.subscribe({
