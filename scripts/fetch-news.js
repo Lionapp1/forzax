@@ -150,6 +150,174 @@ async function fetchFeed(feed) {
   return items;
 }
 
+
+/* ---------- Lig verisi: puan durumu, gol kralligi, GS maclari (Wikipedia) ---------- */
+const wikiClean = s =>
+  (s || "")
+    .replace(/\[\[[^\]|]+\|([^\]]+)\]\]/g, "$1")
+    .replace(/\[\[([^\]]+)\]\]/g, "$1")
+    .replace(/\{\{[^}]*\}\}/g, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/'{2,}/g, "")
+    .replace(/^\|/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+function parseStandings(wt) {
+  const order = (wt.match(/\|team_order\s*=\s*([^\n]+)/) || [])[1].split(",").map(x => x.trim()).filter(Boolean);
+  const zones = {};
+  for (const m of wt.matchAll(/\|result(\d+)\s*=\s*(\w+)/g)) zones[m[1]] = m[2];
+  const zoneMap = { CLLS: "cl", CL3Q: "clq", EL2Q: "el", ECL2Q: "uecl", REL: "rel" };
+  const names = {};
+  for (const m of wt.matchAll(/\|\s*name_([A-ZÇĞİÖŞÜ]+)\s*=\s*([^\n]+)/g)) names[m[1]] = wikiClean(m[2]);
+  const esc = code => code.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const get = (prefix, code) => {
+    const m = wt.match(new RegExp("\\|" + prefix + "_" + esc(code) + "\\s*=\\s*(\\d+)"));
+    return m ? Number(m[1]) : 0;
+  };
+  return order.map((code, i) => {
+    const w = get("win", code), d = get("draw", code), l = get("loss", code);
+    const gf = get("gf", code), ga = get("ga", code);
+    return { pos: i + 1, team: names[code] || code, p: w + d + l, w, d, l, gf, ga, gd: gf - ga, pts: w * 3 + d, zone: zoneMap[zones[i + 1]] || "" };
+  });
+}
+
+function parseScorers(wt) {
+  const sIdx = wt.indexOf("===Top scorers ===");
+  if (sIdx < 0) return [];
+  const sEnd = wt.indexOf("\n===", sIdx + 20);
+  const sec = wt.slice(sIdx, sEnd > 0 ? sEnd : sIdx + 5000);
+  const rows = sec.split("\n|-\n").slice(1);
+  let lastGoals = null;
+  const out = [];
+  for (const row of rows) {
+    const cells = row.split("\n|").map(c => c.replace(/^\|/, "").replace(/^align="[^"]*"\s*\|?\s*/, "").trim()).filter(Boolean);
+    const pIdx = cells.findIndex(c => c.includes("[["));
+    if (pIdx < 0) continue;
+    const name = wikiClean(cells[pIdx]);
+    const team = wikiClean(cells[pIdx + 1] || "");
+    const tail = cells.slice(pIdx + 2).join("\n");
+    const gm = tail.match(/(\d+)\s*$/) || tail.match(/rowspan="\d+"\|?(\d+)/);
+    let goals = gm ? Number(gm[1]) : lastGoals;
+    if (goals === null) continue;
+    lastGoals = goals;
+    out.push({ name, team, goals });
+  }
+  return out;
+}
+
+const LEAGUE_MONTHS = { January: 1, February: 2, March: 3, April: 4, May: 5, June: 6, July: 7, August: 8, September: 9, October: 10, November: 11, December: 12 };
+function leagueCompOf(h) {
+  const t = h.toLocaleLowerCase("tr");
+  if (t.includes("süper lig")) return "Süper Lig";
+  if (t.includes("türkiye kupası") || t.includes("turkish cup")) return "Türkiye Kupası";
+  if (t.includes("süper kupa") || t.includes("super cup")) return "Süper Kupa";
+  if (t.includes("şampiyonlar ligi") || t.includes("champions league")) return "Şampiyonlar Ligi";
+  if (t.includes("hazırlık") || t.includes("friendly") || t.includes("exhibition") || t.includes("pre-season") || t.includes("summer series")) return "__skip__";
+  return "";
+}
+
+function parseGsFixtures(wt) {
+  const markers = [];
+  for (const m of wt.matchAll(/^(=+)([^=\n]+)\1\s*$/gm)) markers.push({ at: m.index, type: "h", level: m[1].length, text: m[2].trim() });
+  for (const m of wt.matchAll(/\{\{Football box collapsible/g)) markers.push({ at: m.index, type: "box" });
+  markers.sort((a, b) => a.at - b.at);
+  const fixtures = [];
+  let comp = "";
+  for (let i = 0; i < markers.length; i++) {
+    const mk = markers[i];
+    if (mk.type === "h") {
+      const c = leagueCompOf(mk.text);
+      if (mk.level <= 3) {
+        if (c === "__skip__") comp = "__skip__";
+        else if (c) comp = c;
+        else if (mk.level === 2) comp = "";
+      }
+      continue;
+    }
+    if (!comp || comp === "__skip__") continue;
+    const end = markers[i + 1] ? markers[i + 1].at : wt.length;
+    const box = wt.slice(mk.at, end);
+    const f = k => (box.match(new RegExp("\\|" + k + "\\s*=\\s*([^\\n]*)")) || [])[1]?.trim() || "";
+    const dateRaw = f("date");
+    const dm =
+      dateRaw.match(/(\d{1,2})\s*[–-]\s*(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})/) ||
+      dateRaw.match(/(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})/);
+    if (!dm) continue;
+    const day = dm.length === 5 ? dm[2] : dm[1];
+    const mon = dm.length === 5 ? dm[3] : dm[2];
+    const yr = dm.length === 5 ? dm[4] : dm[3];
+    const date = `${yr}-${String(LEAGUE_MONTHS[mon]).padStart(2, "0")}-${String(Number(day)).padStart(2, "0")}`;
+    const timeField = f("time");
+    const timeMatches = [...timeField.matchAll(/(\d{1,2}):(\d{2})/g)].filter(m => timeField[m.index - 1] !== "+");
+    const tm = timeMatches[0];
+    const kickoff = tm ? new Date(`${date}T${tm[1].padStart(2, "0")}:${tm[2]}:00+03:00`).toISOString() : `${date}T17:00:00.000Z`;
+    const scoreRaw = f("score").trim();
+    const played = /\d+\s*[–-]\s*\d+/.test(scoreRaw);
+    const round = wikiClean(f("round"));
+    const home = wikiClean(f("team1"));
+    const away = wikiClean(f("team2"));
+    let place = wikiClean(f("stadium"));
+    if (!place || place.startsWith("|")) place = "";
+    fixtures.push({
+      id: `${date}-${home.toLocaleLowerCase("tr").replace(/[^a-zçğıöşü0-9]+/gi, "-")}-${away.toLocaleLowerCase("tr").replace(/[^a-zçğıöşü0-9]+/gi, "-")}`,
+      match_date: date,
+      kickoff,
+      home,
+      away,
+      comp: comp + (round && /^\d+$/.test(round) && comp === "Süper Lig" ? ` · ${round}. hafta` : ""),
+      time_text: tm ? `${Number(tm[1])}.${tm[2]}` : "",
+      place,
+      played,
+      score: played ? scoreRaw.replace("–", "-").replace(/\s+/g, "") : null
+    });
+  }
+  fixtures.sort((a, b) => a.match_date.localeCompare(b.match_date));
+  return fixtures;
+}
+
+async function fetchWikiText(title) {
+  const url = `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(title)}&prop=wikitext&format=json&formatversion=2`;
+  const res = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(30000) });
+  if (!res.ok) throw new Error("Wikipedia HTTP " + res.status);
+  const data = await res.json();
+  return data?.parse?.wikitext || "";
+}
+
+async function syncLeagueData() {
+  const [sl, gs] = await Promise.all([
+    fetchWikiText("2026–27 Süper Lig"),
+    fetchWikiText("2026–27 Galatasaray S.K. season")
+  ]);
+  const standings = parseStandings(sl);
+  const scorers = parseScorers(sl);
+  const fixtures = parseGsFixtures(gs);
+  if (standings.length < 10) throw new Error("Puan durumu ayristirilamadi");
+
+  const SB_URL2 = (process.env.SUPABASE_URL || "").trim().replace(/\s+/g, "").replace(/\/+$/, "");
+  const SB_KEY2 = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim().replace(/\s+/g, "");
+  if (SB_URL2 && SB_KEY2) {
+    const upsert = async (table, rows) => {
+      if (!rows.length) return;
+      const res = await fetch(`${SB_URL2}/rest/v1/${table}`, {
+        method: "POST",
+        headers: { apikey: SB_KEY2, Authorization: `Bearer ${SB_KEY2}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify(rows)
+      });
+      if (!res.ok) throw new Error(`${table} yazma hatasi: ` + res.status + " " + (await res.text()).slice(0, 200));
+    };
+    const nowIso = new Date().toISOString();
+    await upsert("standings", standings.map(r => ({ ...r, updated_at: nowIso })));
+    await upsert("scorers", scorers.map(r => ({ ...r, updated_at: nowIso })));
+    await upsert("fixtures", fixtures.map(r => ({ ...r, updated_at: nowIso })));
+    console.log(`Lig verisi Supabase'de: ${standings.length} takim, ${scorers.length} golcu, ${fixtures.length} mac.`);
+  } else {
+    const outPath = path.join(__dirname, "..", "public", "standings.json");
+    fs.writeFileSync(outPath, JSON.stringify({ updatedAt: new Date().toISOString(), standings, scorers, fixtures }, null, 2) + "\n");
+    console.log(`Lig verisi standings.json'a yazildi: ${standings.length} takim, ${scorers.length} golcu, ${fixtures.length} mac.`);
+  }
+}
+
 (async () => {
   console.log("ForzaX haber çekimi – " + new Date().toISOString());
   const settled = await Promise.allSettled(FEEDS.map(fetchFeed));
@@ -184,6 +352,12 @@ async function fetchFeed(feed) {
     if (kept.length >= MAX_ITEMS) break;
   }
   const items = kept;
+
+  try {
+    await syncLeagueData();
+  } catch (e) {
+    console.warn("Lig verisi atlandi: " + e.message);
+  }
 
   if (!items.length) {
     console.warn("Hiç haber çekilemedi; mevcut news.json korunuyor.");
