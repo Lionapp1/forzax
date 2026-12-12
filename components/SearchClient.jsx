@@ -17,8 +17,8 @@ export default function SearchClient({ initialQ, all }) {
   }, []);
   const [liveAll, setLiveAll] = useState(all);
   useEffect(() => {
-    const url = (process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.next_public_supabase_url || "").trim().replace(/\s+/g, "").replace(/\/+$/, "");
-    const anon = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.next_public_supabase_anon_key || "").trim().replace(/\s+/g, "");
+    const url = (process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.next_public_supabase_url || "https://uojlggrggfamzypwqxfn.supabase.co").trim().replace(/\s+/g, "").replace(/\/+$/, "");
+    const anon = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.next_public_supabase_anon_key || "sb_publishable_LDgojJT6g82kctRVAHb3VQ_gVn_bFn-").trim().replace(/\s+/g, "");
     if (!url || !anon) return;
     fetch(`${url}/rest/v1/articles?select=*&order=date.desc&limit=80`, {
       headers: { apikey: anon, Authorization: `Bearer ${anon}` }
